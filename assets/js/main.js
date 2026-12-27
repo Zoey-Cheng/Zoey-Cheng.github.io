@@ -45,27 +45,45 @@
     })
     .filter(Boolean);
 
-  if ('IntersectionObserver' in window && sections.length > 0) {
+  if (sections.length > 0) {
     var setActive = function (id) {
       tocLinks.forEach(function (link) {
         link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
       });
     };
 
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-14% 0px -72% 0px', threshold: 0 }
-    );
+    var updateActive = function () {
+      if (window.scrollY < 40) {
+        setActive(sections[0].id);
+        return;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+      var current = sections[0].id;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= 130) {
+          current = sections[i].id;
+        }
+      }
+      setActive(current);
+    };
 
-    sections.forEach(function (sec) {
-      observer.observe(sec);
-    });
+    var ticking = false;
+    var onScroll = function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          updateActive();
+          ticking = false;
+        });
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateActive();
   }
   // Async Noto Sans SC fallback on Windows/Linux Chinese page (macOS uses native SF Pro + PingFang SC)
   if ((root.getAttribute('lang') || '').toLowerCase().indexOf('zh') === 0 && !/Mac|iPhone|iPad/i.test(navigator.platform || '') && !document.getElementById('zh-sans-font')) {
