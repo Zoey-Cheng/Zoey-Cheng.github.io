@@ -37,7 +37,7 @@
         <a href="#experience" class="toc-link">Experience</a>
         <a href="#writing" class="toc-link">MLSys Notes</a>
         <a href="#projects" class="toc-link">Open Source</a>
-        <a href="#education" class="toc-link">Stack &amp; Education</a>
+        <a href="#skills" class="toc-link">Tech Stack</a>
       </nav>
 
       <div class="header-actions">
@@ -143,7 +143,7 @@
           <a href="#experience" class="toc-link">Experience</a>
           <a href="#writing" class="toc-link">MLSys Notes</a>
           <a href="#projects" class="toc-link">Open Source</a>
-          <a href="#education" class="toc-link">Stack &amp; Education</a>
+          <a href="#skills" class="toc-link">Tech Stack</a>
         </nav>
       </div>
     </aside>
@@ -182,6 +182,20 @@
             <li><strong>Earlier background:</strong> started on the algorithm side in scientific computing at <strong>ByteDance AML</strong> (now <strong>Anew Lab</strong>), then moved into systems through distributed 3D Gaussian Splatting at <strong>NYU Systems Lab</strong> (<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>), which bridged into the compiler internships at NVIDIA.</li>
             <li><strong>Notes:</strong> from my internships through full-time work, I have been keeping study notes and runnable notebooks at <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">MLSys Self-Study Notes</a> (<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">中文版</a>) &mdash; currently 17 notes and 14 notebooks.</li>
           </ul>
+        </div>
+
+        <!-- Compact Education Tags -->
+        <div class="edu-tags" id="education" aria-label="Education">
+          <div class="edu-tag">
+            <img src="assets/img/logos/nyu.svg" alt="NYU" class="edu-tag-logo" width="20" height="20">
+            <span class="edu-tag-school">NYU</span>
+            <span class="edu-tag-meta">M.S. CS &middot; 4.0 &middot; 2023&ndash;2025</span>
+          </div>
+          <div class="edu-tag">
+            <img src="assets/img/logos/sjtu.svg" alt="SJTU" class="edu-tag-logo" width="20" height="20">
+            <span class="edu-tag-school">SJTU</span>
+            <span class="edu-tag-meta">B.S. CS &middot; 3.7 &middot; 2019&ndash;2023</span>
+          </div>
         </div>
       </section>
 
@@ -574,58 +588,30 @@
         </div>
       </section>
 
-      <!-- Technical Focus & Education -->
-      <section id="education" class="section">
-        <div class="two-col-grid">
-          <div class="card compact-card">
-            <h2 class="compact-heading">Technical Focus</h2>
-            <dl class="stack-dl">
-              <div class="stack-row">
-                <dt>Training &amp; RL</dt>
-                <dd>PyTorch, VeOmni, veRL, FSDP / DDP, Hybrid Parallelism, GRPO / OPD</dd>
-              </div>
-              <div class="stack-row">
-                <dt>Inference</dt>
-                <dd>SGLang, TensorRT-LLM, EPD Disaggregation, Speculative Decoding, KV Cache</dd>
-              </div>
-              <div class="stack-row">
-                <dt>Compilers &amp; GPU</dt>
-                <dd>CUDA, Triton, XLA / HLO, MLIR, TileIR / cuTile, NVSHMEM, NCCL, <code>nsys</code> / <code>ncu</code></dd>
-              </div>
-              <div class="stack-row">
-                <dt>Languages</dt>
-                <dd>C / C++, Python</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="card compact-card">
-            <h2 class="compact-heading">Education</h2>
-            <div class="edu-list">
-              <div class="edu-item">
-                <span class="org-logo org-logo-sm"><img src="assets/img/logos/nyu.svg" alt="NYU" width="24" height="24"></span>
-                <div class="edu-body">
-                  <div class="edu-top">
-                    <h3 class="edu-school">New York University</h3>
-                    <span class="meta-date">2023 &ndash; 2025</span>
-                  </div>
-                  <p class="edu-degree">M.S. in Computer Science &middot; GPA 4.0 / 4.0</p>
-                  <p class="edu-note">US &middot; ML Systems, Cloud &amp; ML, AI &amp; Hardware Accelerators</p>
-                </div>
-              </div>
-              <div class="edu-item">
-                <span class="org-logo org-logo-sm"><img src="assets/img/logos/sjtu.svg" alt="SJTU" width="24" height="24"></span>
-                <div class="edu-body">
-                  <div class="edu-top">
-                    <h3 class="edu-school">Shanghai Jiao Tong University</h3>
-                    <span class="meta-date">2019 &ndash; 2023</span>
-                  </div>
-                  <p class="edu-degree">B.S. in Computer Science &middot; GPA 3.7 / 4.0</p>
-                  <p class="edu-note">CN</p>
-                </div>
-              </div>
+      <!-- Technical Focus -->
+      <section id="skills" class="section">
+        <div class="section-head">
+          <h2>Technical Focus</h2>
+        </div>
+        <div class="card compact-card">
+          <dl class="stack-dl">
+            <div class="stack-row">
+              <dt>Training &amp; RL</dt>
+              <dd>PyTorch, VeOmni, veRL, FSDP / DDP, Hybrid Parallelism, GRPO / OPD</dd>
             </div>
-          </div>
+            <div class="stack-row">
+              <dt>Inference</dt>
+              <dd>SGLang, TensorRT-LLM, EPD Disaggregation, Speculative Decoding, KV Cache</dd>
+            </div>
+            <div class="stack-row">
+              <dt>Compilers &amp; GPU</dt>
+              <dd>CUDA, Triton, XLA / HLO, MLIR, TileIR / cuTile, NVSHMEM, NCCL, <code>nsys</code> / <code>ncu</code></dd>
+            </div>
+            <div class="stack-row">
+              <dt>Languages</dt>
+              <dd>C / C++, Python</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
