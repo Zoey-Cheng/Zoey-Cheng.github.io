@@ -529,7 +529,7 @@
             </div>
             <p class="proj-sub">NYU Systems Lab &middot; 开源贡献者</p>
             <p class="proj-desc">
-              面向 3D Gaussian Splatting 的多卡分布式训练系统，支持数据并行、模型并行与 All-to-All 动态负载均衡（16 卡扩展至 4040 万高斯点）。编写 <strong>CUDA 融合 SSIM + L1 PyTorch 算子</strong>，将 Loss 计算耗时降至 <strong>54.2%</strong>。
+              多卡分布式 3DGS 训练系统（DP/MP + All-to-All 负载均衡）；编写 CUDA 融合 SSIM + L1 算子，将 Loss 耗时降至 54.2%。
             </p>
             <div class="card-footer">
               <div class="tag-row">
@@ -550,13 +550,13 @@
             </div>
             <p class="proj-sub">面向 LLM 推理的稀疏自投机解码</p>
             <p class="proj-desc">
-              将 2:4 结构化稀疏与自适应自投机解码结合，支持端到端稀疏草稿模型推理；针对稀疏注意力草稿/目标协同场景重新设计 KV Cache 复用控制策略。
+              结合 2:4 结构化稀疏与自适应自投机解码，并针对稀疏草稿推理重设计 KV Cache 复用策略。
             </p>
             <div class="card-footer">
               <div class="tag-row">
-                <span class="tag">LLM Inference</span>
+                <span class="tag">Inference</span>
                 <span class="tag">Speculative</span>
-                <span class="tag">2:4 Sparsity</span>
+                <span class="tag">Sparsity</span>
               </div>
               <div class="artifact-links">
                 <a class="inline-link" href="https://github.com/Zoey-Cheng/LayerSkip-Sparse" target="_blank" rel="noopener">GitHub &nearr;</a>

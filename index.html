@@ -529,7 +529,7 @@
             </div>
             <p class="proj-sub">NYU Systems Lab &middot; Open-Source Contributor</p>
             <p class="proj-desc">
-              Distributed multi-GPU training system for 3D Gaussian Splatting supporting data and model parallelism with All-to-All dynamic load balancing (scaling to 40.4M Gaussians on 16 GPUs). Authored a <strong>CUDA fused SSIM + L1 PyTorch operator</strong> reducing loss runtime to <strong>54.2%</strong>.
+              Multi-GPU distributed 3DGS training (DP/MP + All-to-All load balancing); wrote a CUDA fused SSIM + L1 operator cutting loss runtime to 54.2%.
             </p>
             <div class="card-footer">
               <div class="tag-row">
@@ -550,13 +550,13 @@
             </div>
             <p class="proj-sub">Sparse Self-Speculative Decoding for LLM Inference</p>
             <p class="proj-desc">
-              Combined structured sparsity (e.g., 2:4) with adaptive self-speculative decoding for end-to-end sparse draft-model inference, and redesigned KV cache management for sparse-attention draft/target execution with configurable cache reuse control.
+              Combined 2:4 structured sparsity with adaptive self-speculative decoding and redesigned KV cache reuse for sparse draft inference.
             </p>
             <div class="card-footer">
               <div class="tag-row">
-                <span class="tag">LLM Inference</span>
+                <span class="tag">Inference</span>
                 <span class="tag">Speculative</span>
-                <span class="tag">2:4 Sparsity</span>
+                <span class="tag">Sparsity</span>
               </div>
               <div class="artifact-links">
                 <a class="inline-link" href="https://github.com/Zoey-Cheng/LayerSkip-Sparse" target="_blank" rel="noopener">GitHub &nearr;</a>
