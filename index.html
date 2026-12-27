@@ -415,99 +415,104 @@
           </p>
         </div>
 
-        <!-- Compact Grouped Directory Table -->
+        <!-- Structured Directory Table (aligned with MLSys-Learning-Notes) -->
         <div class="notes-table-wrap">
           <table class="notes-table">
             <thead>
               <tr>
-                <th class="col-topic">Track</th>
+                <th class="col-topic">Topic</th>
                 <th class="col-note">Note</th>
                 <th class="col-code">Code Summary</th>
               </tr>
             </thead>
             <tbody>
-              <!-- RL & Post-Training -->
-              <tr class="group-start">
-                <td class="col-topic" rowspan="4"><span class="topic-badge badge-purple">RL Systems</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/04_RL/04_03_%E8%AE%AD%E6%8E%A8%E5%8D%8F%E5%90%8C.html" target="_blank" rel="noopener">Train&ndash;Infer Coordination (Sync vs. Async)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/13_sync_async_ray.ipynb" target="_blank" rel="noopener">Ray sync/async scheduling &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/04_RL/04_05_diffusionRL.html" target="_blank" rel="noopener">Diffusion RL (vs. LLM RL)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/15_diffusion_grpo.ipynb" target="_blank" rel="noopener">Minimal Diffusion GRPO &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/04_RL/04_02_%E7%AE%97%E6%B3%95%E6%BC%94%E5%8C%96.html" target="_blank" rel="noopener">Algorithm Evolution (DPO / GRPO / DAPO / OPD)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/12_dpo_grpo_opd.ipynb" target="_blank" rel="noopener">DPO / GRPO / OPD &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/04_RL/04_01_RL%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">RL Training Fundamentals (Loop &amp; RLHF-PPO)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/11_basic_ppo.ipynb" target="_blank" rel="noopener">Basic PPO &nearr;</a></td>
-              </tr>
-
-              <!-- Inference & CUDA -->
-              <tr class="group-start">
-                <td class="col-topic"><span class="topic-badge badge-blue">Inference</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/05_%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/05_01_%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">Inference Fundamentals (PD / Metrics / KV Cache)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/08_mini_inference.ipynb" target="_blank" rel="noopener">mini inference &nearr;</a></td>
-              </tr>
-              <tr class="group-start">
-                <td class="col-topic"><span class="topic-badge badge-amber">CUDA Ops</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/06_%E7%AE%97%E5%AD%90/05_01_CUDA%E5%85%A5%E9%97%A8.html" target="_blank" rel="noopener">CUDA Kernel Basics (From-Scratch Ops)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/02-cuda-ops.ipynb" target="_blank" rel="noopener">Core CUDA kernels &nearr;</a></td>
-              </tr>
-
-              <!-- Training & Distributed -->
-              <tr class="group-start">
-                <td class="col-topic" rowspan="3"><span class="topic-badge badge-blue">Training</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/02_%E8%AE%AD%E7%BB%83%E7%AD%96%E7%95%A5/02_01_%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">Distributed Training Fundamentals (Collectives / Single-GPU)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/03-distributed-demo.ipynb" target="_blank" rel="noopener">Collectives + DDP demo &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_01_Pretrain.html" target="_blank" rel="noopener">Pre-training</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/04_mini_pretrain.ipynb" target="_blank" rel="noopener">mini pretrain &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_02_SFT.html" target="_blank" rel="noopener">Supervised Fine-Tuning (SFT)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/05_mini_lora_sft.ipynb" target="_blank" rel="noopener">mini LoRA SFT &nearr;</a></td>
-              </tr>
-
               <!-- Model Foundations -->
               <tr class="group-start">
-                <td class="col-topic" rowspan="5"><span class="topic-badge badge-coral">Models</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_01_Transformer.html" target="_blank" rel="noopener">Transformer Architecture (LLaMA Walkthrough)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/01-mini-llama.ipynb" target="_blank" rel="noopener">mini LLaMA &nearr;</a></td>
+                <td class="col-topic" rowspan="5">Model Foundations</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_01_Transformer.html" target="_blank" rel="noopener"><span class="note-num">01-</span>Transformer Architecture (LLaMA Walkthrough)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/01-mini-llama.ipynb" target="_blank" rel="noopener">mini LLaMA</a></td>
               </tr>
               <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_02_MoE.html" target="_blank" rel="noopener">MoE Architecture (DeepSeek V1 / Qwen3)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/06_mini_moe_qwen3.ipynb" target="_blank" rel="noopener">mini MoE / Qwen3 &nearr;</a></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_02_MoE.html" target="_blank" rel="noopener"><span class="note-num">02-</span>MoE Architecture (DeepSeek V1 / Qwen3)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/06_mini_moe_qwen3.ipynb" target="_blank" rel="noopener">mini MoE / Qwen3</a></td>
               </tr>
               <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_03_VLM.html" target="_blank" rel="noopener">VLM Architecture (Qwen2-VL / DeepSeek-OCR)</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/09_mini_vlm.ipynb" target="_blank" rel="noopener">mini VLM / Qwen2-VL &nearr;</a></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_03_VLM.html" target="_blank" rel="noopener"><span class="note-num">03-</span>VLM (Qwen2-VL / DeepSeek-OCR)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/09_mini_vlm.ipynb" target="_blank" rel="noopener">mini VLM / Qwen2-VL</a></td>
               </tr>
               <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_04_Diffusion%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">Diffusion Pt. 1 &mdash; VAE to DDPM / DDIM</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/07_basic_ddim.ipynb" target="_blank" rel="noopener">Basic DDIM &nearr;</a></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_04_Diffusion%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener"><span class="note-num">04-</span>Diffusion (Part 1) &mdash; VAE to DDPM / DDIM</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/07_basic_ddim.ipynb" target="_blank" rel="noopener">Basic DDIM</a></td>
               </tr>
               <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_05_Diffusion%E8%BF%9B%E9%98%B6.html" target="_blank" rel="noopener">Diffusion Pt. 2 &mdash; Latent Diffusion to DiT / FLUX</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/10_mini_sd_flux.ipynb" target="_blank" rel="noopener">mini SD / FLUX &nearr;</a></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_05_Diffusion%E8%BF%9B%E9%98%B6.html" target="_blank" rel="noopener"><span class="note-num">05-</span>Diffusion (Part 2) &mdash; Latent Diffusion to DiT / FLUX</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/10_mini_sd_flux.ipynb" target="_blank" rel="noopener">mini SD / FLUX</a></td>
+              </tr>
+
+              <!-- Training Parallelism -->
+              <tr class="group-start">
+                <td class="col-topic">Training Parallelism</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/02_%E8%AE%AD%E7%BB%83%E7%AD%96%E7%95%A5/02_01_%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener"><span class="note-num">01-</span>Distributed Training Fundamentals (Collectives / Single-GPU)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/03-distributed-demo.ipynb" target="_blank" rel="noopener">Collectives + DDP demo</a></td>
+              </tr>
+
+              <!-- Training Methods -->
+              <tr class="group-start">
+                <td class="col-topic" rowspan="2">Training Methods</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_01_Pretrain.html" target="_blank" rel="noopener"><span class="note-num">01-</span>Pre-training</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/04_mini_pretrain.ipynb" target="_blank" rel="noopener">mini pretrain</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_02_SFT.html" target="_blank" rel="noopener"><span class="note-num">02-</span>Supervised Fine-Tuning (SFT)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/05_mini_lora_sft.ipynb" target="_blank" rel="noopener">mini LoRA SFT</a></td>
+              </tr>
+
+              <!-- RL -->
+              <tr class="group-start">
+                <td class="col-topic" rowspan="4">RL</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/04_RL/04_01_RL%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener"><span class="note-num">01-</span>RL Training Fundamentals (Loop &amp; RLHF-PPO)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/11_basic_ppo.ipynb" target="_blank" rel="noopener">Basic PPO</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/04_RL/04_02_%E7%AE%97%E6%B3%95%E6%BC%94%E5%8C%96.html" target="_blank" rel="noopener"><span class="note-num">02-</span>Algorithm Evolution (DPO / GRPO / DAPO / OPD)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/12_dpo_grpo_opd.ipynb" target="_blank" rel="noopener">DPO / GRPO / OPD</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/04_RL/04_03_%E8%AE%AD%E6%8E%A8%E5%8D%8F%E5%90%8C.html" target="_blank" rel="noopener"><span class="note-num">03-</span>Train&ndash;Infer Coordination (Sync vs. Async)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/13_sync_async_ray.ipynb" target="_blank" rel="noopener">Ray sync/async scheduling</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/04_RL/04_05_diffusionRL.html" target="_blank" rel="noopener"><span class="note-num">05-</span>Diffusion RL (vs. LLM RL)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/15_diffusion_grpo.ipynb" target="_blank" rel="noopener">Minimal Diffusion GRPO</a></td>
+              </tr>
+
+              <!-- Inference Optimization -->
+              <tr class="group-start">
+                <td class="col-topic">Inference</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/05_%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/05_01_%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener"><span class="note-num">01-</span>Inference Fundamentals (PD / Metrics / KV Cache)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/08_mini_inference.ipynb" target="_blank" rel="noopener">mini inference</a></td>
+              </tr>
+
+              <!-- Kernels & Ops -->
+              <tr class="group-start">
+                <td class="col-topic">Kernels &amp; Ops</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/06_%E7%AE%97%E5%AD%90/05_01_CUDA%E5%85%A5%E9%97%A8.html" target="_blank" rel="noopener"><span class="note-num">01-</span>CUDA Kernel Basics (From-Scratch Ops)</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code_en/02-cuda-ops.ipynb" target="_blank" rel="noopener">Core CUDA kernels</a></td>
               </tr>
 
               <!-- Coding Quick Ref -->
               <tr class="group-start">
-                <td class="col-topic"><span class="topic-badge badge-neutral">Quick Ref</span></td>
+                <td class="col-topic">Quick Ref</td>
                 <td class="col-note">
                   <div class="quickref-inline">
-                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_01_%E6%A8%A1%E5%9E%8B.html" target="_blank" rel="noopener">Models &nearr;</a>
-                    <span class="sep">&middot;</span>
-                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_02_%E6%8E%A8%E7%90%86.html" target="_blank" rel="noopener">Inference &nearr;</a>
-                    <span class="sep">&middot;</span>
-                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_03_%E7%AE%97%E5%AD%90CUDA.html" target="_blank" rel="noopener">CUDA Kernels &nearr;</a>
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_01_%E6%A8%A1%E5%9E%8B.html" target="_blank" rel="noopener">Models</a>
+                    <span class="sep">/</span>
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_02_%E6%8E%A8%E7%90%86.html" target="_blank" rel="noopener">Inference</a>
+                    <span class="sep">/</span>
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_03_%E7%AE%97%E5%AD%90CUDA.html" target="_blank" rel="noopener">CUDA Kernels</a>
                   </div>
                 </td>
-                <td class="col-code"><span class="code-summary-muted">Coding sheets</span></td>
+                <td class="col-code"><span class="code-summary-muted">Coding quick ref</span></td>
               </tr>
             </tbody>
           </table>

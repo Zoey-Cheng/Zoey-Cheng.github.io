@@ -415,99 +415,104 @@
           </p>
         </div>
 
-        <!-- 紧凑分组目录表 -->
+        <!-- 结构化目录表（与学习站目录顺序和编号对齐） -->
         <div class="notes-table-wrap">
           <table class="notes-table">
             <thead>
               <tr>
-                <th class="col-topic">专题</th>
-                <th class="col-note">笔记目录</th>
-                <th class="col-code">代码简介</th>
+                <th class="col-topic">Topic</th>
+                <th class="col-note">笔记</th>
+                <th class="col-code">code 简介</th>
               </tr>
             </thead>
             <tbody>
-              <!-- RL 后训练 -->
-              <tr class="group-start">
-                <td class="col-topic" rowspan="4"><span class="topic-badge badge-purple">RL 系统</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_03_%E8%AE%AD%E6%8E%A8%E5%8D%8F%E5%90%8C.html" target="_blank" rel="noopener">训推协同（同步与异步）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/13_sync_async_ray.ipynb" target="_blank" rel="noopener">Ray 同步 / 异步简化调度 &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_05_diffusionRL.html" target="_blank" rel="noopener">Diffusion RL（对比 LLM RL）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/15_diffusion_grpo.ipynb" target="_blank" rel="noopener">Diffusion GRPO 简化实现 &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_02_%E7%AE%97%E6%B3%95%E6%BC%94%E5%8C%96.html" target="_blank" rel="noopener">算法演化（DPO / GRPO / DAPO / OPD）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/12_dpo_grpo_opd.ipynb" target="_blank" rel="noopener">DPO / GRPO / OPD &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_01_RL%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">RL 训练基础（Loop 与 RLHF-PPO）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/11_basic_ppo.ipynb" target="_blank" rel="noopener">Basic PPO &nearr;</a></td>
-              </tr>
-
-              <!-- 推理与算子 -->
-              <tr class="group-start">
-                <td class="col-topic"><span class="topic-badge badge-blue">推理优化</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/05_%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/05_01_%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">推理基础（PD / 指标 / KV Cache）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/08_mini_inference.ipynb" target="_blank" rel="noopener">mini inference &nearr;</a></td>
-              </tr>
-              <tr class="group-start">
-                <td class="col-topic"><span class="topic-badge badge-amber">CUDA 算子</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/06_%E7%AE%97%E5%AD%90/05_01_CUDA%E5%85%A5%E9%97%A8.html" target="_blank" rel="noopener">算子手写 (1) &mdash; CUDA 入门 op</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/02-cuda-ops.ipynb" target="_blank" rel="noopener">基础 CUDA 算子 &nearr;</a></td>
-              </tr>
-
-              <!-- 分布式与训练 -->
-              <tr class="group-start">
-                <td class="col-topic" rowspan="3"><span class="topic-badge badge-blue">训练与并行</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/02_%E8%AE%AD%E7%BB%83%E7%AD%96%E7%95%A5/02_01_%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">分布式背景知识（通信 / 单卡计算流）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/03-distributed-demo.ipynb" target="_blank" rel="noopener">通信原语 + DDP demo &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_01_Pretrain.html" target="_blank" rel="noopener">预训练 Pretrain</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/04_mini_pretrain.ipynb" target="_blank" rel="noopener">mini pretrain &nearr;</a></td>
-              </tr>
-              <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_02_SFT.html" target="_blank" rel="noopener">监督微调 SFT</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/05_mini_lora_sft.ipynb" target="_blank" rel="noopener">mini LoRA SFT &nearr;</a></td>
-              </tr>
-
               <!-- 模型基础 -->
               <tr class="group-start">
-                <td class="col-topic" rowspan="5"><span class="topic-badge badge-coral">模型基础</span></td>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_01_Transformer.html" target="_blank" rel="noopener">Transformer 详解（以 LLaMA 为例）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/01-mini-llama.ipynb" target="_blank" rel="noopener">mini LLaMA &nearr;</a></td>
+                <td class="col-topic" rowspan="5">模型基础</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_01_Transformer.html" target="_blank" rel="noopener"><span class="note-num">01-</span>Transformer 详解（以 LLaMA 为例）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/01-mini-llama.ipynb" target="_blank" rel="noopener">mini LLaMA</a></td>
               </tr>
               <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_02_MoE.html" target="_blank" rel="noopener">MoE 详解（DeepSeek V1 / Qwen3）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/06_mini_moe_qwen3.ipynb" target="_blank" rel="noopener">mini MoE / Qwen3 &nearr;</a></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_02_MoE.html" target="_blank" rel="noopener"><span class="note-num">02-</span>MoE 详解（DeepSeek V1 / Qwen3）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/06_mini_moe_qwen3.ipynb" target="_blank" rel="noopener">mini MoE / Qwen3</a></td>
               </tr>
               <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_03_VLM.html" target="_blank" rel="noopener">VLM 详解（Qwen2-VL / DeepSeek-OCR）</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/09_mini_vlm.ipynb" target="_blank" rel="noopener">mini VLM / Qwen2-VL &nearr;</a></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_03_VLM.html" target="_blank" rel="noopener"><span class="note-num">03-</span>VLM（Qwen2-VL / DeepSeek-OCR）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/09_mini_vlm.ipynb" target="_blank" rel="noopener">mini VLM / Qwen2-VL</a></td>
               </tr>
               <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_04_Diffusion%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">Diffusion (上) &mdash; VAE 到 DDPM / DDIM</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/07_basic_ddim.ipynb" target="_blank" rel="noopener">Basic DDIM &nearr;</a></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_04_Diffusion%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener"><span class="note-num">04-</span>Diffusion (上) &mdash; VAE 到 DDPM / DDIM</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/07_basic_ddim.ipynb" target="_blank" rel="noopener">Basic DDIM</a></td>
               </tr>
               <tr>
-                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_05_Diffusion%E8%BF%9B%E9%98%B6.html" target="_blank" rel="noopener">Diffusion (下) &mdash; Latent Diffusion 到 DiT / FLUX</a></td>
-                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/10_mini_sd_flux.ipynb" target="_blank" rel="noopener">mini SD / FLUX &nearr;</a></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_05_Diffusion%E8%BF%9B%E9%98%B6.html" target="_blank" rel="noopener"><span class="note-num">05-</span>Diffusion (下) &mdash; Latent Diffusion 到 DiT / FLUX</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/10_mini_sd_flux.ipynb" target="_blank" rel="noopener">mini SD / FLUX</a></td>
               </tr>
 
-              <!-- 手写题速查 -->
+              <!-- 训练策略 -->
               <tr class="group-start">
-                <td class="col-topic"><span class="topic-badge badge-neutral">手写速查</span></td>
+                <td class="col-topic">训练策略</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/02_%E8%AE%AD%E7%BB%83%E7%AD%96%E7%95%A5/02_01_%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener"><span class="note-num">01-</span>分布式背景知识（通信 / 单卡计算流）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/03-distributed-demo.ipynb" target="_blank" rel="noopener">通信原语 + DDP demo</a></td>
+              </tr>
+
+              <!-- 训练方法 -->
+              <tr class="group-start">
+                <td class="col-topic" rowspan="2">训练方法</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_01_Pretrain.html" target="_blank" rel="noopener"><span class="note-num">01-</span>预训练 Pretrain</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/04_mini_pretrain.ipynb" target="_blank" rel="noopener">mini pretrain</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_02_SFT.html" target="_blank" rel="noopener"><span class="note-num">02-</span>监督微调 SFT</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/05_mini_lora_sft.ipynb" target="_blank" rel="noopener">mini LoRA SFT</a></td>
+              </tr>
+
+              <!-- RL -->
+              <tr class="group-start">
+                <td class="col-topic" rowspan="4">RL</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_01_RL%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener"><span class="note-num">01-</span>RL 训练基础（Loop 与 RLHF-PPO）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/11_basic_ppo.ipynb" target="_blank" rel="noopener">Basic PPO</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_02_%E7%AE%97%E6%B3%95%E6%BC%94%E5%8C%96.html" target="_blank" rel="noopener"><span class="note-num">02-</span>算法演化（DPO / GRPO / DAPO / OPD）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/12_dpo_grpo_opd.ipynb" target="_blank" rel="noopener">DPO / GRPO / OPD</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_03_%E8%AE%AD%E6%8E%A8%E5%8D%8F%E5%90%8C.html" target="_blank" rel="noopener"><span class="note-num">03-</span>训推协同（同步与异步）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/13_sync_async_ray.ipynb" target="_blank" rel="noopener">Ray 同步 / 异步简化调度</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_05_diffusionRL.html" target="_blank" rel="noopener"><span class="note-num">05-</span>Diffusion RL（对比 LLM RL）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/15_diffusion_grpo.ipynb" target="_blank" rel="noopener">Diffusion GRPO 简化实现</a></td>
+              </tr>
+
+              <!-- 推理优化 -->
+              <tr class="group-start">
+                <td class="col-topic">推理优化</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/05_%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/05_01_%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener"><span class="note-num">01-</span>推理基础（PD / 指标 / KV Cache）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/08_mini_inference.ipynb" target="_blank" rel="noopener">mini inference</a></td>
+              </tr>
+
+              <!-- 算子 -->
+              <tr class="group-start">
+                <td class="col-topic">算子</td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/06_%E7%AE%97%E5%AD%90/05_01_CUDA%E5%85%A5%E9%97%A8.html" target="_blank" rel="noopener"><span class="note-num">01-</span>算子手写 (1) &mdash; CUDA 入门 op</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/02-cuda-ops.ipynb" target="_blank" rel="noopener">基础 CUDA 算子</a></td>
+              </tr>
+
+              <!-- 手写题 Quick Ref -->
+              <tr class="group-start">
+                <td class="col-topic">手写题 Quick Ref</td>
                 <td class="col-note">
                   <div class="quickref-inline">
-                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_01_%E6%A8%A1%E5%9E%8B.html" target="_blank" rel="noopener">模型篇 &nearr;</a>
-                    <span class="sep">&middot;</span>
-                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_02_%E6%8E%A8%E7%90%86.html" target="_blank" rel="noopener">推理篇 &nearr;</a>
-                    <span class="sep">&middot;</span>
-                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_03_%E7%AE%97%E5%AD%90CUDA.html" target="_blank" rel="noopener">算子 / CUDA 篇 &nearr;</a>
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_01_%E6%A8%A1%E5%9E%8B.html" target="_blank" rel="noopener">模型</a>
+                    <span class="sep">/</span>
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_02_%E6%8E%A8%E7%90%86.html" target="_blank" rel="noopener">推理</a>
+                    <span class="sep">/</span>
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_03_%E7%AE%97%E5%AD%90CUDA.html" target="_blank" rel="noopener">算子 CUDA</a>
                   </div>
                 </td>
-                <td class="col-code"><span class="code-summary-muted">手写实现速查</span></td>
+                <td class="col-code"><span class="code-summary-muted">分开篇章速查</span></td>
               </tr>
             </tbody>
           </table>
