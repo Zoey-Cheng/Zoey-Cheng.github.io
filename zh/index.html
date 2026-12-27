@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ziyun Cheng — ML Systems 工程师</title>
-  <meta name="description" content="Ziyun Cheng — ByteDance AI Search ML Infra 工程师（前 NVIDIA XLA 与 cuTile/TileIR 编译器实习）。专注大规模 LLM 与多模态训练、RL 后训练、推理优化与 GPU 编译器。">
+  <meta name="description" content="Ziyun Cheng — ByteDance AI Search ML Infra 工程师（ex-NVIDIA）。关注大规模 LLM 与多模态模型的训练、RL 与推理性能优化。">
   <meta property="og:title" content="Ziyun Cheng — ML Systems 工程师">
   <meta property="og:description" content="ML Infra @ ByteDance · ex-@NVIDIA (XLA, cuTile/TileIR) · MLSys 双语自学笔记作者（17 篇笔记 + 14 个可运行 Notebook）。">
   <meta property="og:type" content="website">
@@ -175,13 +175,13 @@
           <ul class="bio-list">
             <li><strong>现在 &middot; ByteDance US（AI Search ML Infra）：</strong>负责 Qwen 系列多模态模型的训练、推理、RL 与算子相关性能优化。</li>
             <li>
-              <strong>此前 &middot; NVIDIA（两段 ML Compiler 实习，偏底层架构与编译器）：</strong>
+              <strong>此前 &middot; NVIDIA：</strong>
               <ul class="bio-sublist">
-                <li><strong>NVIDIA XLA</strong> &mdash; 偏上层图优化：基于 NVSHMEM 的单 Kernel 计算&ndash;通信融合（<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA #30028</a>）。</li>
-                <li><strong>NVIDIA cuTile / TileIR</strong> &mdash; 偏底层 Blackwell 架构：Triton 前端编译器与可编程 Warp Specialization（<a href="https://cfp.scipy.org/scipy2025/talk/PBLESZ/" target="_blank" rel="noopener">SciPy 2025</a>，随 CUDA 13.1 公开）。</li>
+                <li><strong><a href="https://github.com/openxla/xla" target="_blank" rel="noopener">XLA</a></strong> &mdash; 偏上层图优化：基于 NVSHMEM 的单 Kernel 计算&ndash;通信融合（<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028</a>）。</li>
+                <li><strong><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a></strong> &mdash; 偏底层 Blackwell 架构：<a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a> 前端转换与可编程 Warp Specialization（随 CUDA 13.1 公开）。</li>
               </ul>
             </li>
-            <li><strong>更早经历：</strong>在 <strong>ByteDance AML 科学计算团队</strong>（现 <strong>Anew Lab</strong>）从偏算法方向起步；后在 <strong>NYU Systems Lab</strong> 参与 3D Gaussian Splatting 分布式计算项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 的实习。</li>
+            <li><strong>更早经历：</strong>在 <strong>ByteDance AML 科学计算团队</strong>（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）从偏算法方向起步；后在 <strong>NYU Systems Lab</strong> 参与 3D Gaussian Splatting 分布式计算项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 的实习。</li>
             <li><strong>学习笔记：</strong>从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
           </ul>
         </div>
@@ -208,7 +208,7 @@
           <li>
             <span class="tl-date">2025.12</span>
             <span class="tl-body">
-              参与开发的 <strong>NVIDIA TileIR / cuTile</strong> 编译器随 CUDA 13.1 与 OpenAI Triton 公开发布；同月于 <strong>NYU</strong> 获计算机科学硕士学位（GPA 4.0）。
+              参与开发的 <strong>NVIDIA <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">CUDA Tile</a> / <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a></strong> 随 CUDA 13.1 公开发布；同月于 <strong>NYU</strong> 获计算机科学硕士学位（GPA 4.0）。
             </span>
           </li>
           <li>
@@ -345,7 +345,8 @@
                     <span class="tag">TP Inference</span>
                   </div>
                   <div class="artifact-links">
-                    <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA PR #30028 &nearr;</a>
+                    <a class="inline-link" href="https://github.com/openxla/xla" target="_blank" rel="noopener">OpenXLA &nearr;</a>
+                    <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028 &nearr;</a>
                   </div>
                 </div>
               </div>
@@ -386,7 +387,8 @@
                     <span class="tag">ncu / nsys</span>
                   </div>
                   <div class="artifact-links">
-                    <a class="inline-link" href="https://cfp.scipy.org/scipy2025/talk/PBLESZ/" target="_blank" rel="noopener">SciPy 2025 分享 &nearr;</a>
+                    <a class="inline-link" href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">CUDA Tile &nearr;</a>
+                    <a class="inline-link" href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR &nearr;</a>
                   </div>
                 </div>
               </div>
@@ -401,7 +403,7 @@
                     <span class="org-logo"><img src="../assets/img/logos/bytedance.svg" alt="ByteDance" width="24" height="24"></span>
                     <div>
                       <div class="exp-company-row">
-                        <h3 class="exp-company">ByteDance <span class="org-note">（现已独立为 Anew Lab）</span></h3>
+                        <h3 class="exp-company">ByteDance <span class="org-note">（现已独立为 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）</span></h3>
                         <span class="role-badge badge-intern">实习</span>
                         <span class="loc-pill">CN</span>
                       </div>
