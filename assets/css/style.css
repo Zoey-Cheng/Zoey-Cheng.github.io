@@ -54,8 +54,8 @@
   --border-strong: #b9c5d1;
 
   --text-strong: #1a1a1a;
-  --text-body: #40464f;
-  --text-muted: #666d78;
+  --text-body: #24292f;
+  --text-muted: #57606a;
 
   --lapis: #4870ac;
   --lapis-hover: #35588c;
@@ -130,8 +130,11 @@ body {
   line-height: 1.65;
   color: var(--text-body);
   background: var(--bg);
-  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+[data-theme="dark"] body {
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Chinese typography tuning: unified native SF Pro + PingFang SC + crisp compact scale */
@@ -140,10 +143,6 @@ html[lang^="zh"] body {
   font-size: 13.8px;
   line-height: 1.78;
   letter-spacing: 0.01em;
-}
-
-html[lang^="zh"]:not([data-theme="dark"]) body {
-  color: #30363d;
 }
 
 html[lang^="zh"] .bio-prose,
