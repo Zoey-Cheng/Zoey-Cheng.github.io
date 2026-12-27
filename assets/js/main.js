@@ -67,10 +67,10 @@
       observer.observe(sec);
     });
   }
-  // Async LXGW WenKai (regular + real bold) on Chinese page (jsDelivr -> unpkg fallback)
-  if ((root.getAttribute('lang') || '').toLowerCase().indexOf('zh') === 0 && !document.getElementById('zh-wenkai-reg')) {
-    var PRIMARY_BASE = 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/';
-    var FALLBACK_BASE = 'https://unpkg.com/lxgw-wenkai-webfont@1.7.0/';
+  // Async Noto Sans SC fallback on Windows/Linux Chinese page (macOS uses native SF Pro + PingFang SC)
+  if ((root.getAttribute('lang') || '').toLowerCase().indexOf('zh') === 0 && !/Mac|iPhone|iPad/i.test(navigator.platform || '') && !document.getElementById('zh-sans-font')) {
+    var GOOGLE_FONT = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap';
+    var MIRROR_FONT = 'https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap';
     var fontSettled = false;
 
     var injectFont = function (href, id) {
@@ -82,17 +82,15 @@
       return link;
     };
 
-    var useFallback = function () {
+    var useMirror = function () {
       if (fontSettled) return;
       fontSettled = true;
-      injectFont(FALLBACK_BASE + 'lxgwwenkai-regular.css', 'zh-wenkai-reg-fb');
-      injectFont(FALLBACK_BASE + 'lxgwwenkai-bold.css', 'zh-wenkai-bold-fb');
+      injectFont(MIRROR_FONT, 'zh-sans-font-mirror');
     };
 
-    var regLink = injectFont(PRIMARY_BASE + 'lxgwwenkai-regular.css', 'zh-wenkai-reg');
-    injectFont(PRIMARY_BASE + 'lxgwwenkai-bold.css', 'zh-wenkai-bold');
-    regLink.onload = function () { fontSettled = true; };
-    regLink.onerror = useFallback;
-    setTimeout(useFallback, 2000);
+    var primaryFont = injectFont(GOOGLE_FONT, 'zh-sans-font');
+    primaryFont.onload = function () { fontSettled = true; };
+    primaryFont.onerror = useMirror;
+    setTimeout(useMirror, 1500);
   }
 })();

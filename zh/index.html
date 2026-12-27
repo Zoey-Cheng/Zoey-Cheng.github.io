@@ -1,4 +1,4 @@
-(<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -33,7 +33,6 @@
 
       <nav class="mobile-nav" id="mobile-nav" aria-label="移动端目录导航">
         <a href="#about" class="toc-link is-active">关于我</a>
-        <a href="#highlights" class="toc-link">主要动态</a>
         <a href="#education" class="toc-link">教育背景</a>
         <a href="#experience" class="toc-link">工程经历</a>
         <a href="#writing" class="toc-link">MLSys 学习笔记</a>
@@ -140,7 +139,6 @@
         <!-- 页面目录 -->
         <nav class="sidebar-toc" aria-label="页面目录">
           <a href="#about" class="toc-link is-active">关于我</a>
-          <a href="#highlights" class="toc-link">主要动态</a>
           <a href="#education" class="toc-link">教育背景</a>
           <a href="#experience" class="toc-link">工程经历</a>
           <a href="#writing" class="toc-link">MLSys 学习笔记</a>
@@ -170,60 +168,21 @@
 
         <div class="bio-prose">
           <p>
-            目前主要从事 <strong>ML Systems</strong> 方向，关注大规模 LLM 与多模态模型的性能优化。
+            目前从事 ML Systems 方向，关注大规模 LLM 与多模态模型的性能优化。
           </p>
           <ul class="bio-list">
-            <li><strong>现在 &middot; ByteDance US（AI Search ML Infra）：</strong>负责 Qwen 系列多模态模型的训练、推理、RL 与算子相关性能优化。</li>
+            <li><strong>现在 · ByteDance US（AI Search ML Infra）</strong>：负责 Qwen 多模态模型的训练、推理、RL 与算子性能优化。</li>
             <li>
-              <strong>此前 &middot; NVIDIA：</strong>
+              <strong>此前 · NVIDIA</strong>：
               <ul class="bio-sublist">
-                <li><strong><a href="https://github.com/openxla/xla" target="_blank" rel="noopener">XLA</a></strong> &mdash; 偏上层图优化：基于 NVSHMEM 的单 Kernel 计算&ndash;通信融合（<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028</a>）。</li>
-                <li><strong><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a></strong> &mdash; 偏底层 Blackwell 架构：Triton 前端编译器与 <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> 后端转换 Pass（随 CUDA 13.1 公开）。</li>
+                <li><a href="https://github.com/openxla/xla" target="_blank" rel="noopener">XLA</a> — 偏上层图优化：基于 NVSHMEM 的单 Kernel 计算–通信融合（<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028</a>）。</li>
+                <li><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a> — 偏底层 Blackwell 架构：Triton 前端编译器与 <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> 后端转换 Pass（随 CUDA 13.1 公开）。</li>
               </ul>
             </li>
-            <li><strong>更早经历：</strong>在 <strong>ByteDance AML 科学计算团队</strong>（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）从偏算法方向起步；后在 <strong>NYU Systems Lab</strong> 参与 3D Gaussian Splatting 分布式计算项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 的实习。</li>
-            <li><strong>学习笔记：</strong>从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
+            <li><strong>更早经历</strong>：在 ByteDance AML 科学计算团队（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）从偏算法方向起步；后在 NYU Systems Lab 参与 3D Gaussian Splatting 分布式计算项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
+            <li><strong>学习笔记</strong>：从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
           </ul>
         </div>
-      </section>
-
-      <!-- 主要动态 -->
-      <section id="highlights" class="section">
-        <div class="section-head">
-          <h2>主要动态</h2>
-        </div>
-        <ul class="timeline-list">
-          <li>
-            <span class="tl-date">2026</span>
-            <span class="tl-body">
-              上线中英双语 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">中文</a> / <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">EN</a>），目前包含 17 篇笔记与 14 个可运行 Notebook，覆盖 LLM/VLM/Diffusion、分布式训练、RL、推理与 CUDA 算子。
-            </span>
-          </li>
-          <li>
-            <span class="tl-date">2026.02</span>
-            <span class="tl-body">
-              加入 <strong>ByteDance US（AI Search &mdash; ML Infra）</strong>全职担任 Software Engineer II，负责多模态模型训推与 RL 系统性能优化。
-            </span>
-          </li>
-          <li>
-            <span class="tl-date">2025.12</span>
-            <span class="tl-body">
-              参与开发的 <strong>NVIDIA <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">CUDA Tile</a> / <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a></strong> 随 CUDA 13.1 公开发布；同月于 <strong>NYU</strong> 获计算机科学硕士学位（GPA 4.0）。
-            </span>
-          </li>
-          <li>
-            <span class="tl-date">2025</span>
-            <span class="tl-body">
-              NVIDIA XLA 实习期间向 <a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA (#30028)</a> 贡献面向 TP 推理的单 Kernel <strong>NVSHMEM 计算&ndash;通信融合</strong>。
-            </span>
-          </li>
-          <li>
-            <span class="tl-date">2024</span>
-            <span class="tl-body">
-              作为开源贡献者参与 NYU Systems Lab 开源项目 <a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a> 的分布式训练与 CUDA 融合算子开发。
-            </span>
-          </li>
-        </ul>
       </section>
 
       <!-- 教育背景 -->

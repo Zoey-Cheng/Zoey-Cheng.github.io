@@ -134,26 +134,23 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Chinese typography tuning: warm LXGW WenKai Screen for prose + crisp sans-serif structure */
+/* Chinese typography tuning: unified native SF Pro + PingFang SC (no mixed Kaiti/Roboto clash) + comfortable line length */
 html[lang^="zh"] body {
-  font-family: "Roboto", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  font-size: 15.2px;
-  line-height: 1.78;
-  letter-spacing: 0.01em;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.84;
+  letter-spacing: 0.015em;
 }
 
 html[lang^="zh"]:not([data-theme="dark"]) body {
-  color: #2d333b;
+  color: #30363d;
 }
 
 html[lang^="zh"] .bio-prose,
-html[lang^="zh"] .timeline-list,
 html[lang^="zh"] .card-bullets,
 html[lang^="zh"] .notes-banner-desc,
 html[lang^="zh"] .proj-desc {
-  font-family: "Roboto", "LXGW WenKai", "LXGW WenKai Screen", "PingFang SC", "Noto Sans SC", sans-serif;
-  font-size: 15.6px;
-  line-height: 1.84;
+  max-width: 660px;
 }
 
 html[lang^="zh"] h1,
@@ -164,7 +161,7 @@ html[lang^="zh"] h3 {
 }
 
 html[lang^="zh"] strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 h1, h2, h3 {
@@ -642,15 +639,11 @@ strong {
 }
 
 .bio-prose a {
-  border-bottom: 1px solid rgba(72, 112, 172, 0.35);
-}
-
-[data-theme="dark"] .bio-prose a {
-  border-bottom-color: rgba(122, 166, 219, 0.38);
+  text-decoration: none;
 }
 
 .bio-prose a:hover {
-  border-bottom-color: var(--lapis);
+  text-decoration: underline;
 }
 
 /* ---------- Highlights Timeline ---------- */
