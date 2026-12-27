@@ -400,6 +400,13 @@ strong {
   margin-bottom: 4px;
 }
 
+.profile-en-name {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: -2px;
+  margin-bottom: 6px;
+}
+
 .profile-role {
   font-size: 0.92rem;
   font-weight: 700;
