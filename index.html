@@ -230,124 +230,157 @@
           <h2>Engineering Experience</h2>
         </div>
 
-        <div class="stack-list">
-          <!-- ByteDance US Full-time -->
-          <article class="card exp-card" id="exp-bytedance">
-            <div class="exp-header">
-              <div>
-                <h3 class="card-title">Software Engineer II &middot; AI Search (ML Infra)</h3>
-                <p class="exp-org">ByteDance</p>
+        <!-- Full-time -->
+        <div class="exp-group">
+          <div class="exp-group-label">Full-time</div>
+          <div class="exp-timeline">
+            <article class="exp-item is-current" id="exp-bytedance">
+              <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-company-row">
+                      <h3 class="exp-company">ByteDance</h3>
+                      <span class="role-badge badge-fulltime">Full-time</span>
+                      <span class="loc-pill">US</span>
+                    </div>
+                    <p class="exp-role">Software Engineer II &middot; AI Search (ML Infra)</p>
+                  </div>
+                  <div class="exp-meta">
+                    <span class="meta-date">Feb 2026 &ndash; Present</span>
+                  </div>
+                </div>
+                <ul class="card-bullets">
+                  <li>Supporting Qwen-based AI search model optimization across multimodal training and production inference.</li>
+                  <li>Performance optimization across large-scale training (<code>VeOmni</code>-based CT / SFT / Distillation), RL post-training (<code>veRL</code>-based GRPO / OPD), inference (<code>SGLang</code> &amp; <code>TensorRT-LLM</code>), and EPD disaggregated deployment.</li>
+                  <li>Built engineering automation and modeling tools: an LLM agent (Lark bot with skills) for automated job submission and tuning, plus pre-submission performance modeling for memory footprint and expected speedup.</li>
+                </ul>
+                <div class="card-footer">
+                  <div class="tag-row">
+                    <span class="tag">VeOmni</span>
+                    <span class="tag">veRL</span>
+                    <span class="tag">SGLang</span>
+                    <span class="tag">TensorRT-LLM</span>
+                    <span class="tag">EPD Serving</span>
+                    <span class="tag">Multimodal Training</span>
+                  </div>
+                </div>
               </div>
-              <div class="exp-meta">
-                <span class="meta-date">Feb 2026 &ndash; Present</span>
-                <span class="meta-loc">US</span>
-              </div>
-            </div>
-            <ul class="card-bullets">
-              <li>Supporting Qwen-based AI search model optimization end-to-end across multimodal training and production inference.</li>
-              <li>Performance optimization across large-scale training (<code>VeOmni</code>-based CT / SFT / Distillation), RL post-training (<code>veRL</code>-based GRPO / OPD), inference (<code>SGLang</code> &amp; <code>TensorRT-LLM</code>), and EPD disaggregated deployment.</li>
-              <li>Built engineering automation and modeling tools: an LLM agent (Lark bot with skills) for automated job submission and tuning, plus pre-submission performance modeling for memory footprint and expected speedup.</li>
-            </ul>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">VeOmni</span>
-                <span class="tag">veRL</span>
-                <span class="tag">SGLang</span>
-                <span class="tag">TensorRT-LLM</span>
-                <span class="tag">EPD Serving</span>
-                <span class="tag">Multimodal Training</span>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
+        </div>
 
-          <!-- NVIDIA XLA -->
-          <article class="card exp-card" id="exp-xla">
-            <div class="exp-header">
-              <div>
-                <h3 class="card-title">Deep Learning Compiler Intern &middot; XLA Team</h3>
-                <p class="exp-org">NVIDIA</p>
+        <!-- Internships -->
+        <div class="exp-group">
+          <div class="exp-group-label">Internships</div>
+          <div class="exp-timeline">
+            <!-- NVIDIA XLA -->
+            <article class="exp-item" id="exp-xla">
+              <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-company-row">
+                      <h3 class="exp-company">NVIDIA</h3>
+                      <span class="role-badge badge-intern">Internship</span>
+                      <span class="loc-pill">US</span>
+                    </div>
+                    <p class="exp-role">Deep Learning Compiler Intern &middot; XLA Team</p>
+                  </div>
+                  <div class="exp-meta">
+                    <span class="meta-date">Jun 2025 &ndash; Dec 2025 <span class="meta-dur">(7 mos)</span></span>
+                  </div>
+                </div>
+                <ul class="card-bullets">
+                  <li>Worked on the end-to-end XLA compiler stack spanning training, inference, parallelism, and operator codegen across NVIDIA GPUs and Google TPUs (PyTorch / JAX / TensorFlow).</li>
+                  <li>Implemented single-kernel <strong>compute&ndash;communication fusion via NVSHMEM</strong> (TP inference AllReduce + Softmax in Gemma-2): registered custom HLO fusion passes, embedded NVSHMEM device APIs into Triton TTIR/MLIR codegen with cost-model mixture tiling, added symmetric memory coloring/runtime initialization, and enabled automated PTX NVSHMEM linkage.</li>
+                </ul>
+                <div class="card-footer">
+                  <div class="tag-row">
+                    <span class="tag">XLA / HLO</span>
+                    <span class="tag">MLIR</span>
+                    <span class="tag">Triton Codegen</span>
+                    <span class="tag">NVSHMEM</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">TP Inference</span>
+                  </div>
+                  <div class="artifact-links">
+                    <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA PR #30028 &nearr;</a>
+                  </div>
+                </div>
               </div>
-              <div class="exp-meta">
-                <span class="meta-date">Jun 2025 &ndash; Dec 2025</span>
-                <span class="meta-loc">US</span>
-              </div>
-            </div>
-            <ul class="card-bullets">
-              <li>Worked on the end-to-end XLA compiler stack spanning training, inference, parallelism, and operator codegen across NVIDIA GPUs and Google TPUs (PyTorch / JAX / TensorFlow).</li>
-              <li>Designed and implemented single-kernel <strong>compute&ndash;communication fusion via NVSHMEM</strong> (independent project; TP inference AllReduce + Softmax in Gemma-2): registered custom HLO fusion passes, embedded NVSHMEM device APIs into Triton TTIR/MLIR codegen with cost-model mixture tiling, added symmetric memory coloring/runtime initialization, and enabled automated PTX NVSHMEM linkage.</li>
-            </ul>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">XLA / HLO</span>
-                <span class="tag">MLIR</span>
-                <span class="tag">Triton Codegen</span>
-                <span class="tag">NVSHMEM</span>
-                <span class="tag">C++</span>
-                <span class="tag">TP Inference</span>
-              </div>
-              <div class="artifact-links">
-                <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA PR #30028 &nearr;</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- NVIDIA cuTile / TileIR -->
-          <article class="card exp-card" id="exp-cutile">
-            <div class="exp-header">
-              <div>
-                <h3 class="card-title">Compute Architecture Intern &middot; cuTile / TileIR Team</h3>
-                <p class="exp-org">NVIDIA</p>
+            <!-- NVIDIA cuTile / TileIR -->
+            <article class="exp-item" id="exp-cutile">
+              <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-company-row">
+                      <h3 class="exp-company">NVIDIA</h3>
+                      <span class="role-badge badge-intern">Internship</span>
+                      <span class="loc-pill">CN</span>
+                    </div>
+                    <p class="exp-role">Compute Architecture Intern &middot; cuTile / TileIR Team</p>
+                  </div>
+                  <div class="exp-meta">
+                    <span class="meta-date">Jul 2024 &ndash; Jan 2025 <span class="meta-dur">(7 mos)</span></span>
+                  </div>
+                </div>
+                <ul class="card-bullets">
+                  <li>Developed the Triton front-end compiler on Blackwell (B100), switching Triton's TTGIR backend to NVIDIA TileIR / cuTile via custom C++ MLIR conversion passes lowering TTIR toward LLVM (unveiled at GTC Mar 2025; publicly released with CUDA 13.1 and upstream OpenAI Triton in Dec 2025).</li>
+                  <li>Extended Triton Python syntax for <strong>programmable warp specialization (PWS)</strong> overlapping load/store and compute; rewrote FlashAttention and BatchNorm kernels outperforming baseline OpenAI Triton.</li>
+                  <li>Built Jenkins-based multi-core functional and performance CI with frequency-locked benchmarking and <code>ncu</code> / <code>nsys</code> profiling analysis.</li>
+                </ul>
+                <div class="card-footer">
+                  <div class="tag-row">
+                    <span class="tag">Blackwell (B100)</span>
+                    <span class="tag">TileIR / cuTile</span>
+                    <span class="tag">MLIR</span>
+                    <span class="tag">Triton</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">ncu / nsys</span>
+                  </div>
+                  <div class="artifact-links">
+                    <a class="inline-link" href="https://cfp.scipy.org/scipy2025/talk/PBLESZ/" target="_blank" rel="noopener">SciPy 2025 Talk &nearr;</a>
+                  </div>
+                </div>
               </div>
-              <div class="exp-meta">
-                <span class="meta-date">Jul 2024 &ndash; Jan 2025</span>
-                <span class="meta-loc">CN</span>
-              </div>
-            </div>
-            <ul class="card-bullets">
-              <li>Developed the Triton front-end compiler on Blackwell (B100), switching Triton's TTGIR backend to NVIDIA TileIR / cuTile via custom C++ MLIR conversion passes lowering TTIR toward LLVM (unveiled at GTC Mar 2025; publicly released with CUDA 13.1 and upstream OpenAI Triton in Dec 2025).</li>
-              <li>Extended Triton Python syntax for <strong>programmable warp specialization (PWS)</strong> overlapping load/store and compute; rewrote FlashAttention and BatchNorm kernels outperforming baseline OpenAI Triton.</li>
-              <li>Built Jenkins-based multi-core functional and performance CI with frequency-locked benchmarking and <code>ncu</code> / <code>nsys</code> profiling analysis.</li>
-            </ul>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">Blackwell (B100)</span>
-                <span class="tag">TileIR / cuTile</span>
-                <span class="tag">MLIR</span>
-                <span class="tag">Triton</span>
-                <span class="tag">C++</span>
-                <span class="tag">ncu / nsys</span>
-              </div>
-              <div class="artifact-links">
-                <a class="inline-link" href="https://cfp.scipy.org/scipy2025/talk/PBLESZ/" target="_blank" rel="noopener">SciPy 2025 Talk &nearr;</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- ByteDance AML -->
-          <article class="card exp-card" id="exp-aml">
-            <div class="exp-header">
-              <div>
-                <h3 class="card-title">Machine Learning Engineer Intern &middot; Applied ML (Scientific Computing)</h3>
-                <p class="exp-org">ByteDance <span class="org-note">(now Anew Lab)</span></p>
+            <!-- ByteDance AML -->
+            <article class="exp-item" id="exp-aml">
+              <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-company-row">
+                      <h3 class="exp-company">ByteDance <span class="org-note">(now Anew Lab)</span></h3>
+                      <span class="role-badge badge-intern">Internship</span>
+                      <span class="loc-pill">CN</span>
+                    </div>
+                    <p class="exp-role">Machine Learning Engineer Intern &middot; Applied ML (Scientific Computing)</p>
+                  </div>
+                  <div class="exp-meta">
+                    <span class="meta-date">Feb 2023 &ndash; Jul 2023 <span class="meta-dur">(6 mos)</span></span>
+                  </div>
+                </div>
+                <ul class="card-bullets">
+                  <li>Built distributed training infrastructure over TB-scale <code>vePFS</code> parallel storage with PyTorch FSDP/DDP and YAML-defined automated training workflows.</li>
+                  <li>Trained and benchmarked GCN and Transformer architectures for multi-dimensional molecular QSAR modeling.</li>
+                </ul>
+                <div class="card-footer">
+                  <div class="tag-row">
+                    <span class="tag">PyTorch FSDP / DDP</span>
+                    <span class="tag">vePFS</span>
+                    <span class="tag">HPC</span>
+                    <span class="tag">Python</span>
+                  </div>
+                </div>
               </div>
-              <div class="exp-meta">
-                <span class="meta-date">Feb 2023 &ndash; Jul 2023</span>
-                <span class="meta-loc">CN</span>
-              </div>
-            </div>
-            <ul class="card-bullets">
-              <li>Built distributed training infrastructure over TB-scale <code>vePFS</code> parallel storage with PyTorch FSDP/DDP and YAML-defined automated training workflows.</li>
-              <li>Trained and benchmarked GCN and Transformer architectures for multi-dimensional molecular QSAR modeling.</li>
-            </ul>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">PyTorch FSDP / DDP</span>
-                <span class="tag">vePFS</span>
-                <span class="tag">HPC</span>
-                <span class="tag">Python</span>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </section>
 

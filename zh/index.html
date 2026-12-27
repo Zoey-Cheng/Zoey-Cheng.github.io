@@ -230,124 +230,157 @@
           <h2>工程经历</h2>
         </div>
 
-        <div class="stack-list">
-          <!-- ByteDance US 全职 -->
-          <article class="card exp-card" id="exp-bytedance">
-            <div class="exp-header">
-              <div>
-                <h3 class="card-title">Software Engineer II &middot; AI Search (ML Infra)</h3>
-                <p class="exp-org">ByteDance</p>
+        <!-- 全职 -->
+        <div class="exp-group">
+          <div class="exp-group-label">全职经历</div>
+          <div class="exp-timeline">
+            <article class="exp-item is-current" id="exp-bytedance">
+              <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-company-row">
+                      <h3 class="exp-company">ByteDance</h3>
+                      <span class="role-badge badge-fulltime">全职</span>
+                      <span class="loc-pill">US</span>
+                    </div>
+                    <p class="exp-role">Software Engineer II &middot; AI Search (ML Infra)</p>
+                  </div>
+                  <div class="exp-meta">
+                    <span class="meta-date">2026.02 &ndash; 至今</span>
+                  </div>
+                </div>
+                <ul class="card-bullets">
+                  <li>支持基于 Qwen 的多模态 AI 搜索模型训练与推理性能优化。</li>
+                  <li>覆盖大规模训练（基于 <code>VeOmni</code> 的 CT / SFT / Distillation）、RL 后训练（基于 <code>veRL</code> 的 GRPO / OPD）、推理（<code>SGLang</code> &amp; <code>TensorRT-LLM</code>）以及 EPD 分离部署优化。</li>
+                  <li>开发配套效率与建模工具：基于飞书/Lark bot 与 skills 的 LLM Agent 用于自动提交与调优；在任务提交前做显存与预期加速比的性能建模。</li>
+                </ul>
+                <div class="card-footer">
+                  <div class="tag-row">
+                    <span class="tag">VeOmni</span>
+                    <span class="tag">veRL</span>
+                    <span class="tag">SGLang</span>
+                    <span class="tag">TensorRT-LLM</span>
+                    <span class="tag">EPD Serving</span>
+                    <span class="tag">Multimodal Training</span>
+                  </div>
+                </div>
               </div>
-              <div class="exp-meta">
-                <span class="meta-date">2026.02 &ndash; 至今</span>
-                <span class="meta-loc">US</span>
-              </div>
-            </div>
-            <ul class="card-bullets">
-              <li>支持基于 Qwen 的多模态 AI 搜索模型训练与推理性能优化。</li>
-              <li>覆盖大规模训练（基于 <code>VeOmni</code> 的 CT / SFT / Distillation）、RL 后训练（基于 <code>veRL</code> 的 GRPO / OPD）、推理（<code>SGLang</code> &amp; <code>TensorRT-LLM</code>）以及 EPD 分离部署优化。</li>
-              <li>开发配套效率与建模工具：基于飞书/Lark bot 与 skills 的 LLM Agent 用于自动提交与调优；在任务提交前做显存与预期加速比的性能建模。</li>
-            </ul>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">VeOmni</span>
-                <span class="tag">veRL</span>
-                <span class="tag">SGLang</span>
-                <span class="tag">TensorRT-LLM</span>
-                <span class="tag">EPD Serving</span>
-                <span class="tag">Multimodal Training</span>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
+        </div>
 
-          <!-- NVIDIA XLA -->
-          <article class="card exp-card" id="exp-xla">
-            <div class="exp-header">
-              <div>
-                <h3 class="card-title">Deep Learning Compiler Intern &middot; XLA Team</h3>
-                <p class="exp-org">NVIDIA</p>
+        <!-- 实习 -->
+        <div class="exp-group">
+          <div class="exp-group-label">实习经历</div>
+          <div class="exp-timeline">
+            <!-- NVIDIA XLA -->
+            <article class="exp-item" id="exp-xla">
+              <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-company-row">
+                      <h3 class="exp-company">NVIDIA</h3>
+                      <span class="role-badge badge-intern">实习</span>
+                      <span class="loc-pill">US</span>
+                    </div>
+                    <p class="exp-role">Deep Learning Compiler Intern &middot; XLA Team</p>
+                  </div>
+                  <div class="exp-meta">
+                    <span class="meta-date">2025.06 &ndash; 2025.12 <span class="meta-dur">（7 个月）</span></span>
+                  </div>
+                </div>
+                <ul class="card-bullets">
+                  <li>参与 XLA 端到端深度学习编译器研发，覆盖训练、推理、并行与算子代码生成（支持 PyTorch / JAX / TF 于 NVIDIA GPU 与 Google TPU）。</li>
+                  <li>实现单 Kernel 内 <strong>NVSHMEM 计算&ndash;通信融合</strong>（个人项目，以 Gemma-2 TP 推理的 AllReduce + Softmax 为例）：注册自定义 HLO 融合 Pass，在 Triton TTIR / MLIR 中嵌入 NVSHMEM Device API 并结合 Cost Model 做混合 Tiling，补齐对称显存着色/运行时初始化及 PTX 自动链接。</li>
+                </ul>
+                <div class="card-footer">
+                  <div class="tag-row">
+                    <span class="tag">XLA / HLO</span>
+                    <span class="tag">MLIR</span>
+                    <span class="tag">Triton Codegen</span>
+                    <span class="tag">NVSHMEM</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">TP Inference</span>
+                  </div>
+                  <div class="artifact-links">
+                    <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA PR #30028 &nearr;</a>
+                  </div>
+                </div>
               </div>
-              <div class="exp-meta">
-                <span class="meta-date">2025.06 &ndash; 2025.12</span>
-                <span class="meta-loc">US</span>
-              </div>
-            </div>
-            <ul class="card-bullets">
-              <li>参与 XLA 端到端深度学习编译器研发，覆盖训练、推理、并行与算子代码生成（支持 PyTorch / JAX / TF 于 NVIDIA GPU 与 Google TPU）。</li>
-              <li>实现单 Kernel 内 <strong>NVSHMEM 计算&ndash;通信融合</strong>（个人项目，以 Gemma-2 TP 推理的 AllReduce + Softmax 为例）：注册自定义 HLO 融合 Pass，在 Triton TTIR / MLIR 中嵌入 NVSHMEM Device API 并结合 Cost Model 做混合 Tiling，补齐对称显存着色/运行时初始化及 PTX 自动链接。</li>
-            </ul>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">XLA / HLO</span>
-                <span class="tag">MLIR</span>
-                <span class="tag">Triton Codegen</span>
-                <span class="tag">NVSHMEM</span>
-                <span class="tag">C++</span>
-                <span class="tag">TP Inference</span>
-              </div>
-              <div class="artifact-links">
-                <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA PR #30028 &nearr;</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- NVIDIA cuTile / TileIR -->
-          <article class="card exp-card" id="exp-cutile">
-            <div class="exp-header">
-              <div>
-                <h3 class="card-title">Compute Architecture Intern &middot; cuTile / TileIR Team</h3>
-                <p class="exp-org">NVIDIA</p>
+            <!-- NVIDIA cuTile / TileIR -->
+            <article class="exp-item" id="exp-cutile">
+              <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-company-row">
+                      <h3 class="exp-company">NVIDIA</h3>
+                      <span class="role-badge badge-intern">实习</span>
+                      <span class="loc-pill">CN</span>
+                    </div>
+                    <p class="exp-role">Compute Architecture Intern &middot; cuTile / TileIR Team</p>
+                  </div>
+                  <div class="exp-meta">
+                    <span class="meta-date">2024.07 &ndash; 2025.01 <span class="meta-dur">（7 个月）</span></span>
+                  </div>
+                </div>
+                <ul class="card-bullets">
+                  <li>开发面向 Blackwell（B100）的 Triton 前端编译器，将后端由 TTGIR 切换至 NVIDIA TileIR / cuTile，使用 C++ 与 MLIR 实现 TTIR 到底层 IR/LLVM 的转换 Pass（2025.03 GTC 首秀，2025.12 随 CUDA 13.1 与 OpenAI Triton 公开发布）。</li>
+                  <li>扩展 Triton Python 语法以支持<strong>可编程 Warp Specialization（PWS）</strong>，实现访存与计算重叠；重写 FlashAttention 与 BatchNorm 等算子，性能超过原版 OpenAI Triton。</li>
+                  <li>搭建基于 Jenkins 的多核并行功能/性能回归 CI，结合锁频测试与 <code>ncu</code> / <code>nsys</code> 开展性能剖析。</li>
+                </ul>
+                <div class="card-footer">
+                  <div class="tag-row">
+                    <span class="tag">Blackwell (B100)</span>
+                    <span class="tag">TileIR / cuTile</span>
+                    <span class="tag">MLIR</span>
+                    <span class="tag">Triton</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">ncu / nsys</span>
+                  </div>
+                  <div class="artifact-links">
+                    <a class="inline-link" href="https://cfp.scipy.org/scipy2025/talk/PBLESZ/" target="_blank" rel="noopener">SciPy 2025 分享 &nearr;</a>
+                  </div>
+                </div>
               </div>
-              <div class="exp-meta">
-                <span class="meta-date">2024.07 &ndash; 2025.01</span>
-                <span class="meta-loc">CN</span>
-              </div>
-            </div>
-            <ul class="card-bullets">
-              <li>开发面向 Blackwell（B100）的 Triton 前端编译器，将后端由 TTGIR 切换至 NVIDIA TileIR / cuTile，使用 C++ 与 MLIR 实现 TTIR 到底层 IR/LLVM 的转换 Pass（2025.03 GTC 首秀，2025.12 随 CUDA 13.1 与 OpenAI Triton 公开发布）。</li>
-              <li>扩展 Triton Python 语法以支持<strong>可编程 Warp Specialization（PWS）</strong>，实现访存与计算重叠；重写 FlashAttention 与 BatchNorm 等算子，性能超过原版 OpenAI Triton。</li>
-              <li>搭建基于 Jenkins 的多核并行功能/性能回归 CI，结合锁频测试与 <code>ncu</code> / <code>nsys</code> 开展性能剖析。</li>
-            </ul>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">Blackwell (B100)</span>
-                <span class="tag">TileIR / cuTile</span>
-                <span class="tag">MLIR</span>
-                <span class="tag">Triton</span>
-                <span class="tag">C++</span>
-                <span class="tag">ncu / nsys</span>
-              </div>
-              <div class="artifact-links">
-                <a class="inline-link" href="https://cfp.scipy.org/scipy2025/talk/PBLESZ/" target="_blank" rel="noopener">SciPy 2025 分享 &nearr;</a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- ByteDance AML -->
-          <article class="card exp-card" id="exp-aml">
-            <div class="exp-header">
-              <div>
-                <h3 class="card-title">Machine Learning Engineer Intern &middot; Applied ML（科学计算）</h3>
-                <p class="exp-org">ByteDance <span class="org-note">（现已独立为 Anew Lab）</span></p>
+            <!-- ByteDance AML -->
+            <article class="exp-item" id="exp-aml">
+              <div class="exp-rail" aria-hidden="true"><span class="exp-dot"></span></div>
+              <div class="card exp-card">
+                <div class="exp-header">
+                  <div>
+                    <div class="exp-company-row">
+                      <h3 class="exp-company">ByteDance <span class="org-note">（现已独立为 Anew Lab）</span></h3>
+                      <span class="role-badge badge-intern">实习</span>
+                      <span class="loc-pill">CN</span>
+                    </div>
+                    <p class="exp-role">Machine Learning Engineer Intern &middot; Applied ML（科学计算）</p>
+                  </div>
+                  <div class="exp-meta">
+                    <span class="meta-date">2023.02 &ndash; 2023.07 <span class="meta-dur">（6 个月）</span></span>
+                  </div>
+                </div>
+                <ul class="card-bullets">
+                  <li>基于 TB 级并行文件系统 <code>vePFS</code> 与 PyTorch FSDP/DDP 搭建分布式训练基建，并通过 YAML 定义自动化训练流水线。</li>
+                  <li>针对多维分子数据训练 GCN 与 Transformer 等 QSAR 模型并构建 SOTA 评测基准。</li>
+                </ul>
+                <div class="card-footer">
+                  <div class="tag-row">
+                    <span class="tag">PyTorch FSDP / DDP</span>
+                    <span class="tag">vePFS</span>
+                    <span class="tag">HPC</span>
+                    <span class="tag">Python</span>
+                  </div>
+                </div>
               </div>
-              <div class="exp-meta">
-                <span class="meta-date">2023.02 &ndash; 2023.07</span>
-                <span class="meta-loc">CN</span>
-              </div>
-            </div>
-            <ul class="card-bullets">
-              <li>基于 TB 级并行文件系统 <code>vePFS</code> 与 PyTorch FSDP/DDP 搭建分布式训练基建，并通过 YAML 定义自动化训练流水线。</li>
-              <li>针对多维分子数据训练 GCN 与 Transformer 等 QSAR 模型并构建 SOTA 评测基准。</li>
-            </ul>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">PyTorch FSDP / DDP</span>
-                <span class="tag">vePFS</span>
-                <span class="tag">HPC</span>
-                <span class="tag">Python</span>
-              </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </section>
 

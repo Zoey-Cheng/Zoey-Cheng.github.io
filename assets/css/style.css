@@ -134,12 +134,26 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Chinese typography tuning: modern clean sans-serif (PingFang SC / Noto Sans SC) with refined semibold headings */
+/* Chinese typography tuning: warm LXGW WenKai Screen for prose + crisp sans-serif structure */
 html[lang^="zh"] body {
   font-family: "Roboto", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  font-size: 15px;
-  line-height: 1.76;
+  font-size: 15.2px;
+  line-height: 1.78;
   letter-spacing: 0.01em;
+}
+
+html[lang^="zh"]:not([data-theme="dark"]) body {
+  color: #2d333b;
+}
+
+html[lang^="zh"] .bio-prose,
+html[lang^="zh"] .timeline-list,
+html[lang^="zh"] .card-bullets,
+html[lang^="zh"] .notes-banner-desc,
+html[lang^="zh"] .proj-desc {
+  font-family: "Roboto", "LXGW WenKai", "LXGW WenKai Screen", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 15.6px;
+  line-height: 1.84;
 }
 
 html[lang^="zh"] h1,
@@ -150,7 +164,7 @@ html[lang^="zh"] h3 {
 }
 
 html[lang^="zh"] strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 h1, h2, h3 {
@@ -690,7 +704,85 @@ strong {
   font-size: 1.02rem;
 }
 
-/* Experience Cards */
+/* Experience Groups & Vertical Timeline Rail */
+.exp-group + .exp-group {
+  margin-top: 24px;
+}
+
+.exp-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lapis);
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exp-group-label::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.exp-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 14px;
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.exp-item:last-child {
+  padding-bottom: 0;
+}
+
+.exp-rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.exp-rail::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: -22px;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: var(--border-strong);
+}
+
+.exp-item:last-child .exp-rail::before {
+  display: none;
+}
+
+.exp-dot {
+  width: 11px;
+  height: 11px;
+  margin-top: 22px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--lapis);
+  position: relative;
+  z-index: 1;
+}
+
+.exp-item.is-current .exp-dot {
+  background: var(--lapis);
+}
+
 .exp-header {
   display: flex;
   justify-content: space-between;
@@ -699,16 +791,60 @@ strong {
   margin-bottom: 10px;
 }
 
-.exp-org {
-  font-size: 0.88rem;
+.exp-company-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exp-company {
+  font-size: 1.12rem;
+  color: var(--text-strong);
+}
+
+.role-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.badge-fulltime {
+  background: var(--lapis);
+  color: var(--lapis-fg);
+}
+
+.badge-intern {
+  background: var(--badge-purple-bg);
+  color: var(--badge-purple-fg);
+}
+
+.loc-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+  line-height: 1.35;
+}
+
+.exp-role {
+  font-size: 0.92rem;
   color: var(--lapis);
   font-weight: 700;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .org-note {
   color: var(--text-muted);
   font-weight: 400;
+  font-size: 0.88rem;
 }
 
 .exp-meta {
@@ -717,18 +853,19 @@ strong {
   align-items: flex-end;
   text-align: right;
   flex-shrink: 0;
-  gap: 2px;
+  padding-top: 2px;
 }
 
 .meta-date {
   font-family: var(--font-mono);
-  font-size: 0.77rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-strong);
   white-space: nowrap;
 }
 
-.meta-loc {
-  font-size: 0.79rem;
+.meta-dur {
+  font-weight: 400;
   color: var(--text-muted);
 }
 
@@ -1189,6 +1326,14 @@ strong {
   }
 
   .quickref-hint {
+    display: none;
+  }
+
+  .exp-item {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-rail {
     display: none;
   }
 
