@@ -1206,9 +1206,13 @@ strong {
 
 .edu-card {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
-  padding: 15px 17px;
+  padding: 14px 16px;
+}
+
+.edu-card .org-logo {
+  margin-top: 0;
 }
 
 .edu-body {
