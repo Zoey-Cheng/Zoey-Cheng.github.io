@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ziyun Cheng — ML Systems 工程师</title>
+  <meta name="description" content="Ziyun Cheng — ByteDance AI Search ML Infra 工程师（前 NVIDIA XLA 与 cuTile/TileIR 编译器实习）。专注大规模 LLM 与多模态训练、RL 后训练、推理优化与 GPU 编译器。">
+  <meta property="og:title" content="Ziyun Cheng — ML Systems 工程师">
+  <meta property="og:description" content="ML Infra @ ByteDance · ex-Compiler @ NVIDIA (XLA, cuTile/TileIR) · MLSys 双语自学笔记作者（17 篇笔记 + 14 个可运行 Colab）。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zoey-cheng.github.io/zh/">
+  <link rel="canonical" href="https://zoey-cheng.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://zoey-cheng.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoey-cheng.github.io/zh/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body id="top">
+
+  <!-- 顶栏导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Ziyun Cheng</a>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="移动端目录导航">
+        <a href="#about" class="toc-link is-active">关于我</a>
+        <a href="#highlights" class="toc-link">主要动态</a>
+        <a href="#experience" class="toc-link">工程经历</a>
+        <a href="#writing" class="toc-link">MLSys 学习笔记</a>
+        <a href="#projects" class="toc-link">开源与系统项目</a>
+        <a href="#education" class="toc-link">技术栈与教育</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="notes-pill" href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">
+          <span>学习笔记</span>
+          <svg class="icon-xs" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M5 11L11 5M6.5 5H11V9.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="lang-pill" role="group" aria-label="语言切换">
+          <a class="lang-pill__item" href="../" hreflang="en">EN</a>
+          <a class="lang-pill__item is-active" href="./" hreflang="zh-Hans" aria-current="page">中文</a>
+        </div>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深浅色主题">
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6"/>
+            <path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M16.2 11.7A6.5 6.5 0 0 1 8.3 3.8a6.7 6.7 0 1 0 7.9 7.9Z" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 左右两列布局 -->
+  <div class="container page-shell">
+
+    <!-- 左侧固定名片栏 -->
+    <aside class="profile-sidebar" aria-label="个人名片与目录">
+      <div class="sidebar-sticky">
+        <div class="profile-top">
+          <img
+            src="../assets/img/Ziyun-Cheng-self.jpg"
+            alt="Ziyun Cheng"
+            class="profile-avatar"
+            width="164"
+            height="164"
+            loading="eager"
+          >
+          <div class="profile-identity">
+            <h1 class="profile-name">Ziyun Cheng</h1>
+            <p class="profile-role">ML Infra 工程师</p>
+            <p class="profile-org">ByteDance &middot; AI Search</p>
+            <p class="profile-meta">US &middot; ex-NVIDIA</p>
+          </div>
+        </div>
+
+        <!-- 社交图标 -->
+        <div class="social-row" aria-label="社交链接">
+          <a class="social-btn" href="mailto:ziyun_cheng@outlook.com" title="Email" aria-label="Email">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="3.5" width="12" height="9" rx="1.5"/>
+              <path d="M2.5 4.2 8 8.4l5.5-4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="social-btn" href="https://github.com/Zoey-Cheng" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M8 1.5a6.5 6.5 0 0 0-2.05 12.67c.32.06.44-.14.44-.31v-1.1c-1.81.39-2.19-.87-2.19-.87-.3-.75-.72-.95-.72-.95-.59-.4.04-.4.04-.4.65.05 1 .67 1 .67.58 1 1.53.71 1.9.54.06-.42.23-.71.41-.87-1.45-.16-2.97-.72-2.97-3.22 0-.71.26-1.29.67-1.75-.07-.16-.29-.83.06-1.73 0 0 .55-.18 1.79.67a6.2 6.2 0 0 1 3.26 0c1.24-.85 1.79-.67 1.79-.67.35.9.13 1.57.06 1.73.42.46.67 1.04.67 1.75 0 2.5-1.52 3.06-2.98 3.22.24.2.44.6.44 1.21v1.8c0 .17.12.37.45.31A6.5 6.5 0 0 0 8 1.5Z"/>
+            </svg>
+          </a>
+          <a class="social-btn" href="https://www.linkedin.com/in/zy-cheng/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M3.2 2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6ZM2.1 5.8h2.2v7.9H2.1V5.8Zm3.7 0H8v1.1h.03c.3-.57 1.05-1.18 2.17-1.18 2.32 0 2.75 1.53 2.75 3.51v4.47h-2.22v-3.96c0-.95-.02-2.16-1.32-2.16-1.32 0-1.52 1.03-1.52 2.09v4.03H5.8V5.8Z"/>
+            </svg>
+          </a>
+          <a class="social-btn" href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener" title="MLSys 自学笔记" aria-label="MLSys 自学笔记">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2.5 3.5h4.2a1.8 1.8 0 0 1 1.3.6 1.8 1.8 0 0 1 1.3-.6h4.2v9H9.3a1.8 1.8 0 0 0-1.3.6 1.8 1.8 0 0 0-1.3-.6H2.5v-9Z" stroke-linejoin="round"/>
+              <path d="M8 4.1v9" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 主按钮 -->
+        <div class="sidebar-actions">
+          <a class="btn btn-primary btn-block" href="../files/ZiyunCheng-Resume.pdf" target="_blank" rel="noopener">
+            <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 2.5h5.2L12.5 5.8v7.7H4v-11Z" stroke-linejoin="round"/>
+              <path d="M9 2.5V6h3.5M6 8.8h4M6 11h2.8" stroke-linecap="round"/>
+            </svg>
+            <span>简历 (PDF)</span>
+          </a>
+          <a class="btn btn-secondary btn-block" href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">
+            <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2.5 3.5h4.2a1.8 1.8 0 0 1 1.3.6 1.8 1.8 0 0 1 1.3-.6h4.2v9H9.3a1.8 1.8 0 0 0-1.3.6 1.8 1.8 0 0 0-1.3-.6H2.5v-9Z" stroke-linejoin="round"/>
+              <path d="M8 4.1v9" stroke-linecap="round"/>
+            </svg>
+            <span>MLSys 学习笔记 &nearr;</span>
+          </a>
+        </div>
+
+        <!-- 页面目录 -->
+        <nav class="sidebar-toc" aria-label="页面目录">
+          <a href="#about" class="toc-link is-active">关于我</a>
+          <a href="#highlights" class="toc-link">主要动态</a>
+          <a href="#experience" class="toc-link">工程经历</a>
+          <a href="#writing" class="toc-link">MLSys 学习笔记</a>
+          <a href="#projects" class="toc-link">开源与系统项目</a>
+          <a href="#education" class="toc-link">技术栈与教育</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <main class="main-content">
+
+      <!-- 关于我 -->
+      <section id="about" class="section section-first">
+        <div class="section-head">
+          <h2>关于我</h2>
+        </div>
+        <p class="about-tagline">
+          ML Infra @ <a href="#exp-bytedance">ByteDance</a>
+          <span class="sep">&middot;</span>
+          ex-Compiler @ <a href="#exp-xla">NVIDIA (XLA, cuTile/TileIR)</a>
+          <span class="sep">&middot;</span>
+          ex-AML @ <a href="#exp-aml">ByteDance</a>
+          <span class="sep">&middot;</span>
+          <a href="#education">SJTU &amp; NYU</a> CS
+        </p>
+
+        <div class="bio-prose">
+          <p>
+            目前主要从事 <strong>ML Systems</strong> 方向，关注大规模 LLM 与多模态模型的性能优化。
+          </p>
+          <ul class="bio-list">
+            <li><strong>现在 &middot; ByteDance US（AI Search ML Infra）：</strong>负责 Qwen 系列多模态模型的训练、推理、RL 与算子相关性能优化。</li>
+            <li>
+              <strong>此前 &middot; NVIDIA（两段 ML Compiler 实习，偏底层架构与编译器）：</strong>
+              <ul class="bio-sublist">
+                <li><strong>NVIDIA XLA</strong> &mdash; 偏上层图优化：基于 NVSHMEM 的单 Kernel 计算&ndash;通信融合（<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA #30028</a>）。</li>
+                <li><strong>NVIDIA cuTile / TileIR</strong> &mdash; 偏底层 Blackwell 架构：Triton 前端编译器与可编程 Warp Specialization（<a href="https://cfp.scipy.org/scipy2025/talk/PBLESZ/" target="_blank" rel="noopener">SciPy 2025</a>，随 CUDA 13.1 公开）。</li>
+              </ul>
+            </li>
+            <li><strong>更早经历：</strong>在 <strong>ByteDance AML 科学计算团队</strong>（现 <strong>Anew Lab</strong>）从偏算法方向起步；后在 <strong>NYU Systems Lab</strong> 参与 3D Gaussian Splatting 分布式计算项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 的实习。</li>
+            <li><strong>学习笔记：</strong>从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 主要动态 -->
+      <section id="highlights" class="section">
+        <div class="section-head">
+          <h2>主要动态</h2>
+        </div>
+        <ul class="timeline-list">
+          <li>
+            <span class="tl-date">2026</span>
+            <span class="tl-body">
+              上线中英双语 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">中文</a> / <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">EN</a>），目前包含 17 篇笔记与 14 个可运行 Notebook，覆盖 LLM/VLM/Diffusion、分布式训练、RL、推理与 CUDA 算子。
+            </span>
+          </li>
+          <li>
+            <span class="tl-date">2026.02</span>
+            <span class="tl-body">
+              加入 <strong>ByteDance US（AI Search &mdash; ML Infra）</strong>全职担任 Software Engineer II，负责多模态模型训推与 RL 系统性能优化。
+            </span>
+          </li>
+          <li>
+            <span class="tl-date">2025.12</span>
+            <span class="tl-body">
+              参与开发的 <strong>NVIDIA TileIR / cuTile</strong> 编译器随 CUDA 13.1 与 OpenAI Triton 公开发布；同月于 <strong>NYU</strong> 获计算机科学硕士学位（GPA 4.0）。
+            </span>
+          </li>
+          <li>
+            <span class="tl-date">2025</span>
+            <span class="tl-body">
+              NVIDIA XLA 实习期间向 <a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA (#30028)</a> 贡献面向 TP 推理的单 Kernel <strong>NVSHMEM 计算&ndash;通信融合</strong>。
+            </span>
+          </li>
+          <li>
+            <span class="tl-date">2024</span>
+            <span class="tl-body">
+              作为开源贡献者参与 NYU Systems Lab 的 <a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a> 分布式训练与 CUDA 融合算子开发（关联论文 <a href="https://arxiv.org/abs/2406.18533" target="_blank" rel="noopener">arXiv:2406.18533</a>）。
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 工程经历 -->
+      <section id="experience" class="section">
+        <div class="section-head">
+          <h2>工程经历</h2>
+        </div>
+
+        <div class="stack-list">
+          <!-- ByteDance US 全职 -->
+          <article class="card exp-card" id="exp-bytedance">
+            <div class="exp-header">
+              <div>
+                <h3 class="card-title">Software Engineer II &middot; AI Search (ML Infra)</h3>
+                <p class="exp-org">ByteDance</p>
+              </div>
+              <div class="exp-meta">
+                <span class="meta-date">2026.02 &ndash; 至今</span>
+                <span class="meta-loc">US</span>
+              </div>
+            </div>
+            <ul class="card-bullets">
+              <li>支持基于 Qwen 的多模态 AI 搜索模型训练与推理性能优化。</li>
+              <li>覆盖大规模训练（基于 <code>VeOmni</code> 的 CT / SFT / Distillation）、RL 后训练（基于 <code>veRL</code> 的 GRPO / OPD）、推理（<code>SGLang</code> &amp; <code>TensorRT-LLM</code>）以及 EPD 分离部署优化。</li>
+              <li>开发配套效率与建模工具：基于飞书/Lark bot 与 skills 的 LLM Agent 用于自动提交与调优；在任务提交前做显存与预期加速比的性能建模。</li>
+            </ul>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span class="tag">VeOmni</span>
+                <span class="tag">veRL</span>
+                <span class="tag">SGLang</span>
+                <span class="tag">TensorRT-LLM</span>
+                <span class="tag">EPD Serving</span>
+                <span class="tag">Multimodal Training</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- NVIDIA XLA -->
+          <article class="card exp-card" id="exp-xla">
+            <div class="exp-header">
+              <div>
+                <h3 class="card-title">Deep Learning Compiler Intern &middot; XLA Team</h3>
+                <p class="exp-org">NVIDIA</p>
+              </div>
+              <div class="exp-meta">
+                <span class="meta-date">2025.06 &ndash; 2025.12</span>
+                <span class="meta-loc">US</span>
+              </div>
+            </div>
+            <ul class="card-bullets">
+              <li>参与 XLA 端到端深度学习编译器研发，覆盖训练、推理、并行与算子代码生成（支持 PyTorch / JAX / TF 于 NVIDIA GPU 与 Google TPU）。</li>
+              <li>实现单 Kernel 内 <strong>NVSHMEM 计算&ndash;通信融合</strong>（个人项目，以 Gemma-2 TP 推理的 AllReduce + Softmax 为例）：注册自定义 HLO 融合 Pass，在 Triton TTIR / MLIR 中嵌入 NVSHMEM Device API 并结合 Cost Model 做混合 Tiling，补齐对称显存着色/运行时初始化及 PTX 自动链接。</li>
+            </ul>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span class="tag">XLA / HLO</span>
+                <span class="tag">MLIR</span>
+                <span class="tag">Triton Codegen</span>
+                <span class="tag">NVSHMEM</span>
+                <span class="tag">C++</span>
+                <span class="tag">TP Inference</span>
+              </div>
+              <div class="artifact-links">
+                <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">OpenXLA PR #30028 &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- NVIDIA cuTile / TileIR -->
+          <article class="card exp-card" id="exp-cutile">
+            <div class="exp-header">
+              <div>
+                <h3 class="card-title">Compute Architecture Intern &middot; cuTile / TileIR Team</h3>
+                <p class="exp-org">NVIDIA</p>
+              </div>
+              <div class="exp-meta">
+                <span class="meta-date">2024.07 &ndash; 2025.01</span>
+                <span class="meta-loc">CN</span>
+              </div>
+            </div>
+            <ul class="card-bullets">
+              <li>开发面向 Blackwell（B100）的 Triton 前端编译器，将后端由 TTGIR 切换至 NVIDIA TileIR / cuTile，使用 C++ 与 MLIR 实现 TTIR 到底层 IR/LLVM 的转换 Pass（2025.03 GTC 首秀，2025.12 随 CUDA 13.1 与 OpenAI Triton 公开发布）。</li>
+              <li>扩展 Triton Python 语法以支持<strong>可编程 Warp Specialization（PWS）</strong>，实现访存与计算重叠；重写 FlashAttention 与 BatchNorm 等算子，性能超过原版 OpenAI Triton。</li>
+              <li>搭建基于 Jenkins 的多核并行功能/性能回归 CI，结合锁频测试与 <code>ncu</code> / <code>nsys</code> 开展性能剖析。</li>
+            </ul>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span class="tag">Blackwell (B100)</span>
+                <span class="tag">TileIR / cuTile</span>
+                <span class="tag">MLIR</span>
+                <span class="tag">Triton</span>
+                <span class="tag">C++</span>
+                <span class="tag">ncu / nsys</span>
+              </div>
+              <div class="artifact-links">
+                <a class="inline-link" href="https://cfp.scipy.org/scipy2025/talk/PBLESZ/" target="_blank" rel="noopener">SciPy 2025 分享 &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ByteDance AML -->
+          <article class="card exp-card" id="exp-aml">
+            <div class="exp-header">
+              <div>
+                <h3 class="card-title">Machine Learning Engineer Intern &middot; Applied ML（科学计算）</h3>
+                <p class="exp-org">ByteDance <span class="org-note">（现已独立为 Anew Lab）</span></p>
+              </div>
+              <div class="exp-meta">
+                <span class="meta-date">2023.02 &ndash; 2023.07</span>
+                <span class="meta-loc">CN</span>
+              </div>
+            </div>
+            <ul class="card-bullets">
+              <li>基于 TB 级并行文件系统 <code>vePFS</code> 与 PyTorch FSDP/DDP 搭建分布式训练基建，并通过 YAML 定义自动化训练流水线。</li>
+              <li>针对多维分子数据训练 GCN 与 Transformer 等 QSAR 模型并构建 SOTA 评测基准。</li>
+            </ul>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span class="tag">PyTorch FSDP / DDP</span>
+                <span class="tag">vePFS</span>
+                <span class="tag">HPC</span>
+                <span class="tag">Python</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 精选技术笔记与可运行代码（直连中文学习站） -->
+      <section id="writing" class="section">
+        <div class="section-head">
+          <h2>MLSys 学习笔记与代码目录</h2>
+        </div>
+
+        <!-- 紧凑总览横幅 -->
+        <div class="notes-banner">
+          <div class="notes-banner-top">
+            <div class="notes-banner-title-row">
+              <h3 class="notes-banner-title">MLSys 自学笔记</h3>
+              <span class="stat-pill">17 篇笔记</span>
+              <span class="stat-pill">14 个 Notebook</span>
+              <span class="stat-pill">中英双语</span>
+            </div>
+            <div class="notes-banner-actions">
+              <a class="btn btn-primary btn-sm" href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">进入学习站 &nearr;</a>
+              <a class="btn btn-secondary btn-sm" href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English &nearr;</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </div>
+          <p class="notes-banner-desc">
+            个人整理的开源 MLSys 笔记与配套可运行 PyTorch / Ray / CUDA 代码，覆盖 RL 后训练、推理、GPU 算子、分布式训练与模型架构。
+          </p>
+        </div>
+
+        <!-- 紧凑分组目录表 -->
+        <div class="notes-table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th class="col-topic">专题</th>
+                <th class="col-note">笔记目录</th>
+                <th class="col-code">代码简介</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- RL 后训练 -->
+              <tr class="group-start">
+                <td class="col-topic" rowspan="4"><span class="topic-badge badge-purple">RL 系统</span></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_03_%E8%AE%AD%E6%8E%A8%E5%8D%8F%E5%90%8C.html" target="_blank" rel="noopener">训推协同（同步与异步）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/13_sync_async_ray.ipynb" target="_blank" rel="noopener">Ray 同步 / 异步简化调度 &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_05_diffusionRL.html" target="_blank" rel="noopener">Diffusion RL（对比 LLM RL）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/15_diffusion_grpo.ipynb" target="_blank" rel="noopener">Diffusion GRPO 简化实现 &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_02_%E7%AE%97%E6%B3%95%E6%BC%94%E5%8C%96.html" target="_blank" rel="noopener">算法演化（DPO / GRPO / DAPO / OPD）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/12_dpo_grpo_opd.ipynb" target="_blank" rel="noopener">DPO / GRPO / OPD &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/04_RL/04_01_RL%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">RL 训练基础（Loop 与 RLHF-PPO）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/11_basic_ppo.ipynb" target="_blank" rel="noopener">Basic PPO &nearr;</a></td>
+              </tr>
+
+              <!-- 推理与算子 -->
+              <tr class="group-start">
+                <td class="col-topic"><span class="topic-badge badge-blue">推理优化</span></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/05_%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/05_01_%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">推理基础（PD / 指标 / KV Cache）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/08_mini_inference.ipynb" target="_blank" rel="noopener">mini inference &nearr;</a></td>
+              </tr>
+              <tr class="group-start">
+                <td class="col-topic"><span class="topic-badge badge-amber">CUDA 算子</span></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/06_%E7%AE%97%E5%AD%90/05_01_CUDA%E5%85%A5%E9%97%A8.html" target="_blank" rel="noopener">算子手写 (1) &mdash; CUDA 入门 op</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/02-cuda-ops.ipynb" target="_blank" rel="noopener">基础 CUDA 算子 &nearr;</a></td>
+              </tr>
+
+              <!-- 分布式与训练 -->
+              <tr class="group-start">
+                <td class="col-topic" rowspan="3"><span class="topic-badge badge-blue">训练与并行</span></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/02_%E8%AE%AD%E7%BB%83%E7%AD%96%E7%95%A5/02_01_%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">分布式背景知识（通信 / 单卡计算流）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/03-distributed-demo.ipynb" target="_blank" rel="noopener">通信原语 + DDP demo &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_01_Pretrain.html" target="_blank" rel="noopener">预训练 Pretrain</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/04_mini_pretrain.ipynb" target="_blank" rel="noopener">mini pretrain &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/03_%E8%AE%AD%E7%BB%83%E6%96%B9%E6%B3%95/03_02_SFT.html" target="_blank" rel="noopener">监督微调 SFT</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/05_mini_lora_sft.ipynb" target="_blank" rel="noopener">mini LoRA SFT &nearr;</a></td>
+              </tr>
+
+              <!-- 模型基础 -->
+              <tr class="group-start">
+                <td class="col-topic" rowspan="5"><span class="topic-badge badge-coral">模型基础</span></td>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_01_Transformer.html" target="_blank" rel="noopener">Transformer 详解（以 LLaMA 为例）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/01-mini-llama.ipynb" target="_blank" rel="noopener">mini LLaMA &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_02_MoE.html" target="_blank" rel="noopener">MoE 详解（DeepSeek V1 / Qwen3）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/06_mini_moe_qwen3.ipynb" target="_blank" rel="noopener">mini MoE / Qwen3 &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_03_VLM.html" target="_blank" rel="noopener">VLM 详解（Qwen2-VL / DeepSeek-OCR）</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/09_mini_vlm.ipynb" target="_blank" rel="noopener">mini VLM / Qwen2-VL &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_04_Diffusion%E5%9F%BA%E7%A1%80.html" target="_blank" rel="noopener">Diffusion (上) &mdash; VAE 到 DDPM / DDIM</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/07_basic_ddim.ipynb" target="_blank" rel="noopener">Basic DDIM &nearr;</a></td>
+              </tr>
+              <tr>
+                <td class="col-note"><a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/01_%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80/01_05_Diffusion%E8%BF%9B%E9%98%B6.html" target="_blank" rel="noopener">Diffusion (下) &mdash; Latent Diffusion 到 DiT / FLUX</a></td>
+                <td class="col-code"><a class="code-summary-link" href="https://github.com/Zoey-Cheng/MLSys-Learning-Notes/blob/main/code/10_mini_sd_flux.ipynb" target="_blank" rel="noopener">mini SD / FLUX &nearr;</a></td>
+              </tr>
+
+              <!-- 手写题速查 -->
+              <tr class="group-start">
+                <td class="col-topic"><span class="topic-badge badge-neutral">手写速查</span></td>
+                <td class="col-note">
+                  <div class="quickref-inline">
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_01_%E6%A8%A1%E5%9E%8B.html" target="_blank" rel="noopener">模型篇 &nearr;</a>
+                    <span class="sep">&middot;</span>
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_02_%E6%8E%A8%E7%90%86.html" target="_blank" rel="noopener">推理篇 &nearr;</a>
+                    <span class="sep">&middot;</span>
+                    <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/07_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99%E9%A2%98/07_03_%E7%AE%97%E5%AD%90CUDA.html" target="_blank" rel="noopener">算子 / CUDA 篇 &nearr;</a>
+                  </div>
+                </td>
+                <td class="col-code"><span class="code-summary-muted">手写实现速查</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 代表开源与系统项目 -->
+      <section id="projects" class="section">
+        <div class="section-head">
+          <h2>代表开源与系统项目</h2>
+        </div>
+
+        <!-- 后续新增 Miles PR 或公开技术文章时，可在下方继续添加 <article class="card proj-card"> -->
+        <div class="two-col-grid">
+          <article class="card proj-card">
+            <div class="proj-head">
+              <h3 class="card-title">Grendel-GS</h3>
+              <span class="meta-date">2024</span>
+            </div>
+            <p class="proj-sub">NYU Systems Lab &middot; 开源贡献者</p>
+            <p class="proj-desc">
+              面向 3D Gaussian Splatting 的多卡分布式训练系统，支持数据并行、模型并行与 All-to-All 动态负载均衡（16 卡扩展至 4040 万高斯点）。编写 <strong>CUDA 融合 SSIM + L1 PyTorch 算子</strong>，将 Loss 计算耗时降至 <strong>54.2%</strong>。
+            </p>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span class="tag">CUDA</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">All-to-All</span>
+              </div>
+              <div class="artifact-links">
+                <a class="inline-link" href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">GitHub &nearr;</a>
+                <a class="inline-link" href="https://arxiv.org/abs/2406.18533" target="_blank" rel="noopener">论文 &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj-card">
+            <div class="proj-head">
+              <h3 class="card-title">LayerSkip-Sparse</h3>
+              <span class="meta-date">2025</span>
+            </div>
+            <p class="proj-sub">面向 LLM 推理的稀疏自投机解码</p>
+            <p class="proj-desc">
+              将 2:4 结构化稀疏与自适应自投机解码结合，支持端到端稀疏草稿模型推理；针对稀疏注意力草稿/目标协同场景重新设计 KV Cache 复用控制策略。
+            </p>
+            <div class="card-footer">
+              <div class="tag-row">
+                <span class="tag">LLM Inference</span>
+                <span class="tag">Speculative</span>
+                <span class="tag">2:4 Sparsity</span>
+              </div>
+              <div class="artifact-links">
+                <a class="inline-link" href="https://github.com/Zoey-Cheng/LayerSkip-Sparse" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 技术栈与教育背景 -->
+      <section id="education" class="section">
+        <div class="two-col-grid">
+          <div class="card compact-card">
+            <h2 class="compact-heading">技术方向</h2>
+            <dl class="stack-dl">
+              <div class="stack-row">
+                <dt>训练与 RL</dt>
+                <dd>PyTorch, VeOmni, veRL, FSDP / DDP, 混合并行, GRPO / OPD</dd>
+              </div>
+              <div class="stack-row">
+                <dt>推理与部署</dt>
+                <dd>SGLang, TensorRT-LLM, EPD 分离部署, 投机解码, KV Cache</dd>
+              </div>
+              <div class="stack-row">
+                <dt>编译器与 GPU</dt>
+                <dd>CUDA, Triton, XLA / HLO, MLIR, TileIR / cuTile, NVSHMEM, NCCL, <code>nsys</code> / <code>ncu</code></dd>
+              </div>
+              <div class="stack-row">
+                <dt>编程语言</dt>
+                <dd>C / C++, Python</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="card compact-card">
+            <h2 class="compact-heading">教育背景</h2>
+            <div class="edu-list">
+              <div class="edu-item">
+                <div class="edu-top">
+                  <h3 class="edu-school">纽约大学 (NYU)</h3>
+                  <span class="meta-date">2023 &ndash; 2025</span>
+                </div>
+                <p class="edu-degree">计算机科学硕士 (M.S. CS) &middot; GPA 4.0 / 4.0</p>
+                <p class="edu-note">US &middot; 核心课程：ML Systems、Cloud &amp; ML、AI &amp; Hardware Accelerators</p>
+              </div>
+              <div class="edu-item">
+                <div class="edu-top">
+                  <h3 class="edu-school">上海交通大学 (SJTU)</h3>
+                  <span class="meta-date">2019 &ndash; 2023</span>
+                </div>
+                <p class="edu-degree">计算机科学学士 (B.S. CS) &middot; GPA 3.7 / 4.0</p>
+                <p class="edu-note">CN</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Ziyun Cheng</span>
+      <div class="footer-links">
+        <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 中文笔记</a>
+        <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English Notes</a>
+        <a href="https://github.com/Zoey-Cheng" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/zy-cheng/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:ziyun_cheng@outlook.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
