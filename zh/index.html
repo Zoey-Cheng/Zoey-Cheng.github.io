@@ -193,14 +193,20 @@
 
         <div class="bio-prose">
           <p>
-            👋 我是程子芸，目前在 <strong>ByteDance</strong> (US) 做 ML Infra，平时主要做大规模 LLM 和多模态模型的训练、RL 和推理性能优化。
+            👋 我是程子芸，目前从事 ML Systems 方向，关注大规模 LLM 与多模态模型的性能优化。
           </p>
-          <p>
-            之前在 <strong>NVIDIA</strong> 实习过两段，先后参与过 <a href="https://github.com/openxla/xla" target="_blank" rel="noopener">OpenXLA</a> 和 <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">CUDA Tile</a> / <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a>。再早一点是在 <strong>ByteDance AML</strong>（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）做科学计算，后来在 <strong>NYU Systems Lab</strong> 参与了分布式 3DGS 项目 <a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>，慢慢就转到了系统方向。
-          </p>
-          <p>
-            从实习到现在，我一直在更新自己的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），顺手配上能跑的 Notebook。工作之外喜欢弹吉他。
-          </p>
+          <ul class="bio-list">
+            <li><strong>现在 · ByteDance US（AI Search ML Infra）</strong>：负责 Qwen 多模态模型的训练、推理、RL 与算子性能优化。</li>
+            <li>
+              <strong>此前 · NVIDIA</strong>：
+              <ul class="bio-sublist">
+                <li><a href="https://github.com/openxla/xla" target="_blank" rel="noopener">XLA</a> — 偏上层图优化：基于 NVSHMEM 的单 Kernel 计算–通信融合（<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028</a>）。</li>
+                <li><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a> — 偏底层 Blackwell 架构：Triton 前端编译器与 <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> 后端转换 Pass（随 CUDA 13.1 公开）。</li>
+              </ul>
+            </li>
+            <li><strong>更早经历</strong>：在 ByteDance AML 科学计算团队（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）从偏算法方向起步；后在 NYU Systems Lab 参与 3D Gaussian Splatting 分布式计算项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
+            <li><strong>学习笔记</strong>：从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
+          </ul>
         </div>
       </section>
 
@@ -579,6 +585,6 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
+而且XLA得介绍一下，它是Google的compiler，前端接JAX，然后后端由于也要接GPU，所以NVIDIA有一个team做这个。我是做图层一直到指令集层的优化，是做Trition里面的NVSHMEM和通信计算算子融合。  <script src="../assets/js/main.js"></script>
 </body>
 </html>
