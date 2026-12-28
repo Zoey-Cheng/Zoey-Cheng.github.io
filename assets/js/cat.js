@@ -34,11 +34,12 @@
   stage.className = 'cat-stage';
   stage.setAttribute('aria-hidden', 'true');
 
+  var isZh = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('zh') === 0;
   var pet = document.createElement('button');
   pet.type = 'button';
   pet.className = 'cat-pet';
-  pet.setAttribute('aria-label', 'My cat');
-  pet.title = 'Meow';
+  pet.setAttribute('aria-label', isZh ? '桃子' : 'Taozi');
+  pet.title = isZh ? '桃子' : 'Taozi';
 
   var sprite = document.createElement('div');
   sprite.className = 'cat-pet__sprite';
