@@ -1467,7 +1467,7 @@ strong {
   width: var(--cat-size);
   height: var(--cat-size);
   background-repeat: no-repeat;
-  background-size: 200% 200%;
+  background-size: 400% 200%;
   transform-origin: center bottom;
   will-change: transform;
 }

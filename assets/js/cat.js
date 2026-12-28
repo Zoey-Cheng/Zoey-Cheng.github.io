@@ -1,8 +1,8 @@
 /*
  * Right-margin roaming tabby cat companion (Peach / 桃子).
- * Strolls calmly within the open right margin beside the main content on wide desktop viewports,
- * with smooth spring-physics stride, animated turns, lively idle stretches/glances,
- * cozy breathing naps, and playful hover/click reactions.
+ * 8-frame (4x2) animated sprite sheet:
+ *   Row 0: 4-frame smooth continuous walk cycle (walk1..walk4)
+ *   Row 1: sit1 (awake), sit2 (affectionate slow-blink), sleep1 (exhale), sleep2 (inhale + tail curl)
  */
 (function () {
   if (document.getElementById('cat-stage')) return;
@@ -18,15 +18,21 @@
 
   var scriptEl = document.currentScript;
   var spriteUrl = scriptEl && scriptEl.src
-    ? new URL('../img/cat-sticker.webp', scriptEl.src).href
-    : 'assets/img/cat-sticker.webp';
+    ? new URL('../img/cat-sticker.webp?v=8f', scriptEl.src).href
+    : 'assets/img/cat-sticker.webp?v=8f';
 
+  // 4 columns x 2 rows (background-size: 400% 200%)
   var POSES = {
-    walk1: '0% 0%',
-    walk2: '100% 0%',
-    sit: '0% 100%',
-    sleep: '100% 100%'
+    walk1:  '0% 0%',
+    walk2:  '33.3333% 0%',
+    walk3:  '66.6667% 0%',
+    walk4:  '100% 0%',
+    sit1:   '0% 100%',
+    sit2:   '33.3333% 100%',
+    sleep1: '66.6667% 100%',
+    sleep2: '100% 100%'
   };
+  var WALK_FRAMES = ['walk1', 'walk2', 'walk3', 'walk4'];
 
   var stage = document.createElement('div');
   stage.id = 'cat-stage';
@@ -63,26 +69,25 @@
   var maxY = 120;
   var posX = 36;
   var posY = 60;
-  var startX = posX;
-  var startY = posY;
   var targetX = posX;
   var targetY = posY;
-  var walkDistTotal = 0;
 
   var targetFacing = -1; // 1 = right (native sprite), -1 = left
-  var renderFacing = -1; // smoothly animated toward targetFacing for natural turns
+  var renderFacing = -1;
 
   var mode = 'sit'; // 'walk' | 'sit' | 'stretch' | 'sleep' | 'hop'
   var currentPose = '';
-  var walkPhase = 0;
+  var walkIdx = 0;
   var strideDist = 0;
-  var walkSpeed = 0; // smoothly ramps up/down for organic inertia
+  var walkSpeed = 0;
   var stateUntil = 0;
   var modeStart = 0;
   var nextGlanceAt = 0;
+  var nextBlinkAt = 0;
+  var blinkUntil = 0;
   var idleTilt = 0;
   var idleTiltTarget = 0;
-  var hoverPulse = 0; // decaying spring bounce on hover
+  var hoverPulse = 0;
   var bubbleTimer = null;
   var clickCount = 0;
 
@@ -143,8 +148,8 @@
   function setPose(name) {
     if (currentPose === name) return;
     currentPose = name;
-    sprite.style.backgroundPosition = POSES[name] || POSES.sit;
-    pet.classList.toggle('is-sleeping', name === 'sleep');
+    sprite.style.backgroundPosition = POSES[name] || POSES.sit1;
+    pet.classList.toggle('is-sleeping', name === 'sleep1' || name === 'sleep2');
   }
 
   function showBubble(text, duration) {
@@ -169,16 +174,18 @@
   function enterSit(now, minMs, maxMs) {
     mode = 'sit';
     modeStart = now;
-    setPose('sit');
+    setPose('sit1');
     stateUntil = now + minMs + Math.random() * (maxMs - minMs);
-    nextGlanceAt = now + 900 + Math.random() * 1400;
+    nextGlanceAt = now + 1100 + Math.random() * 1400;
+    nextBlinkAt = now + 900 + Math.random() * 2000;
+    blinkUntil = 0;
     idleTiltTarget = 0;
   }
 
   function startStroll(now) {
     var bestX = Math.random() * maxX;
     var bestY = Math.random() * maxY;
-    var minDist = Math.min(72, Math.hypot(maxX, maxY) * 0.5);
+    var minDist = Math.min(76, Math.hypot(maxX, maxY) * 0.52);
     for (var i = 0; i < 8; i++) {
       var cx = Math.random() * maxX;
       var cy = Math.random() * maxY;
@@ -188,47 +195,44 @@
         break;
       }
     }
-    startX = posX;
-    startY = posY;
     targetX = Math.max(0, Math.min(maxX, bestX));
     targetY = Math.max(0, Math.min(maxY, bestY));
-    walkDistTotal = Math.hypot(targetX - startX, targetY - startY);
     if (Math.abs(targetX - posX) > 4) {
       targetFacing = targetX >= posX ? 1 : -1;
     }
     mode = 'walk';
     modeStart = now || performance.now();
-    walkSpeed = 12;
+    walkSpeed = 14;
     strideDist = 0;
     idleTiltTarget = 0;
-    setPose(walkPhase === 0 ? 'walk1' : 'walk2');
+    setPose(WALK_FRAMES[walkIdx]);
   }
 
   function startStretch(now) {
     mode = 'stretch';
     modeStart = now;
-    stateUntil = now + 850;
-    setPose('sit');
+    stateUntil = now + 900;
+    setPose('sit2');
   }
 
   function pickNextState(now) {
     var r = Math.random();
     if (mode === 'walk') {
       if (r < 0.65) {
-        enterSit(now, 2400, 4800);
+        enterSit(now, 2600, 5000);
       } else {
         mode = 'sleep';
         modeStart = now;
-        setPose('sleep');
-        stateUntil = now + 5500 + Math.random() * 4500;
+        setPose('sleep1');
+        stateUntil = now + 6000 + Math.random() * 4500;
       }
     } else if (mode === 'sleep') {
       startStretch(now);
     } else if (mode === 'stretch') {
-      if (r < 0.8) {
+      if (r < 0.82) {
         startStroll(now);
       } else {
-        enterSit(now, 1600, 2800);
+        enterSit(now, 1800, 3000);
       }
     } else {
       if (r < 0.68) {
@@ -238,8 +242,8 @@
       } else {
         mode = 'sleep';
         modeStart = now;
-        setPose('sleep');
-        stateUntil = now + 5000 + Math.random() * 4500;
+        setPose('sleep1');
+        stateUntil = now + 5500 + Math.random() * 4500;
       }
     }
   }
@@ -255,11 +259,15 @@
 
   pet.addEventListener('mouseenter', function () {
     if (reducedMotion) return;
+    var now = performance.now();
     hoverPulse = 1;
     if (mode === 'sleep') {
       showBubble(isZh ? '呼噜~' : 'purr~', 750);
     } else if (mode === 'sit') {
-      idleTiltTarget = (Math.random() < 0.5 ? -1 : 1) * 4.5;
+      // Affectionate slow-blink greeting on hover
+      blinkUntil = now + 380;
+      nextBlinkAt = now + 2600 + Math.random() * 2000;
+      idleTiltTarget = (Math.random() < 0.5 ? -1 : 1) * 4;
     }
   });
 
@@ -271,8 +279,8 @@
     var now = performance.now();
     mode = 'hop';
     modeStart = now;
-    stateUntil = now + 460;
-    setPose('walk1');
+    stateUntil = now + 480;
+    setPose('walk2');
   });
 
   window.addEventListener('resize', function () {
@@ -280,14 +288,14 @@
   });
 
   updateBounds(true);
-  setPose('sit');
+  setPose('sit1');
   syncToggleUI();
   pet.style.transform = 'translate3d(' + posX.toFixed(1) + 'px, ' + posY.toFixed(1) + 'px, 0)';
   sprite.style.transform = 'scaleX(' + renderFacing + ')';
 
   if (reducedMotion) return;
 
-  enterSit(performance.now(), 1400, 2200);
+  enterSit(performance.now(), 1500, 2300);
   var lastTime = 0;
 
   function tick(now) {
@@ -296,14 +304,12 @@
       var dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Smooth animated turn-around (avoids harsh 1-frame mirror snap)
+      // Smooth animated turn-around
       var turnRate = Math.min(1, dt * 14);
       renderFacing += (targetFacing - renderFacing) * turnRate;
       if (Math.abs(targetFacing - renderFacing) < 0.02) renderFacing = targetFacing;
-      // Keep minimum non-zero width briefly while passing through 0 so sprite doesn't vanish
       var safeFacing = Math.abs(renderFacing) < 0.14 ? (renderFacing >= 0 ? 0.14 : -0.14) : renderFacing;
 
-      // Smooth idle head tilt & decaying hover spring pulse
       idleTilt += (idleTiltTarget - idleTilt) * Math.min(1, dt * 7);
       if (hoverPulse > 0.005) {
         hoverPulse *= Math.pow(0.03, dt);
@@ -317,28 +323,26 @@
       var scaleY = 1;
 
       if (mode === 'hop') {
-        var hp = Math.min(1, (now - modeStart) / 460);
+        var hp = Math.min(1, (now - modeStart) / 480);
         if (hp < 0.16) {
-          // Anticipation squash before jump
           var sq = hp / 0.16;
-          scaleX = 1 + sq * 0.10;
-          scaleY = 1 - sq * 0.10;
+          scaleX = 1 + sq * 0.09;
+          scaleY = 1 - sq * 0.09;
+          setPose('sit2');
         } else if (hp < 0.78) {
-          // Springy mid-air arc with gentle joyful sway
           var air = (hp - 0.16) / 0.62;
           var arc = Math.sin(air * Math.PI);
           bobY = -arc * 22;
-          scaleX = 1 - arc * 0.05;
-          scaleY = 1 + arc * 0.07;
-          tilt = Math.sin(air * Math.PI * 2) * 6.5;
-          setPose(air < 0.5 ? 'walk2' : 'walk1');
+          scaleX = 1 - arc * 0.04;
+          scaleY = 1 + arc * 0.06;
+          tilt = Math.sin(air * Math.PI * 2) * 5.5;
+          setPose(air < 0.5 ? 'walk2' : 'walk3');
         } else if (hp < 1) {
-          // Soft cushioned landing squash
           var land = (hp - 0.78) / 0.22;
           var damp = Math.sin(land * Math.PI);
-          scaleX = 1 + damp * 0.08;
-          scaleY = 1 - damp * 0.08;
-          setPose('sit');
+          scaleX = 1 + damp * 0.07;
+          scaleY = 1 - damp * 0.07;
+          setPose('sit2');
         } else {
           startStroll(now);
         }
@@ -347,10 +351,10 @@
         var dy = targetY - posY;
         var dist = Math.hypot(dx, dy);
 
-        // Ease-in acceleration & smooth ease-out deceleration near destination
-        var maxSpd = 52;
-        var desiredSpd = dist < 38 ? Math.max(16, maxSpd * (dist / 38)) : maxSpd;
-        walkSpeed += (desiredSpd - walkSpeed) * Math.min(1, dt * 7);
+        // Smooth ease-in / ease-out cruising speed
+        var maxSpd = 54;
+        var desiredSpd = dist < 36 ? Math.max(18, maxSpd * (dist / 36)) : maxSpd;
+        walkSpeed += (desiredSpd - walkSpeed) * Math.min(1, dt * 7.5);
         var step = walkSpeed * dt;
 
         if (dist <= step || dist < 0.8) {
@@ -362,59 +366,73 @@
           posY += (dy / dist) * step;
           strideDist += step;
 
-          var strideLen = 20;
-          if (strideDist >= strideLen) {
-            strideDist -= strideLen;
-            walkPhase = 1 - walkPhase;
-            setPose(walkPhase === 0 ? 'walk1' : 'walk2');
+          // Smooth 4-frame continuous walk cycle (~4.2 fps at cruise speed)
+          var frameStep = 13;
+          if (strideDist >= frameStep) {
+            strideDist -= frameStep;
+            walkIdx = (walkIdx + 1) % WALK_FRAMES.length;
+            setPose(WALK_FRAMES[walkIdx]);
           }
 
-          // Expressive paw-step cycle: lift mid-stride, subtle squash on footfall, rhythmic gait rock
-          var phase = strideDist / strideLen; // 0..1
-          var lift = Math.sin(phase * Math.PI);
-          bobY = -lift * 5.2;
-          scaleY = 1 + (lift - 0.35) * 0.045;
-          scaleX = 1 - (lift - 0.35) * 0.032;
-          var swaySign = walkPhase === 0 ? 1 : -1;
-          tilt = swaySign * Math.sin(phase * Math.PI) * 3.2;
+          // Subtle natural gait bounce (gentle so 4-frame leg animation leads!)
+          var cyclePhase = ((walkIdx % 2) + strideDist / frameStep) / 2; // 0..1 per step
+          var lift = Math.sin(cyclePhase * Math.PI);
+          bobY = -lift * 3.4;
+          scaleY = 1 + (lift - 0.35) * 0.025;
+          scaleX = 1 - (lift - 0.35) * 0.018;
+          var swaySign = walkIdx < 2 ? 1 : -1;
+          tilt = swaySign * Math.sin(cyclePhase * Math.PI) * 1.8;
         }
       } else if (mode === 'stretch') {
-        // Cute cat stretch: crouch down softly, then stretch tall with a wiggle
-        var sp = Math.min(1, (now - modeStart) / 850);
+        // Content closed-eye stretch before getting up
+        var sp = Math.min(1, (now - modeStart) / 900);
+        setPose(sp < 0.82 ? 'sit2' : 'sit1');
         if (sp < 0.35) {
           var s1 = Math.sin((sp / 0.35) * Math.PI * 0.5);
-          scaleX = 1 + s1 * 0.07;
-          scaleY = 1 - s1 * 0.07;
+          scaleX = 1 + s1 * 0.065;
+          scaleY = 1 - s1 * 0.065;
         } else if (sp < 0.82) {
           var s2 = Math.sin(((sp - 0.35) / 0.47) * Math.PI);
-          scaleX = 1 - s2 * 0.055;
-          scaleY = 1 + s2 * 0.085;
-          tilt = Math.sin(((sp - 0.35) / 0.47) * Math.PI * 2) * 3.0;
+          scaleX = 1 - s2 * 0.05;
+          scaleY = 1 + s2 * 0.08;
+          tilt = Math.sin(((sp - 0.35) / 0.47) * Math.PI * 2) * 2.6;
         } else if (sp >= 1) {
           pickNextState(now);
         }
       } else if (mode === 'sleep') {
-        // Deep cozy volume-conserving breathing wave
-        var breath = Math.sin((now - modeStart) / 680);
-        scaleY = 1 + breath * 0.038;
-        scaleX = 1 - breath * 0.022;
+        // Synced breathing wave + gentle tail-tip curl toggle (sleep1 <-> sleep2)
+        var sleepCycle = ((now - modeStart) % 3000) / 3000; // 3s per full breath cycle
+        var breath = Math.sin(sleepCycle * Math.PI * 2);
+        scaleY = 1 + breath * 0.028;
+        scaleX = 1 - breath * 0.015;
+        setPose(sleepCycle > 0.45 && sleepCycle < 0.90 ? 'sleep2' : 'sleep1');
         if (now >= stateUntil) {
           pickNextState(now);
         }
       } else {
-        // Lively sitting idle: subtle breathing + periodic curious glances & head-cock tilts
-        var sitBreath = Math.sin(now / 850);
-        scaleY = 1 + sitBreath * 0.018;
-        scaleX = 1 - sitBreath * 0.010;
+        // Lively sitting idle: subtle breathing + real slow-blinking + curious glances
+        var sitBreath = Math.sin(now / 880);
+        scaleY = 1 + sitBreath * 0.015;
+        scaleX = 1 - sitBreath * 0.008;
+
+        if (now < blinkUntil) {
+          setPose('sit2');
+        } else {
+          setPose('sit1');
+          if (now >= nextBlinkAt) {
+            blinkUntil = now + 260 + Math.random() * 180;
+            nextBlinkAt = now + 2400 + Math.random() * 2600;
+          }
+        }
 
         if (now >= nextGlanceAt) {
-          nextGlanceAt = now + 1300 + Math.random() * 1900;
+          nextGlanceAt = now + 1500 + Math.random() * 2000;
           var g = Math.random();
-          if (g < 0.42) {
-            targetFacing = -targetFacing; // curious look left/right
+          if (g < 0.38) {
+            targetFacing = -targetFacing;
             idleTiltTarget = 0;
-          } else if (g < 0.78) {
-            idleTiltTarget = (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 2.5);
+          } else if (g < 0.74) {
+            idleTiltTarget = (Math.random() < 0.5 ? -1 : 1) * (2.5 + Math.random() * 2.2);
           } else {
             idleTiltTarget = 0;
           }
@@ -425,12 +443,11 @@
         }
       }
 
-      // Layer playful hover spring perk-up on top
       if (hoverPulse > 0) {
         var hBounce = Math.sin(hoverPulse * Math.PI * 2.5) * hoverPulse;
-        bobY -= Math.max(0, hBounce) * 7;
-        scaleY += hBounce * 0.05;
-        scaleX -= hBounce * 0.035;
+        bobY -= Math.max(0, hBounce) * 6;
+        scaleY += hBounce * 0.04;
+        scaleX -= hBounce * 0.028;
       }
 
       pet.style.transform = 'translate3d(' + posX.toFixed(1) + 'px, ' + posY.toFixed(1) + 'px, 0)';
