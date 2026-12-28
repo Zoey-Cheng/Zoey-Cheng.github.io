@@ -1,14 +1,15 @@
 /*
  * Right-margin animated tabby cat companion (Peach / 桃子).
- * 8-frame (4x2) aligned sprite sheet:
+ * 12-frame (4x3) aligned hand-drawn sprite sheet:
  *   Row 0: 4-frame smooth continuous walk cycle (walk1..walk4)
  *   Row 1: sit1 (awake), sit2 (affectionate slow-blink), sleep1 (exhale), sleep2 (inhale + tail curl)
+ *   Row 2: stretch (bow stretch), groom (licking paw), sit_curious (head-tilt + tail flick), dragged (dangling!)
  *
  * Behavior:
  * - Naps peacefully by default in the open right margin (zero distraction while reading).
- * - Click to wake/interact: affectionate slow-blink sitting, playful hop, or leisurely 4-frame stroll,
- *   then quietly settles back to sleep after ~13s of inactivity.
- * - Grab and drag Peach anywhere on the viewport (sways gently with drag inertia, lands at new spot).
+ * - Click to wake/interact: wakes with a big stretch, lounges with slow-blinks / curious head-tilts /
+ *   paw-grooming, hops playfully, or takes a leisurely 4-frame stroll, then returns to sleep after ~15s.
+ * - Grab and drag Peach anywhere on the viewport (switches to adorable dangling pose & lands at new spot).
  */
 (function () {
   if (document.getElementById('cat-stage')) return;
@@ -24,18 +25,23 @@
 
   var scriptEl = document.currentScript;
   var spriteUrl = scriptEl && scriptEl.src
-    ? new URL('../img/cat-sticker.webp?v=8f2', scriptEl.src).href
-    : 'assets/img/cat-sticker.webp?v=8f2';
+    ? new URL('../img/cat-sticker.webp?v=12f', scriptEl.src).href
+    : 'assets/img/cat-sticker.webp?v=12f';
 
+  // 4 columns x 3 rows (background-size: 400% 300%)
   var POSES = {
-    walk1:  '0% 0%',
-    walk2:  '33.3333% 0%',
-    walk3:  '66.6667% 0%',
-    walk4:  '100% 0%',
-    sit1:   '0% 100%',
-    sit2:   '33.3333% 100%',
-    sleep1: '66.6667% 100%',
-    sleep2: '100% 100%'
+    walk1:       '0% 0%',
+    walk2:       '33.3333% 0%',
+    walk3:       '66.6667% 0%',
+    walk4:       '100% 0%',
+    sit1:        '0% 50%',
+    sit2:        '33.3333% 50%',
+    sleep1:      '66.6667% 50%',
+    sleep2:      '100% 50%',
+    stretch:     '0% 100%',
+    groom:       '33.3333% 100%',
+    sit_curious: '66.6667% 100%',
+    dragged:     '100% 100%'
   };
   var WALK_FRAMES = ['walk1', 'walk2', 'walk3', 'walk4'];
 
@@ -81,16 +87,19 @@
   var targetFacing = -1; // 1 = right (native sprite), -1 = left
   var renderFacing = -1;
 
-  // Modes: 'sleep' (default!), 'sit', 'walk', 'hop', 'drag', 'land'
+  // Modes: 'sleep' (default!), 'stretch', 'sit', 'groom', 'walk', 'hop', 'drag', 'land'
   var mode = 'sleep';
+  var afterStretch = 'sit';
   var currentPose = '';
   var modeStart = 0;
+  var modeEnd = 0;
   var awakeUntil = 0;
   var walkIdx = 0;
   var strideDist = 0;
   var walkSpeed = 0;
-  var nextBlinkAt = 0;
-  var blinkUntil = 0;
+  var nextIdleBeatAt = 0;
+  var sitSubPose = 'sit1';
+  var sitSubUntil = 0;
   var hoverPulse = 0;
   var bubbleTimer = null;
   var clickCount = 0;
@@ -109,9 +118,12 @@
   var lastDragX = 0;
   var lastDragTime = 0;
 
+  var WAKE_LINES = isZh
+    ? ['伸个懒腰~', '喵~', '呼噜~', '♡']
+    : ['big stretch~', 'MEOW!', 'purr~', '♡'];
   var CLICK_LINES = isZh
-    ? ['喵~', '呼噜呼噜~', '♡', 'MEOW!']
-    : ['MEOW!', 'purr~', '♡', 'meow~'];
+    ? ['喵~', '呼噜呼噜~', '洗把脸~', '♡']
+    : ['MEOW!', 'purr~', 'groom~', '♡'];
 
   function clampPos(x, y) {
     var vw = window.innerWidth;
@@ -198,12 +210,28 @@
     setPose('sleep1');
   }
 
-  function enterSit(now) {
+  function enterStretch(now, nextAction) {
+    mode = 'stretch';
+    modeStart = now;
+    modeEnd = now + 1450;
+    afterStretch = nextAction || 'sit';
+    setPose('stretch');
+  }
+
+  function enterGroom(now) {
+    mode = 'groom';
+    modeStart = now;
+    modeEnd = now + 2100;
+    setPose('groom');
+  }
+
+  function enterSit(now, initialPose, holdMs) {
     mode = 'sit';
     modeStart = now;
-    setPose('sit1');
-    nextBlinkAt = now + 1800 + Math.random() * 2600;
-    blinkUntil = 0;
+    sitSubPose = initialPose || 'sit1';
+    sitSubUntil = initialPose && initialPose !== 'sit1' ? now + (holdMs || 1200) : 0;
+    nextIdleBeatAt = now + 1700 + Math.random() * 2000;
+    setPose(sitSubPose);
   }
 
   function startStroll(now) {
@@ -252,33 +280,36 @@
   }
 
   function handleClick(now) {
-    awakeUntil = now + 13000;
-    var line = CLICK_LINES[clickCount % CLICK_LINES.length];
+    awakeUntil = now + 15000;
     clickCount++;
-    showBubble(line, 1000);
-    if (reducedMotion) {
-      enterSit(now);
-      return;
-    }
     if (mode === 'sleep') {
-      // Wake up gently: alternate between sitting slow-blink and a leisurely stroll
-      if (clickCount % 2 === 1) {
-        enterSit(now);
-        blinkUntil = now + 420;
-      } else {
-        startStroll(now);
+      showBubble(WAKE_LINES[(clickCount - 1) % WAKE_LINES.length], 1100);
+      if (reducedMotion) {
+        enterSit(now, 'sit_curious', 3000);
+        return;
       }
+      // Wake up with a big bow stretch, then alternate between curious sitting & leisurely stroll
+      enterStretch(now, clickCount % 2 === 1 ? 'walk' : 'sit');
     } else if (mode === 'sit') {
-      if (clickCount % 2 === 0) {
+      var pick = clickCount % 3;
+      if (pick === 0) {
+        showBubble(CLICK_LINES[0], 1000);
+        startStroll(now);
+      } else if (pick === 1) {
+        showBubble(CLICK_LINES[2], 1050);
+        enterGroom(now);
+      } else {
+        showBubble(CLICK_LINES[3], 950);
         mode = 'hop';
         modeStart = now;
         setPose('walk2');
-      } else {
-        startStroll(now);
       }
     } else if (mode === 'walk') {
-      enterSit(now);
-      blinkUntil = now + 380;
+      showBubble(CLICK_LINES[1], 950);
+      enterSit(now, 'sit_curious', 1500);
+    } else if (mode === 'groom' || mode === 'stretch') {
+      showBubble(CLICK_LINES[0], 950);
+      startStroll(now);
     }
   }
 
@@ -306,8 +337,8 @@
       mode = 'drag';
       modeStart = now;
       pet.classList.add('is-dragging');
-      setPose('walk2');
-      showBubble(isZh ? '喵?!' : 'meow?!', 900);
+      setPose('dragged');
+      showBubble(isZh ? '喵?!' : 'meow?!', 950);
     }
     if (dragging) {
       var dt = Math.max(0.008, (now - lastDragTime) / 1000);
@@ -333,10 +364,10 @@
       userMoved = true;
       homeX = posX;
       homeY = posY;
-      awakeUntil = now + 9500;
+      awakeUntil = now + 11000;
       mode = 'land';
       modeStart = now;
-      setPose('sit2');
+      setPose('sit_curious');
     } else {
       handleClick(now);
     }
@@ -352,8 +383,10 @@
       lastSleepHoverAt = now;
       showBubble(isZh ? '呼噜~' : 'purr~', 850);
     } else if (mode === 'sit') {
-      blinkUntil = now + 420;
-      nextBlinkAt = now + 3500 + Math.random() * 2600;
+      // Affectionate slow-blink greeting on hover
+      sitSubPose = 'sit2';
+      sitSubUntil = now + 450;
+      nextIdleBeatAt = now + 2600 + Math.random() * 2200;
     }
   });
 
@@ -386,7 +419,6 @@
       var dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Smooth turn-around interpolation
       renderFacing += (targetFacing - renderFacing) * Math.min(1, dt * 12);
       if (Math.abs(targetFacing - renderFacing) < 0.02) renderFacing = targetFacing;
       var safeFacing = Math.abs(renderFacing) < 0.14 ? (renderFacing >= 0 ? 0.14 : -0.14) : renderFacing;
@@ -403,19 +435,38 @@
       var scaleY = 1;
 
       if (mode === 'drag') {
+        // Adorable dangling lifted-cat pose with smooth pendulum inertia!
         dragVx *= Math.pow(0.06, dt);
-        var tiltTarget = Math.max(-16, Math.min(16, -dragVx / 52));
+        var tiltTarget = Math.max(-18, Math.min(18, -dragVx / 48));
         dragTilt += (tiltTarget - dragTilt) * Math.min(1, dt * 14);
-        bobY = -6 + Math.sin(now / 180) * 2.5;
+        bobY = -4 + Math.sin(now / 190) * 2.2;
         tilt = dragTilt;
-        scaleX = 0.96;
-        scaleY = 1.06;
+        setPose('dragged');
       } else if (mode === 'land') {
         var lp = Math.min(1, (now - modeStart) / 360);
         var damp = Math.sin(lp * Math.PI);
         scaleX = 1 + damp * 0.08;
         scaleY = 1 - damp * 0.08;
-        if (lp >= 1) enterSit(now);
+        if (lp >= 1) enterSit(now, 'sit_curious', 1800);
+      } else if (mode === 'stretch') {
+        // Real bow-stretch pose with subtle satisfying elongation curve
+        var sp = Math.min(1, (now - modeStart) / 1450);
+        var env = Math.sin(sp * Math.PI);
+        scaleX = 1 + env * 0.055;
+        scaleY = 1 - env * 0.03;
+        setPose('stretch');
+        if (sp >= 1) {
+          if (afterStretch === 'walk') startStroll(now);
+          else enterSit(now, 'sit_curious', 1600);
+        }
+      } else if (mode === 'groom') {
+        // Cozy paw-licking with gentle rhythmic licking bob
+        var gp = Math.min(1, (now - modeStart) / 2100);
+        var lick = Math.sin((now - modeStart) / 150);
+        scaleY = 1 + lick * 0.018;
+        tilt = lick * 1.6;
+        setPose('groom');
+        if (gp >= 1) enterSit(now, 'sit2', 420);
       } else if (mode === 'hop') {
         var hp = Math.min(1, (now - modeStart) / 480);
         if (hp < 0.18) {
@@ -436,16 +487,15 @@
           var dm = Math.sin(ld * Math.PI);
           scaleX = 1 + dm * 0.07;
           scaleY = 1 - dm * 0.07;
-          setPose('sit2');
+          setPose('sit_curious');
         } else {
-          enterSit(now);
+          enterSit(now, 'sit_curious', 1400);
         }
       } else if (mode === 'walk') {
         var dx = targetX - posX;
         var dy = targetY - posY;
         var dist = Math.hypot(dx, dy);
 
-        // Leisurely, unhurried senior-cat stroll (~38 px/s)
         var maxSpd = 38;
         var desiredSpd = dist < 34 ? Math.max(14, maxSpd * (dist / 34)) : maxSpd;
         walkSpeed += (desiredSpd - walkSpeed) * Math.min(1, dt * 6);
@@ -454,7 +504,7 @@
         if (dist <= step || dist < 0.8) {
           posX = targetX;
           posY = targetY;
-          enterSit(now);
+          enterSit(now, 'sit_curious', 1500);
         } else {
           posX += (dx / dist) * step;
           posY += (dy / dist) * step;
@@ -483,18 +533,27 @@
         scaleX = 1 - breath * 0.014;
         setPose(sleepCycle > 0.56 && sleepCycle < 0.92 ? 'sleep2' : 'sleep1');
       } else {
-        // Calm upright sitting: gentle breathing + slow-blink, then returns to sleep
+        // Rich sitting idle: cycles gently among sit1, slow-blink (sit2), curious head-tilt (sit_curious), and groom!
         var sitBreath = Math.sin(now / 1150);
         scaleY = 1 + sitBreath * 0.014;
         scaleX = 1 - sitBreath * 0.008;
 
-        if (now < blinkUntil) {
-          setPose('sit2');
+        if (now < sitSubUntil) {
+          setPose(sitSubPose);
         } else {
           setPose('sit1');
-          if (now >= nextBlinkAt) {
-            blinkUntil = now + 320 + Math.random() * 180;
-            nextBlinkAt = now + 3400 + Math.random() * 3200;
+          if (now >= nextIdleBeatAt) {
+            nextIdleBeatAt = now + 2600 + Math.random() * 2400;
+            var r = Math.random();
+            if (r < 0.42) {
+              sitSubPose = 'sit2';
+              sitSubUntil = now + 340 + Math.random() * 180;
+            } else if (r < 0.78) {
+              sitSubPose = 'sit_curious';
+              sitSubUntil = now + 1300 + Math.random() * 900;
+            } else {
+              enterGroom(now);
+            }
           }
         }
 
@@ -510,10 +569,12 @@
         scaleX -= hBounce * 0.024;
       }
 
+      // Keep dragged pose upright (un-mirrored) so the frontal dangling face stays natural
+      var facingOut = mode === 'drag' ? 1 : safeFacing;
       pet.style.transform = 'translate3d(' + posX.toFixed(1) + 'px, ' + posY.toFixed(1) + 'px, 0)';
       sprite.style.transform =
         'translateY(' + bobY.toFixed(1) + 'px) ' +
-        'scaleX(' + (safeFacing * scaleX).toFixed(3) + ') ' +
+        'scaleX(' + (facingOut * scaleX).toFixed(3) + ') ' +
         'scaleY(' + scaleY.toFixed(3) + ') ' +
         'rotate(' + tilt.toFixed(2) + 'deg)';
     } else {

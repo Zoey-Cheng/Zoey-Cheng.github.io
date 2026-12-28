@@ -1470,7 +1470,7 @@ strong {
   width: var(--cat-size);
   height: var(--cat-size);
   background-repeat: no-repeat;
-  background-size: 400% 200%;
+  background-size: 400% 300%;
   transform-origin: center bottom;
   will-change: transform;
   pointer-events: none;
