@@ -140,7 +140,7 @@
       catSize = gutterW >= 190 ? 156 : 142;
       pet.style.setProperty('--cat-size', catSize + 'px');
       var x = rightEdge + 8 + Math.max(0, (gutterW - catSize) * 0.42);
-      var y = vh - Math.round(Math.max(106, Math.min(vh * 0.16, 175))) - catSize;
+      var y = vh - catSize - Math.round(Math.max(26, Math.min(vh * 0.055, 52)));
       return clampPos(x, y);
     }
     catSize = 128;
@@ -230,8 +230,8 @@
     if (!userMoved && vw - rightEdge - 14 >= 156) {
       minX = rightEdge + 6;
       maxX = Math.min(vw - catSize - 6, rightEdge + 110);
-      minY = Math.max(84, homeY - 70);
-      maxY = Math.min(vh - catSize - 24, homeY + 60);
+      minY = Math.max(Math.round(vh * 0.62), homeY - 70);
+      maxY = vh - catSize - 12;
     } else {
       minX = Math.max(0, homeX - 95);
       maxX = Math.min(vw - catSize, homeX + 95);
@@ -346,6 +346,7 @@
     if (!pointerDown || e.pointerId !== dragPointerId) return;
     pointerDown = false;
     try { pet.releasePointerCapture(e.pointerId); } catch (_) {}
+    pet.blur();
     var now = performance.now();
     if (dragging) {
       dragging = false;
