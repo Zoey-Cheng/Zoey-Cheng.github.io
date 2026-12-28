@@ -27,8 +27,8 @@
 
   var scriptEl = document.currentScript;
   var spriteUrl = scriptEl && scriptEl.src
-    ? new URL('../img/cat-sticker.webp?v=12f5', scriptEl.src).href
-    : 'assets/img/cat-sticker.webp?v=12f5';
+    ? new URL('../img/cat-sticker.webp?v=12f6', scriptEl.src).href
+    : 'assets/img/cat-sticker.webp?v=12f6';
 
   // 6 columns x 2 rows (background-size: 600% 200%)
   var POSES = {
