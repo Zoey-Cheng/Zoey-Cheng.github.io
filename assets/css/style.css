@@ -1428,7 +1428,7 @@ strong {
   }
 }
 
-/* ---------- Right-Margin Rigged Tabby Cat (Peach) ---------- */
+/* ---------- Right-Margin Animated Tabby Cat (Peach) ---------- */
 .cat-stage {
   position: fixed;
   inset: 0;
@@ -1439,11 +1439,12 @@ strong {
 }
 
 .cat-pet {
+  --cat-size: 152px;
   position: absolute;
   left: 0;
   top: 0;
-  width: 180px;
-  height: 180px;
+  width: var(--cat-size);
+  height: var(--cat-size);
   padding: 0;
   margin: 0;
   border: none;
@@ -1462,19 +1463,22 @@ strong {
 .cat-pet:focus-visible {
   outline: 2px solid var(--lapis);
   outline-offset: 2px;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
-.cat-pet__canvas {
-  display: block;
-  width: 180px;
-  height: 180px;
+.cat-pet__sprite {
+  width: var(--cat-size);
+  height: var(--cat-size);
+  background-repeat: no-repeat;
+  background-size: 400% 200%;
+  transform-origin: center bottom;
+  will-change: transform;
   pointer-events: none;
 }
 
 .cat-pet__bubble {
   position: absolute;
-  top: 6px;
+  bottom: calc(var(--cat-size) - 6px);
   left: 50%;
   transform: translateX(-50%) translateY(4px) scale(0.85);
   padding: 3px 10px;
@@ -1500,8 +1504,8 @@ strong {
 
 .cat-pet__zzz {
   position: absolute;
-  top: 42px;
-  right: 16px;
+  top: 32px;
+  right: 12px;
   display: none;
   font-family: var(--font-mono);
   font-weight: 700;
