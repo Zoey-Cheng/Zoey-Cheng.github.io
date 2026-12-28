@@ -183,7 +183,7 @@
           startStroll();
         }
       } else if (mode === 'walk') {
-        var speed = 40; // calm, unhurried waddle stroll (px/s)
+        var speed = 38; // calm, unhurried stroll (px/s)
         var step = speed * dt;
         var diff = targetX - posX;
         if (Math.abs(diff) <= step) {
@@ -192,9 +192,12 @@
         } else {
           posX += Math.sign(diff) * step;
           strideDist += step;
-          var cycle = (strideDist / 22) * Math.PI;
-          bobY = -Math.abs(Math.sin(cycle)) * 4.2;
-          tilt = Math.sin(cycle) * 4.8;
+          if (strideDist >= 16) {
+            strideDist = 0;
+            walkPhase = 1 - walkPhase;
+            setPose(walkPhase === 0 ? 'walk1' : 'walk2');
+          }
+          bobY = -Math.abs(Math.sin((strideDist / 16) * Math.PI)) * 2.4;
         }
       } else if (mode === 'sleep') {
         scaleY = 1 + Math.sin(now / 700) * 0.028;
