@@ -25,8 +25,8 @@
 
   var scriptEl = document.currentScript;
   var spriteUrl = scriptEl && scriptEl.src
-    ? new URL('../img/cat-sticker.webp?v=12f2', scriptEl.src).href
-    : 'assets/img/cat-sticker.webp?v=12f2';
+    ? new URL('../img/cat-sticker.webp?v=12f3', scriptEl.src).href
+    : 'assets/img/cat-sticker.webp?v=12f3';
 
   // 4 columns x 3 rows (background-size: 400% 300%)
   var POSES = {
@@ -285,7 +285,7 @@
     if (mode === 'sleep') {
       showBubble(WAKE_LINES[(clickCount - 1) % WAKE_LINES.length], 1100);
       if (reducedMotion) {
-        enterSit(now, 'sit1', 3000);
+        enterSit(now, 'sit_curious', 3000);
         return;
       }
       // Wake up with a big bow stretch, then alternate between sitting & leisurely stroll
@@ -306,7 +306,7 @@
       }
     } else if (mode === 'walk') {
       showBubble(CLICK_LINES[1], 950);
-      enterSit(now, 'sit1', 1500);
+      enterSit(now, 'sit_curious', 1500);
     } else if (mode === 'groom' || mode === 'stretch') {
       showBubble(CLICK_LINES[0], 950);
       startStroll(now);
@@ -367,7 +367,7 @@
       awakeUntil = now + 11000;
       mode = 'land';
       modeStart = now;
-      setPose('sit1');
+      setPose('sit_curious');
     } else {
       handleClick(now);
     }
@@ -447,7 +447,7 @@
         var damp = Math.sin(lp * Math.PI);
         scaleX = 1 + damp * 0.08;
         scaleY = 1 - damp * 0.08;
-        if (lp >= 1) enterSit(now, 'sit1', 1200);
+        if (lp >= 1) enterSit(now, 'sit_curious', 1500);
       } else if (mode === 'stretch') {
         // Real bow-stretch pose with subtle satisfying elongation curve
         var sp = Math.min(1, (now - modeStart) / 1450);
@@ -457,7 +457,7 @@
         setPose('stretch');
         if (sp >= 1) {
           if (afterStretch === 'walk') startStroll(now);
-          else enterSit(now, 'sit1', 1200);
+          else enterSit(now, 'sit_curious', 1500);
         }
       } else if (mode === 'groom') {
         // Cozy paw-licking with gentle rhythmic licking bob
@@ -533,7 +533,7 @@
         scaleX = 1 - breath * 0.014;
         setPose(sleepCycle > 0.56 && sleepCycle < 0.92 ? 'sleep2' : 'sleep1');
       } else {
-        // Sitting idle: uses Peach's exact authentic sit1 / slow-blink sit2 / paw-lick groom
+        // Sitting idle: cycles smoothly among exact-face sit1 / slow-blink sit2 / curious tail-flick sit_curious / groom
         var sitBreath = Math.sin(now / 1150);
         scaleY = 1 + sitBreath * 0.014;
         scaleX = 1 - sitBreath * 0.008;
@@ -543,11 +543,14 @@
         } else {
           setPose('sit1');
           if (now >= nextIdleBeatAt) {
-            nextIdleBeatAt = now + 2800 + Math.random() * 2400;
+            nextIdleBeatAt = now + 2600 + Math.random() * 2400;
             var r = Math.random();
-            if (r < 0.65) {
+            if (r < 0.42) {
               sitSubPose = 'sit2';
               sitSubUntil = now + 340 + Math.random() * 180;
+            } else if (r < 0.78) {
+              sitSubPose = 'sit_curious';
+              sitSubUntil = now + 1300 + Math.random() * 900;
             } else {
               enterGroom(now);
             }
