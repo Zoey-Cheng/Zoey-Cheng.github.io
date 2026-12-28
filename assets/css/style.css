@@ -1422,37 +1422,58 @@ strong {
     gap: 2px;
   }
 
-  .cat-cursor,
+  .cat-stage,
   #cat-toggle {
     display: none !important;
   }
 }
 
-/* ---------- Cat Cursor–Inspired Tabby Companion ---------- */
-.cat-cursor {
+/* ---------- Bottom-Right Edge Roaming Tabby Cat ---------- */
+.cat-stage {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 56px;
-  height: 56px;
-  z-index: 60;
+  right: 18px;
+  bottom: 2px;
+  width: 324px;
+  height: 84px;
+  z-index: 45;
   pointer-events: none;
   user-select: none;
-  will-change: transform;
 }
 
-.cat-cursor__sprite {
-  width: 56px;
-  height: 56px;
+.cat-pet {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+  outline: none;
+}
+
+.cat-pet:focus-visible {
+  outline: 2px solid var(--lapis);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.cat-pet__sprite {
+  width: 84px;
+  height: 84px;
   background-repeat: no-repeat;
   background-size: 200% 200%;
   transform-origin: center bottom;
   will-change: transform;
 }
 
-.cat-cursor__bubble {
+.cat-pet__bubble {
   position: absolute;
-  bottom: 54px;
+  bottom: 82px;
   left: 50%;
   transform: translateX(-50%) translateY(4px) scale(0.85);
   padding: 2px 7px;
@@ -1467,42 +1488,44 @@ strong {
   letter-spacing: 0.03em;
   white-space: nowrap;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cat-cursor__bubble.is-show {
+.cat-pet__bubble.is-show {
   opacity: 1;
   transform: translateX(-50%) translateY(0) scale(1);
 }
 
-.cat-cursor__zzz {
+.cat-pet__zzz {
   position: absolute;
-  top: 8px;
+  top: 12px;
   right: 2px;
   display: none;
   font-family: var(--font-mono);
   font-weight: 700;
   color: var(--text-muted);
   line-height: 1;
+  pointer-events: none;
 }
 
-.cat-cursor.is-sleeping .cat-cursor__zzz {
+.cat-pet.is-sleeping .cat-pet__zzz {
   display: block;
 }
 
-.cat-cursor__zzz span {
+.cat-pet__zzz span {
   position: absolute;
   opacity: 0;
 }
 
-.cat-cursor__zzz span:nth-child(1) {
+.cat-pet__zzz span:nth-child(1) {
   font-size: 9px;
   right: 4px;
   top: 6px;
   animation: cat-zzz-float 2.4s ease-in-out infinite;
 }
 
-.cat-cursor__zzz span:nth-child(2) {
+.cat-pet__zzz span:nth-child(2) {
   font-size: 12px;
   right: -4px;
   top: -2px;
