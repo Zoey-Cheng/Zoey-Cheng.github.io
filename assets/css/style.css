@@ -1422,27 +1422,97 @@ strong {
     gap: 2px;
   }
 
-  .oneko-cat,
+  .cat-cursor,
   #cat-toggle {
     display: none !important;
   }
 }
 
-/* ---------- Cursor-Chasing Pixel Tabby Cat (oneko) ---------- */
-.oneko-cat {
+/* ---------- Cat Cursor–Inspired Tabby Companion ---------- */
+.cat-cursor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
   z-index: 60;
   pointer-events: none;
   user-select: none;
-  background-repeat: no-repeat;
-  background-size: 320px 160px;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
   will-change: transform;
+}
+
+.cat-cursor__sprite {
+  width: 56px;
+  height: 56px;
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.cat-cursor__bubble {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px) scale(0.85);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-strong);
+  border: 1.5px solid var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-cursor__bubble.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.cat-cursor__zzz {
+  position: absolute;
+  top: 8px;
+  right: 2px;
+  display: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.cat-cursor.is-sleeping .cat-cursor__zzz {
+  display: block;
+}
+
+.cat-cursor__zzz span {
+  position: absolute;
+  opacity: 0;
+}
+
+.cat-cursor__zzz span:nth-child(1) {
+  font-size: 9px;
+  right: 4px;
+  top: 6px;
+  animation: cat-zzz-float 2.4s ease-in-out infinite;
+}
+
+.cat-cursor__zzz span:nth-child(2) {
+  font-size: 12px;
+  right: -4px;
+  top: -2px;
+  animation: cat-zzz-float 2.4s ease-in-out 1.1s infinite;
+}
+
+@keyframes cat-zzz-float {
+  0% { opacity: 0; transform: translate(0, 4px); }
+  35% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(4px, -8px); }
 }
 
 .icon-btn.is-cat-off {

@@ -1,10 +1,10 @@
 /*
- * Cursor-chasing pixel tabby cat (classic oneko 8-direction follower),
- * using the MIT-licensed silver tabby sprite sheet from https://github.com/0xdhrv/oneko.
- * Follows the cursor without blocking clicks; sits, scratches, yawns, and naps when idle.
+ * Cat Cursor–inspired web companion modeled on the owner's tabby cat.
+ * Smooth cursor following (move), paw-tap hop + MEOW! bubble (click),
+ * scroll perk-up, shake wiggle, and sit/nap idle states with a header toggle.
  */
 (function () {
-  if (document.getElementById('oneko-cat')) return;
+  if (document.getElementById('cat-cursor')) return;
 
   var isTouchOnly = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,60 +17,84 @@
 
   var scriptEl = document.currentScript;
   var spriteUrl = scriptEl && scriptEl.src
-    ? new URL('../img/cat-tabby.png', scriptEl.src).href
-    : 'assets/img/cat-tabby.png';
+    ? new URL('../img/cat-sticker.webp', scriptEl.src).href
+    : 'assets/img/cat-sticker.webp';
 
-  // Exact 8x4 sprite grid matching 0xdhrv/oneko defaultSpriteSets (32x32 native cells, scaled 1.25x -> 40x40px)
-  var CELL = 40;
-  var SPRITES = {
-    idle: [[3, 3]],
-    alert: [[7, 3]],
-    scratchSelf: [[5, 0], [6, 0], [7, 0]],
-    tired: [[3, 2]],
-    sleep: [[2, 0], [2, 1]],
-    N: [[1, 2], [1, 3]],
-    NE: [[0, 2], [0, 3]],
-    E: [[3, 0], [3, 1]],
-    SE: [[5, 1], [5, 2]],
-    S: [[6, 3], [7, 2]],
-    SW: [[5, 3], [6, 1]],
-    W: [[4, 2], [4, 3]],
-    NW: [[1, 0], [1, 1]]
+  var SIZE = 56;
+  var POSES = {
+    walk1: '0% 0%',
+    walk2: '100% 0%',
+    sit: '0% 100%',
+    sleep: '100% 100%'
   };
 
-  var neko = document.createElement('div');
-  neko.id = 'oneko-cat';
-  neko.className = 'oneko-cat';
-  neko.setAttribute('aria-hidden', 'true');
-  neko.style.backgroundImage = 'url("' + spriteUrl + '")';
-  document.body.appendChild(neko);
+  var wrap = document.createElement('div');
+  wrap.id = 'cat-cursor';
+  wrap.className = 'cat-cursor';
+  wrap.setAttribute('aria-hidden', 'true');
+
+  var sprite = document.createElement('div');
+  sprite.className = 'cat-cursor__sprite';
+  sprite.style.backgroundImage = 'url("' + spriteUrl + '")';
+
+  var bubble = document.createElement('div');
+  bubble.className = 'cat-cursor__bubble';
+
+  var zzz = document.createElement('div');
+  zzz.className = 'cat-cursor__zzz';
+  zzz.innerHTML = '<span>z</span><span>z</span>';
+
+  wrap.appendChild(bubble);
+  wrap.appendChild(zzz);
+  wrap.appendChild(sprite);
+  document.body.appendChild(wrap);
 
   var enabled = localStorage.getItem('cursorCat') !== 'off';
-  var posX = Math.max(40, window.innerWidth - 52);
-  var posY = Math.max(80, window.innerHeight - 44);
+  var posX = Math.max(40, document.documentElement.clientWidth - 78);
+  var posY = Math.max(90, window.innerHeight - 66);
   var mouseX = posX;
   var mouseY = posY;
-  var hasMouseMoved = false;
+  var hasMouse = false;
+  var facing = -1; // 1 = right (native sprite), -1 = left
 
-  var frameCount = 0;
-  var idleTime = 0;
-  var idleAnim = null;
-  var idleAnimFrame = 0;
-  var lastFrameTime = 0;
-  var SPEED = 11;
+  var mode = 'sit'; // 'walk' | 'sit' | 'sleep' | 'hop'
+  var currentPose = 'sit';
+  var walkPhase = 0;
+  var strideDist = 0;
+  var lastMoveTime = performance.now();
+  var hopUntil = 0;
+  var shakeUntil = 0;
+  var scrollKick = 0;
+  var lastBubbleTime = 0;
+  var bubbleTimer = null;
+  var lastClickDir = 0;
+  var shakeFlips = 0;
+  var lastShakeFlipTime = 0;
+  var prevMouseX = 0;
 
-  function setSprite(name, frame) {
-    var list = SPRITES[name] || SPRITES.idle;
-    var pair = list[frame % list.length];
-    neko.style.backgroundPosition = (-pair[0] * CELL) + 'px ' + (-pair[1] * CELL) + 'px';
+  function setPose(name) {
+    if (currentPose === name) return;
+    currentPose = name;
+    sprite.style.backgroundPosition = POSES[name] || POSES.sit;
+    wrap.classList.toggle('is-sleeping', name === 'sleep');
   }
 
-  function renderPos() {
-    neko.style.transform = 'translate3d(' + Math.round(posX - CELL / 2) + 'px, ' + Math.round(posY - CELL / 2) + 'px, 0)';
+  function showBubble(text, duration) {
+    var now = performance.now();
+    if (now - lastBubbleTime < 750 && text === 'MEOW!') return;
+    lastBubbleTime = now;
+    bubble.textContent = text;
+    bubble.classList.remove('is-show');
+    void bubble.offsetWidth;
+    bubble.classList.add('is-show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () {
+      bubble.classList.remove('is-show');
+    }, duration || 950);
   }
 
   function syncToggleUI() {
-    neko.style.display = enabled ? 'block' : 'none';
+    wrap.style.display = enabled ? 'block' : 'none';
     if (toggleBtn) {
       toggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
       toggleBtn.classList.toggle('is-cat-off', !enabled);
@@ -82,118 +106,157 @@
       enabled = !enabled;
       localStorage.setItem('cursorCat', enabled ? 'on' : 'off');
       syncToggleUI();
+      if (enabled) showBubble('MEOW!', 900);
     });
   }
 
   document.addEventListener('mousemove', function (e) {
+    var dx = e.clientX - prevMouseX;
+    prevMouseX = e.clientX;
     mouseX = e.clientX;
     mouseY = e.clientY;
-    hasMouseMoved = true;
+    hasMouse = true;
+    lastMoveTime = performance.now();
+
+    // Detect playful rapid horizontal shake
+    if (Math.abs(dx) > 14) {
+      var d = dx > 0 ? 1 : -1;
+      if (lastClickDir !== 0 && d !== lastClickDir) {
+        if (lastMoveTime - lastShakeFlipTime < 220) {
+          shakeFlips += 1;
+        } else {
+          shakeFlips = 1;
+        }
+        lastShakeFlipTime = lastMoveTime;
+        if (shakeFlips >= 4) {
+          shakeFlips = 0;
+          shakeUntil = lastMoveTime + 550;
+          showBubble('?!', 750);
+        }
+      }
+      lastClickDir = d;
+    }
   }, { passive: true });
 
-  document.addEventListener('mousedown', function () {
+  document.addEventListener('mousedown', function (e) {
     if (!enabled) return;
-    if (idleAnim === 'sleep' || idleAnim === 'scratchSelf') {
-      idleAnim = null;
-      idleAnimFrame = 0;
-      idleTime = 0;
-      setSprite('alert', 0);
+    // Ignore clicking the cat toggle button itself
+    if (toggleBtn && toggleBtn.contains(e.target)) return;
+    var now = performance.now();
+    lastMoveTime = now;
+    hopUntil = now + 260;
+    setPose('walk1');
+    if (mode === 'sleep' || Math.random() < 0.45) {
+      showBubble('MEOW!', 900);
     }
+  }, { passive: true });
+
+  window.addEventListener('scroll', function () {
+    if (!enabled) return;
+    scrollKick = 1;
+    lastMoveTime = performance.now();
   }, { passive: true });
 
   window.addEventListener('resize', function () {
-    posX = Math.min(posX, window.innerWidth - 24);
-    posY = Math.min(posY, window.innerHeight - 24);
-    renderPos();
+    var maxW = document.documentElement.clientWidth - 36;
+    var maxH = window.innerHeight - 36;
+    posX = Math.min(posX, maxW);
+    posY = Math.min(posY, maxH);
   }, { passive: true });
 
-  function handleIdle() {
-    idleTime += 1;
-
-    if (idleTime > 12 && Math.floor(Math.random() * 120) === 0 && idleAnim === null) {
-      idleAnim = Math.random() < 0.55 ? 'sleep' : 'scratchSelf';
-      idleAnimFrame = 0;
-    }
-
-    if (idleAnim === 'sleep') {
-      if (idleAnimFrame < 6) {
-        setSprite('tired', 0);
-      } else {
-        setSprite('sleep', Math.floor(idleAnimFrame / 4));
-      }
-      idleAnimFrame += 1;
-      if (idleAnimFrame > 160) {
-        idleAnim = null;
-        idleAnimFrame = 0;
-      }
-      return;
-    }
-
-    if (idleAnim === 'scratchSelf') {
-      setSprite('scratchSelf', idleAnimFrame);
-      idleAnimFrame += 1;
-      if (idleAnimFrame > 9) {
-        idleAnim = null;
-        idleAnimFrame = 0;
-      }
-      return;
-    }
-
-    setSprite('idle', 0);
-  }
-
-  function step() {
-    frameCount += 1;
-
-    // Rest slightly offset beside cursor so it never sits directly under the click tip
-    var targetX = hasMouseMoved ? mouseX + 22 : posX;
-    var targetY = hasMouseMoved ? mouseY + 22 : posY;
-    var diffX = posX - targetX;
-    var diffY = posY - targetY;
-    var dist = Math.sqrt(diffX * diffX + diffY * diffY);
-
-    if (dist < SPEED || dist < 34) {
-      handleIdle();
-      return;
-    }
-
-    idleAnim = null;
-    idleAnimFrame = 0;
-
-    if (idleTime > 1) {
-      setSprite('alert', 0);
-      idleTime = Math.min(idleTime, 6);
-      idleTime -= 1;
-      return;
-    }
-
-    var dir = '';
-    dir += diffY / dist > 0.5 ? 'N' : '';
-    dir += diffY / dist < -0.5 ? 'S' : '';
-    dir += diffX / dist > 0.5 ? 'W' : '';
-    dir += diffX / dist < -0.5 ? 'E' : '';
-    setSprite(dir || 'E', frameCount);
-
-    posX -= (diffX / dist) * SPEED;
-    posY -= (diffY / dist) * SPEED;
-    posX = Math.min(Math.max(20, posX), window.innerWidth - 20);
-    posY = Math.min(Math.max(20, posY), window.innerHeight - 20);
-    renderPos();
-  }
-
-  setSprite('idle', 0);
-  renderPos();
+  setPose('sit');
   syncToggleUI();
 
-  function loop(now) {
+  var lastTime = 0;
+  function tick(now) {
     if (enabled && !document.hidden) {
-      if (!lastFrameTime || now - lastFrameTime >= 100) {
-        lastFrameTime = now;
-        step();
+      if (!lastTime) lastTime = now;
+      var dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      var vw = document.documentElement.clientWidth;
+      var vh = window.innerHeight;
+
+      // Rest offset beside cursor so it never covers the click point
+      var offsetX = facing > 0 ? -30 : 30;
+      var targetX = hasMouse ? mouseX + offsetX : posX;
+      var targetY = hasMouse ? mouseY + 24 : posY;
+      targetX = Math.max(34, Math.min(vw - 38, targetX));
+      targetY = Math.max(66, Math.min(vh - 34, targetY));
+
+      var dx = targetX - posX;
+      var dy = targetY - posY;
+      var dist = Math.hypot(dx, dy);
+
+      var bobY = 0;
+      var tilt = 0;
+      var scaleY = 1;
+
+      if (now < hopUntil) {
+        mode = 'hop';
+        var p = 1 - (hopUntil - now) / 260;
+        bobY = -Math.sin(p * Math.PI) * 10;
+        scaleY = 1 + Math.sin(p * Math.PI) * 0.07;
+        setPose('walk1');
+      } else if (dist > 10) {
+        mode = 'walk';
+        // Smooth follow with natural speed cap
+        var follow = 1 - Math.exp(-7.5 * dt);
+        var stepX = dx * follow;
+        var stepY = dy * follow;
+        var stepLen = Math.hypot(stepX, stepY);
+        var maxStep = 340 * dt;
+        if (stepLen > maxStep) {
+          stepX = (stepX / stepLen) * maxStep;
+          stepY = (stepY / stepLen) * maxStep;
+          stepLen = maxStep;
+        }
+        posX += stepX;
+        posY += stepY;
+
+        if (Math.abs(dx) > 4) {
+          facing = dx > 0 ? 1 : -1;
+        }
+
+        strideDist += stepLen;
+        if (strideDist >= 18) {
+          strideDist = 0;
+          walkPhase = 1 - walkPhase;
+        }
+        setPose(walkPhase === 0 ? 'walk1' : 'walk2');
+        bobY = -Math.abs(Math.sin(strideDist / 18 * Math.PI)) * 3.2;
+        tilt = Math.max(-7, Math.min(7, (stepX / (dt * 60 || 1)) * 1.1));
+      } else {
+        var idleMs = now - lastMoveTime;
+        if (idleMs > 5500) {
+          mode = 'sleep';
+          setPose('sleep');
+          scaleY = 1 + Math.sin(now / 650) * 0.025;
+        } else {
+          mode = 'sit';
+          setPose('sit');
+        }
       }
+
+      if (scrollKick > 0.02) {
+        bobY -= scrollKick * 4;
+        scrollKick *= Math.exp(-12 * dt);
+      } else {
+        scrollKick = 0;
+      }
+
+      if (now < shakeUntil) {
+        tilt += Math.sin(now / 28) * 11;
+      }
+
+      wrap.style.transform = 'translate3d(' + Math.round(posX - SIZE / 2) + 'px, ' + Math.round(posY - SIZE / 2) + 'px, 0)';
+      sprite.style.transform = 'translateY(' + bobY.toFixed(1) + 'px) scaleX(' + facing + ') scaleY(' + scaleY.toFixed(3) + ') rotate(' + (tilt * facing).toFixed(1) + 'deg)';
+    } else {
+      lastTime = 0;
     }
-    window.requestAnimationFrame(loop);
+
+    window.requestAnimationFrame(tick);
   }
 
-  window.requestAnimationFrame(loop);
+  window.requestAnimationFrame(tick);
 })();
