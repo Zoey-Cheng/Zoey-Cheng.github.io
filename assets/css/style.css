@@ -1470,7 +1470,7 @@ strong {
   width: var(--cat-size);
   height: var(--cat-size);
   background-repeat: no-repeat;
-  background-size: 500% 200%;
+  background-size: 600% 200%;
   transform-origin: center bottom;
   will-change: transform;
   pointer-events: none;
@@ -1504,8 +1504,8 @@ strong {
 
 .cat-pet__zzz {
   position: absolute;
-  top: 32px;
-  right: 12px;
+  top: 38px;
+  left: 16px;
   display: none;
   font-family: var(--font-mono);
   font-weight: 700;
@@ -1525,14 +1525,14 @@ strong {
 
 .cat-pet__zzz span:nth-child(1) {
   font-size: 11px;
-  right: 6px;
+  left: 6px;
   top: 8px;
   animation: cat-zzz-float 2.8s ease-in-out infinite;
 }
 
 .cat-pet__zzz span:nth-child(2) {
   font-size: 14px;
-  right: -6px;
+  left: -4px;
   top: -4px;
   animation: cat-zzz-float 2.8s ease-in-out 1.3s infinite;
 }
@@ -1540,7 +1540,7 @@ strong {
 @keyframes cat-zzz-float {
   0% { opacity: 0; transform: translate(0, 4px); }
   35% { opacity: 0.85; }
-  100% { opacity: 0; transform: translate(4px, -8px); }
+  100% { opacity: 0; transform: translate(-4px, -8px); }
 }
 
 .icon-btn.is-cat-off {
