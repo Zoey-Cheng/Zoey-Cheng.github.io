@@ -204,7 +204,7 @@
                 <li><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a> — 偏底层 Blackwell 架构：Triton 前端编译器与 <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> 后端转换 Pass（随 CUDA 13.1 公开）。</li>
               </ul>
             </li>
-            <li><strong>更早经历</strong>：在 ByteDance AML 科学计算团队（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）从偏算法方向起步；后在 NYU Systems Lab 参与 3D Gaussian Splatting 分布式计算项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
+            <li><strong>更早经历</strong>：在 ByteDance AML（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）的 AI 制药团队从 AI for Science 起步，做 QSAR 与单细胞 benchmark 并接触到 FSDP 分布式训练；后在 NYU Systems Lab 参与分布式 3DGS 项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
             <li><strong>学习笔记</strong>：从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
           </ul>
         </div>
@@ -303,7 +303,7 @@
                   </div>
                 </div>
                 <p class="exp-summary">
-                  参与 OpenXLA 研发，在 Triton / MLIR 代码生成中实现了单 Kernel NVSHMEM 计算&ndash;通信融合。
+                  XLA 是 Google 主导的编译器（前端接 JAX 等框架），NVIDIA 团队负责其 GPU 后端优化。我在其中做从图层到指令集层的优化，在 Triton 中实现了基于 NVSHMEM 的计算&ndash;通信融合算子。
                 </p>
               </div>
             </article>
@@ -321,7 +321,7 @@
                         <span class="role-badge badge-intern">实习</span>
                         <span class="loc-pill">CN</span>
                       </div>
-                      <p class="exp-role">Compute Architecture Intern &middot; cuTile / TileIR Team</p>
+                      <p class="exp-role">Compute Arch Intern &middot; cuTile / TileIR Team</p>
                     </div>
                   </div>
                   <div class="exp-meta">
@@ -329,7 +329,7 @@
                   </div>
                 </div>
                 <p class="exp-summary">
-                  参与 Blackwell 架构 Triton 到 TileIR 转换 Pass 与可编程 Warp Specialization 研发（随 CUDA 13.1 公开）。
+                  TileIR 是 NVIDIA 自 Blackwell 起推出的新编译器优化层（原生上层为以 Tensor 为第一公民的 Python DSL cuTile）。我们团队负责 NV Triton 到 TileIR 的映射，我主要完成了 Triton TTIR 到 TileIR 下层的转换 Pass 接入；期间还参加了公司面向新人、为期半年的硬件架构培训「Life of a Byte」，为理解 NVIDIA GPU 架构打下了基础。
                 </p>
               </div>
             </article>
@@ -355,7 +355,7 @@
                   </div>
                 </div>
                 <p class="exp-summary">
-                  基于 <code>vePFS</code> 与 PyTorch FSDP/DDP 搭建分布式训练流水线，并开展分子建模模型训练与评测。
+                  所在团队聚焦 AI 制药（AI for Science），主要负责 QSAR 与单细胞方向的 benchmark 搭建；因数据规模较大，使用 FSDP 等分布式训练流水线，也是我最初接触 ML Systems 的起点。
                 </p>
               </div>
             </article>
@@ -378,7 +378,7 @@
             </div>
             <p class="proj-sub">开源贡献者</p>
             <p class="proj-desc">
-              面向张量并行推理（AllReduce + Softmax）的单 Kernel NVSHMEM 计算&ndash;通信融合，覆盖 HLO 融合 Pass、Triton/MLIR 代码生成与 PTX 链接。
+              Google 主导的深度学习编译器（NVIDIA 维护 GPU 后端）。参与图层至指令集层优化，在 Triton/MLIR 代码生成中实现基于 NVSHMEM 的单 Kernel 计算&ndash;通信融合（AllReduce + Softmax）。
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -395,7 +395,7 @@
             </div>
             <p class="proj-sub">开源贡献者 &middot; CUDA Tile</p>
             <p class="proj-desc">
-              面向 Blackwell（B100）的 Triton 前端与 C++/MLIR 后端转换 Pass（TTIR &rarr; TileIR），以及可编程 Warp Specialization（随 CUDA 13.1 公开）。
+              NVIDIA 自 Blackwell 推出的 TileIR 编译器生态（原生上层为 cuTile Python DSL）。负责将 NV Triton 映射到 TileIR，实现了 TTIR 到 TileIR 的转换 Pass 与可编程 Warp Specialization（随 CUDA 13.1 公开）。
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -586,5 +586,6 @@
   </footer>
 
 而且XLA得介绍一下，它是Google的compiler，前端接JAX，然后后端由于也要接GPU，所以NVIDIA有一个team做这个。我是做图层一直到指令集层的优化，是做Trition里面的NVSHMEM和通信计算算子融合。  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/cat.js" defer></script>
 </body>
 </html>
