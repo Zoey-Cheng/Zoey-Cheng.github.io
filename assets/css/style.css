@@ -146,7 +146,7 @@ html[lang^="zh"] body {
 }
 
 html[lang^="zh"] .bio-prose,
-html[lang^="zh"] .card-bullets,
+html[lang^="zh"] .exp-summary,
 html[lang^="zh"] .notes-banner-desc,
 html[lang^="zh"] .proj-desc {
   max-width: 660px;
@@ -568,7 +568,18 @@ strong {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: 12px;
   margin-bottom: 14px;
+}
+
+.section-head-link {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.section-head-link:hover {
+  color: var(--lapis);
 }
 
 .section-head h2 {
@@ -734,11 +745,15 @@ strong {
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 14px;
   position: relative;
-  padding-bottom: 16px;
+  padding-bottom: 12px;
 }
 
 .exp-item:last-child {
   padding-bottom: 0;
+}
+
+.exp-card {
+  padding: 14px 18px;
 }
 
 .exp-rail {
@@ -750,8 +765,8 @@ strong {
 .exp-rail::before {
   content: "";
   position: absolute;
-  top: 28px;
-  bottom: -22px;
+  top: 26px;
+  bottom: -18px;
   left: 50%;
   width: 1.5px;
   transform: translateX(-50%);
@@ -765,7 +780,7 @@ strong {
 .exp-dot {
   width: 11px;
   height: 11px;
-  margin-top: 22px;
+  margin-top: 20px;
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--lapis);
@@ -782,7 +797,7 @@ strong {
   justify-content: space-between;
   align-items: flex-start;
   gap: 16px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .exp-head-left {
@@ -895,6 +910,12 @@ strong {
 .meta-dur {
   font-weight: 400;
   color: var(--text-muted);
+}
+
+.exp-summary {
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: var(--text-body);
 }
 
 .card-bullets {
@@ -1126,6 +1147,12 @@ strong {
 .proj-card {
   display: flex;
   flex-direction: column;
+  padding: 15px 18px;
+}
+
+.proj-card .card-footer {
+  margin-top: 12px;
+  padding-top: 10px;
 }
 
 .proj-card .tag {
@@ -1140,9 +1167,10 @@ strong {
 }
 
 .proj-sub {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--lapis);
-  margin: 2px 0 10px;
+  margin: 3px 0 8px;
 }
 
 .proj-desc {

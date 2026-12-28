@@ -70,10 +70,9 @@
       <nav class="mobile-nav" id="mobile-nav" aria-label="移动端目录导航">
         <a href="#about" class="toc-link is-active">关于我</a>
         <a href="#education" class="toc-link">教育背景</a>
-        <a href="#experience" class="toc-link">工程经历</a>
+        <a href="#experience" class="toc-link">经历</a>
+        <a href="#projects" class="toc-link">开源贡献</a>
         <a href="#writing" class="toc-link">MLSys 学习笔记</a>
-        <a href="#projects" class="toc-link">开源与系统项目</a>
-        <a href="#skills" class="toc-link">技术方向</a>
       </nav>
 
       <div class="header-actions">
@@ -176,10 +175,9 @@
         <nav class="sidebar-toc" aria-label="页面目录">
           <a href="#about" class="toc-link is-active">关于我</a>
           <a href="#education" class="toc-link">教育背景</a>
-          <a href="#experience" class="toc-link">工程经历</a>
+          <a href="#experience" class="toc-link">经历</a>
+          <a href="#projects" class="toc-link">开源贡献</a>
           <a href="#writing" class="toc-link">MLSys 学习笔记</a>
-          <a href="#projects" class="toc-link">开源与系统项目</a>
-          <a href="#skills" class="toc-link">技术方向</a>
         </nav>
       </div>
     </aside>
@@ -192,32 +190,17 @@
         <div class="section-head">
           <h2>关于我</h2>
         </div>
-        <p class="about-tagline">
-          ML Infra @ <a href="#exp-bytedance">ByteDance</a>
-          <span class="sep">&middot;</span>
-          ex-@<a href="#exp-xla">NVIDIA (XLA, cuTile/TileIR)</a>
-          <span class="sep">&middot;</span>
-          ex-AML @ <a href="#exp-aml">ByteDance</a>
-          <span class="sep">&middot;</span>
-          <a href="#education">SJTU &amp; NYU</a>
-        </p>
 
         <div class="bio-prose">
           <p>
-            目前从事 ML Systems 方向，关注大规模 LLM 与多模态模型的性能优化。
+            你好，我是 Ziyun，目前在 <strong>ByteDance</strong> (US) 从事 ML Infra 工作，关注大规模 LLM 与多模态模型的训练、RL 后训练与推理性能优化。
           </p>
-          <ul class="bio-list">
-            <li><strong>现在 · ByteDance US（AI Search ML Infra）</strong>：负责 Qwen 多模态模型的训练、推理、RL 与算子性能优化。</li>
-            <li>
-              <strong>此前 · NVIDIA</strong>：
-              <ul class="bio-sublist">
-                <li><a href="https://github.com/openxla/xla" target="_blank" rel="noopener">XLA</a> — 偏上层图优化：基于 NVSHMEM 的单 Kernel 计算–通信融合（<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028</a>）。</li>
-                <li><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a> — 偏底层 Blackwell 架构：Triton 前端编译器与 <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> 后端转换 Pass（随 CUDA 13.1 公开）。</li>
-              </ul>
-            </li>
-            <li><strong>更早经历</strong>：在 ByteDance AML 科学计算团队（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）从偏算法方向起步；后在 NYU Systems Lab 参与 3D Gaussian Splatting 分布式计算项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
-            <li><strong>学习笔记</strong>：从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
-          </ul>
+          <p>
+            最早在 <strong>ByteDance AML</strong>（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）从偏算法方向的科学计算起步，之后在 <strong>NYU Systems Lab</strong> 通过分布式 3D Gaussian Splatting 项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>）转向系统方向，并在 <strong>NVIDIA</strong> 完成了两段实习，先后参与 <a href="https://github.com/openxla/xla" target="_blank" rel="noopener">OpenXLA</a> 与 <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">CUDA Tile</a> / <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a> 的开源研发。
+          </p>
+          <p>
+            从实习到正式工作，我一直在维护双语开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>）和配套可运行 Notebook，作为自己从第一性原理梳理知识的方式。工作之余喜欢弹弹吉他，也习惯把复杂的系统问题写清楚。
+          </p>
         </div>
       </section>
 
@@ -234,7 +217,7 @@
                 <h3 class="edu-school">上海交通大学 (SJTU)</h3>
                 <span class="meta-date">2019 &ndash; 2023</span>
               </div>
-              <p class="edu-degree">本科 &middot; GPA 3.7 / 4.0</p>
+              <p class="edu-degree">本科</p>
             </div>
           </div>
 
@@ -245,16 +228,17 @@
                 <h3 class="edu-school">纽约大学 (NYU)</h3>
                 <span class="meta-date">2023 &ndash; 2025</span>
               </div>
-              <p class="edu-degree">M.S. in Computer Science &middot; GPA 4.0 / 4.0</p>
+              <p class="edu-degree">M.S. in Computer Science</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 工程经历 -->
+      <!-- 经历（精简时间线） -->
       <section id="experience" class="section">
         <div class="section-head">
-          <h2>工程经历</h2>
+          <h2>经历</h2>
+          <a class="section-head-link" href="../files/ZiyunCheng-Resume.pdf" target="_blank" rel="noopener">完整履历见简历 &nearr;</a>
         </div>
 
         <!-- 全职 -->
@@ -280,21 +264,9 @@
                     <span class="meta-date">2026.02 &ndash; 至今</span>
                   </div>
                 </div>
-                <ul class="card-bullets">
-                  <li>支持基于 Qwen 的多模态 AI 搜索模型训练与推理性能优化。</li>
-                  <li>覆盖大规模训练（基于 <code>VeOmni</code> 的 CT / SFT / Distillation）、RL 后训练（基于 <code>veRL</code> 的 GRPO / OPD）、推理（<code>SGLang</code> &amp; <code>TensorRT-LLM</code>）以及 EPD 分离部署优化。</li>
-                  <li>开发配套效率与建模工具：基于飞书/Lark bot 与 skills 的 LLM Agent 用于自动提交与调优；在任务提交前做显存与预期加速比的性能建模。</li>
-                </ul>
-                <div class="card-footer">
-                  <div class="tag-row">
-                    <span class="tag">VeOmni</span>
-                    <span class="tag">veRL</span>
-                    <span class="tag">SGLang</span>
-                    <span class="tag">TensorRT-LLM</span>
-                    <span class="tag">EPD Serving</span>
-                    <span class="tag">Multimodal Training</span>
-                  </div>
-                </div>
+                <p class="exp-summary">
+                  负责 Qwen 多模态模型的训练、RL 后训练与推理性能优化，以及配套性能建模与自动化工具。
+                </p>
               </div>
             </article>
           </div>
@@ -324,24 +296,9 @@
                     <span class="meta-date">2025.06 &ndash; 2025.12 <span class="meta-dur">（7 个月）</span></span>
                   </div>
                 </div>
-                <ul class="card-bullets">
-                  <li>参与 XLA 端到端深度学习编译器研发，覆盖训练、推理、并行与算子代码生成（支持 PyTorch / JAX / TF 于 NVIDIA GPU 与 Google TPU）。</li>
-                  <li>实现单 Kernel 内 <strong>NVSHMEM 计算&ndash;通信融合</strong>（个人项目，以 Gemma-2 TP 推理的 AllReduce + Softmax 为例）：注册自定义 HLO 融合 Pass，在 Triton TTIR / MLIR 中嵌入 NVSHMEM Device API 并结合 Cost Model 做混合 Tiling，补齐对称显存着色/运行时初始化及 PTX 自动链接。</li>
-                </ul>
-                <div class="card-footer">
-                  <div class="tag-row">
-                    <span class="tag">XLA / HLO</span>
-                    <span class="tag">MLIR</span>
-                    <span class="tag">Triton Codegen</span>
-                    <span class="tag">NVSHMEM</span>
-                    <span class="tag">C++</span>
-                    <span class="tag">TP Inference</span>
-                  </div>
-                  <div class="artifact-links">
-                    <a class="inline-link" href="https://github.com/openxla/xla" target="_blank" rel="noopener">OpenXLA &nearr;</a>
-                    <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028 &nearr;</a>
-                  </div>
-                </div>
+                <p class="exp-summary">
+                  参与 OpenXLA 研发，在 Triton / MLIR 代码生成中实现了单 Kernel NVSHMEM 计算&ndash;通信融合。
+                </p>
               </div>
             </article>
 
@@ -365,25 +322,9 @@
                     <span class="meta-date">2024.07 &ndash; 2025.01 <span class="meta-dur">（7 个月）</span></span>
                   </div>
                 </div>
-                <ul class="card-bullets">
-                  <li>开发面向 Blackwell（B100）的 Triton 前端编译器，将后端由 TTGIR 切换至 NVIDIA TileIR / cuTile，使用 C++ 与 MLIR 实现 TTIR 到底层 IR/LLVM 的转换 Pass（2025.03 GTC 首秀，2025.12 随 CUDA 13.1 与 OpenAI Triton 公开发布）。</li>
-                  <li>扩展 Triton Python 语法以支持<strong>可编程 Warp Specialization（PWS）</strong>，实现访存与计算重叠；重写 FlashAttention 与 BatchNorm 等算子，性能超过原版 OpenAI Triton。</li>
-                  <li>搭建基于 Jenkins 的多核并行功能/性能回归 CI，结合锁频测试与 <code>ncu</code> / <code>nsys</code> 开展性能剖析。</li>
-                </ul>
-                <div class="card-footer">
-                  <div class="tag-row">
-                    <span class="tag">Blackwell (B100)</span>
-                    <span class="tag">TileIR / cuTile</span>
-                    <span class="tag">MLIR</span>
-                    <span class="tag">Triton</span>
-                    <span class="tag">C++</span>
-                    <span class="tag">ncu / nsys</span>
-                  </div>
-                  <div class="artifact-links">
-                    <a class="inline-link" href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">CUDA Tile &nearr;</a>
-                    <a class="inline-link" href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR &nearr;</a>
-                  </div>
-                </div>
+                <p class="exp-summary">
+                  参与 Blackwell 架构 Triton 到 TileIR 转换 Pass 与可编程 Warp Specialization 研发（随 CUDA 13.1 公开）。
+                </p>
               </div>
             </article>
 
@@ -407,21 +348,88 @@
                     <span class="meta-date">2023.02 &ndash; 2023.07 <span class="meta-dur">（6 个月）</span></span>
                   </div>
                 </div>
-                <ul class="card-bullets">
-                  <li>基于 TB 级并行文件系统 <code>vePFS</code> 与 PyTorch FSDP/DDP 搭建分布式训练基建，并通过 YAML 定义自动化训练流水线。</li>
-                  <li>针对多维分子数据训练 GCN 与 Transformer 等 QSAR 模型并构建 SOTA 评测基准。</li>
-                </ul>
-                <div class="card-footer">
-                  <div class="tag-row">
-                    <span class="tag">PyTorch FSDP / DDP</span>
-                    <span class="tag">vePFS</span>
-                    <span class="tag">HPC</span>
-                    <span class="tag">Python</span>
-                  </div>
-                </div>
+                <p class="exp-summary">
+                  基于 <code>vePFS</code> 与 PyTorch FSDP/DDP 搭建分布式训练流水线，并开展分子建模模型训练与评测。
+                </p>
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- 开源贡献 -->
+      <section id="projects" class="section">
+        <div class="section-head">
+          <h2>开源贡献</h2>
+        </div>
+
+        <!-- 后续新增 Miles PR 或公开技术文章时，可在下方继续添加 <article class="card proj-card"> -->
+        <div class="two-col-grid">
+          <article class="card proj-card">
+            <div class="proj-head">
+              <h3 class="card-title">OpenXLA / XLA</h3>
+              <span class="meta-date">2025</span>
+            </div>
+            <p class="proj-sub">开源贡献者</p>
+            <p class="proj-desc">
+              面向张量并行推理（AllReduce + Softmax）的单 Kernel NVSHMEM 计算&ndash;通信融合，覆盖 HLO 融合 Pass、Triton/MLIR 代码生成与 PTX 链接。
+            </p>
+            <div class="card-footer">
+              <div class="artifact-links">
+                <a class="inline-link" href="https://github.com/openxla/xla" target="_blank" rel="noopener">OpenXLA &nearr;</a>
+                <a class="inline-link" href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028 &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj-card">
+            <div class="proj-head">
+              <h3 class="card-title">Triton-to-Tile-IR</h3>
+              <span class="meta-date">2024 &ndash; 2025</span>
+            </div>
+            <p class="proj-sub">开源贡献者 &middot; CUDA Tile</p>
+            <p class="proj-desc">
+              面向 Blackwell（B100）的 Triton 前端与 C++/MLIR 后端转换 Pass（TTIR &rarr; TileIR），以及可编程 Warp Specialization（随 CUDA 13.1 公开）。
+            </p>
+            <div class="card-footer">
+              <div class="artifact-links">
+                <a class="inline-link" href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">CUDA Tile &nearr;</a>
+                <a class="inline-link" href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj-card">
+            <div class="proj-head">
+              <h3 class="card-title">Grendel-GS</h3>
+              <span class="meta-date">2024</span>
+            </div>
+            <p class="proj-sub">开源贡献者 &middot; NYU Systems Lab</p>
+            <p class="proj-desc">
+              多卡分布式 3D Gaussian Splatting 训练系统（DP/MP + All-to-All 负载均衡）；编写 CUDA 融合 SSIM + L1 算子，将 Loss 耗时降至 54.2%。
+            </p>
+            <div class="card-footer">
+              <div class="artifact-links">
+                <a class="inline-link" href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj-card">
+            <div class="proj-head">
+              <h3 class="card-title">LayerSkip-Sparse</h3>
+              <span class="meta-date">2025</span>
+            </div>
+            <p class="proj-sub">个人项目 &middot; LLM 推理</p>
+            <p class="proj-desc">
+              结合 2:4 结构化稀疏与自适应自投机解码，并针对稀疏草稿推理重设计 KV Cache 复用策略。
+            </p>
+            <div class="card-footer">
+              <div class="artifact-links">
+                <a class="inline-link" href="https://github.com/Zoey-Cheng/LayerSkip-Sparse" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -552,85 +560,6 @@
               </tr>
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <!-- 代表开源与系统项目 -->
-      <section id="projects" class="section">
-        <div class="section-head">
-          <h2>代表开源与系统项目</h2>
-        </div>
-
-        <!-- 后续新增 Miles PR 或公开技术文章时，可在下方继续添加 <article class="card proj-card"> -->
-        <div class="two-col-grid">
-          <article class="card proj-card">
-            <div class="proj-head">
-              <h3 class="card-title">Grendel-GS</h3>
-              <span class="meta-date">2024</span>
-            </div>
-            <p class="proj-sub">NYU Systems Lab &middot; 开源贡献者</p>
-            <p class="proj-desc">
-              多卡分布式 3DGS 训练系统（DP/MP + All-to-All 负载均衡）；编写 CUDA 融合 SSIM + L1 算子，将 Loss 耗时降至 54.2%。
-            </p>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">CUDA</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">All-to-All</span>
-              </div>
-              <div class="artifact-links">
-                <a class="inline-link" href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">GitHub &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card proj-card">
-            <div class="proj-head">
-              <h3 class="card-title">LayerSkip-Sparse</h3>
-              <span class="meta-date">2025</span>
-            </div>
-            <p class="proj-sub">面向 LLM 推理的稀疏自投机解码</p>
-            <p class="proj-desc">
-              结合 2:4 结构化稀疏与自适应自投机解码，并针对稀疏草稿推理重设计 KV Cache 复用策略。
-            </p>
-            <div class="card-footer">
-              <div class="tag-row">
-                <span class="tag">Inference</span>
-                <span class="tag">Speculative</span>
-                <span class="tag">Sparsity</span>
-              </div>
-              <div class="artifact-links">
-                <a class="inline-link" href="https://github.com/Zoey-Cheng/LayerSkip-Sparse" target="_blank" rel="noopener">GitHub &nearr;</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 技术方向 -->
-      <section id="skills" class="section">
-        <div class="section-head">
-          <h2>技术方向</h2>
-        </div>
-        <div class="card compact-card">
-          <dl class="stack-dl">
-            <div class="stack-row">
-              <dt>训练与 RL</dt>
-              <dd>PyTorch, VeOmni, veRL, FSDP / DDP, 混合并行, GRPO / OPD</dd>
-            </div>
-            <div class="stack-row">
-              <dt>推理与部署</dt>
-              <dd>SGLang, TensorRT-LLM, EPD 分离部署, 投机解码, KV Cache</dd>
-            </div>
-            <div class="stack-row">
-              <dt>编译器与 GPU</dt>
-              <dd>CUDA, Triton, XLA / HLO, MLIR, TileIR / cuTile, NVSHMEM, NCCL, <code>nsys</code> / <code>ncu</code></dd>
-            </div>
-            <div class="stack-row">
-              <dt>编程语言</dt>
-              <dd>C / C++, Python</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
