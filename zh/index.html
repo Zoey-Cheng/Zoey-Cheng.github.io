@@ -86,6 +86,14 @@
           <a class="lang-pill__item" href="../" hreflang="en">EN</a>
           <a class="lang-pill__item is-active" href="./" hreflang="zh-Hans" aria-current="page">中文</a>
         </div>
+        <button class="icon-btn" id="cat-toggle" type="button" aria-label="切换跟随小猫" title="开启 / 关闭跟随小猫" aria-pressed="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 9V4.5L7.8 7a6 6 0 0 1 4.4 0l3.3-2.5V9a5.5 5.5 0 0 1-11 0Z"/>
+            <circle cx="8" cy="10.2" r="0.8" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="10.2" r="0.8" fill="currentColor" stroke="none"/>
+            <path d="M9.3 12.2c.4.4 1 .4 1.4 0" stroke-linecap="round"/>
+          </svg>
+        </button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深浅色主题">
           <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <circle cx="10" cy="10" r="3.6"/>
@@ -204,7 +212,7 @@
                 <li><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a> — 偏底层 Blackwell 架构：Triton 前端编译器与 <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> 后端转换 Pass（随 CUDA 13.1 公开）。</li>
               </ul>
             </li>
-            <li><strong>更早经历</strong>：在 ByteDance AML（后拆分为 Seed AI for Science 与独立团队 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）的 AI 制药团队从 AI for Science 起步，搭建 QSAR SOTA 与单细胞 benchmark 并接触到 FSDP 分布式训练；后在 NYU Systems Lab 参与分布式 3DGS 项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
+            <li><strong>更早经历</strong>：在 ByteDance AML（后拆分为 Seed AI4S 与独立团队 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）的 AI 制药团队从 AI for Science 起步，搭建 QSAR SOTA 与单细胞 benchmark 并接触到 FSDP 分布式训练；后在 NYU Systems Lab 参与分布式 3DGS 项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
             <li><strong>学习笔记</strong>：从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
           </ul>
         </div>
@@ -331,8 +339,8 @@
                   </div>
                 </div>
                 <ul class="card-bullets">
-                  <li><strong>背景</strong>：<a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">TileIR</a> 是 NVIDIA 自 Blackwell 起推出的新编译器优化层，原生上层为以 Tensor 为第一公民的 Python DSL <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile</a>。</li>
-                  <li>负责 NV Triton 到 TileIR 的映射（<a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a>），完成了 Triton TTIR 到 TileIR 下层的转换 Pass 接入（随 CUDA 13.1 公开）。</li>
+                  <li><strong>背景</strong>：<a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">TileIR</a> 是 NVIDIA 自 Blackwell 起推出的新编译器优化层，原生上层为以 Tensor 为第一公民的 Python DSL <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile</a>（随 CUDA 13.1 公开）。</li>
+                  <li>负责 NV Triton 到 TileIR 的映射（<a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a>），完成了 Triton TTIR 到 TileIR 下层的转换 Pass 接入。</li>
                   <li>参加公司面向新人、为期半年的硬件架构培训「Life of a Byte」，奠定了对 NVIDIA GPU 架构的基础理解。</li>
                 </ul>
               </div>
@@ -359,7 +367,7 @@
                   </div>
                 </div>
                 <ul class="card-bullets">
-                  <li><strong>背景</strong>：所在组聚焦 AI 制药（AI for Science），后拆分为 Seed AI for Science 以及独立出去的 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>。</li>
+                  <li><strong>背景</strong>：所在组聚焦 AI 制药（AI for Science），后拆分为 Seed AI4S 以及独立出去的 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>。</li>
                   <li>阅读大量论文并搭建了 QSAR 的 SOTA benchmark 体系，同时参与单细胞方向的 benchmark 构建。</li>
                   <li>因数据规模较大，使用 FSDP 等分布式训练流水线，这也是最初接触 ML Systems 的起点。</li>
                 </ul>
@@ -384,7 +392,7 @@
             </div>
             <p class="proj-sub">开源贡献者</p>
             <p class="proj-desc">
-              Google 主导的深度学习编译器（NVIDIA 维护 GPU 后端）。参与图层至指令集层优化，在 Triton/MLIR 代码生成中实现基于 NVSHMEM 的单 Kernel 计算&ndash;通信融合（AllReduce + Softmax）。
+              在 Triton / MLIR 中实现基于 NVSHMEM 的单 Kernel 计算&ndash;通信融合（AllReduce + Softmax）。
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -401,7 +409,7 @@
             </div>
             <p class="proj-sub">开源贡献者 &middot; CUDA Tile</p>
             <p class="proj-desc">
-              NVIDIA 自 Blackwell 推出的 TileIR 编译器生态（原生上层为 cuTile Python DSL）。负责将 NV Triton 映射到 TileIR，实现了 TTIR 到 TileIR 的转换 Pass 与可编程 Warp Specialization（随 CUDA 13.1 公开）。
+              Blackwell（B100）上 NV Triton 到 TileIR 的 TTIR 转换 Pass 与可编程 Warp Specialization。
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -418,7 +426,7 @@
             </div>
             <p class="proj-sub">开源贡献者 &middot; NYU Systems Lab</p>
             <p class="proj-desc">
-              多卡分布式 3D Gaussian Splatting 训练系统（DP/MP + All-to-All 负载均衡）；编写 CUDA 融合 SSIM + L1 算子，将 Loss 耗时降至 54.2%。
+              多卡分布式 3DGS 训练系统；贡献 CUDA 融合 SSIM + L1 算子，Loss 耗时降至 54.2%。
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -434,7 +442,7 @@
             </div>
             <p class="proj-sub">个人项目 &middot; LLM 推理</p>
             <p class="proj-desc">
-              结合 2:4 结构化稀疏与自适应自投机解码，并针对稀疏草稿推理重设计 KV Cache 复用策略。
+              2:4 结构化稀疏结合自适应自投机解码，重设计稀疏草稿 KV Cache 复用策略。
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -591,7 +599,7 @@
     </div>
   </footer>
 
-而且XLA得介绍一下，它是Google的compiler，前端接JAX，然后后端由于也要接GPU，所以NVIDIA有一个team做这个。我是做图层一直到指令集层的优化，是做Trition里面的NVSHMEM和通信计算算子融合。  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js"></script>
   <script src="../assets/js/cat.js" defer></script>
 </body>
 </html>

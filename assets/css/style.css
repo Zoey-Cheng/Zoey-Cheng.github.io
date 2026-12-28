@@ -1422,45 +1422,29 @@ strong {
     gap: 2px;
   }
 
-  .cat-stage {
-    display: none;
+  .oneko-cat,
+  #cat-toggle {
+    display: none !important;
   }
 }
 
-/* ---------- Bottom-Right Roaming Pixel Tabby Cat (oneko sprite) ---------- */
-.cat-stage {
+/* ---------- Cursor-Chasing Pixel Tabby Cat (oneko) ---------- */
+.oneko-cat {
   position: fixed;
-  right: 18px;
-  bottom: 2px;
-  width: 240px;
-  height: 48px;
-  z-index: 35;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  z-index: 60;
   pointer-events: none;
   user-select: none;
-}
-
-.cat-pet {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  margin: 0;
-  border: none;
-  background-color: transparent;
   background-repeat: no-repeat;
-  background-size: 384px 192px;
+  background-size: 320px 160px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  cursor: pointer;
-  pointer-events: auto;
   will-change: transform;
-  outline: none;
 }
 
-.cat-pet:focus-visible {
-  outline: 2px solid var(--lapis);
-  outline-offset: 2px;
-  border-radius: 6px;
+.icon-btn.is-cat-off {
+  opacity: 0.45;
 }

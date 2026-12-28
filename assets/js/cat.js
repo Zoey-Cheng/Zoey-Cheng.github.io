@@ -1,175 +1,199 @@
 /*
- * Bottom-right roaming pixel tabby cat using the MIT-licensed oneko sprite sheet
- * (silver tabby skin from https://github.com/0xdhrv/oneko).
+ * Cursor-chasing pixel tabby cat (classic oneko 8-direction follower),
+ * using the MIT-licensed silver tabby sprite sheet from https://github.com/0xdhrv/oneko.
+ * Follows the cursor without blocking clicks; sits, scratches, yawns, and naps when idle.
  */
 (function () {
-  if (document.getElementById('cat-widget')) return;
+  if (document.getElementById('oneko-cat')) return;
 
+  var isTouchOnly = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var toggleBtn = document.getElementById('cat-toggle');
+
+  if (isTouchOnly || reducedMotion) {
+    if (toggleBtn) toggleBtn.style.display = 'none';
+    return;
+  }
+
   var scriptEl = document.currentScript;
   var spriteUrl = scriptEl && scriptEl.src
     ? new URL('../img/cat-tabby.png', scriptEl.src).href
     : 'assets/img/cat-tabby.png';
 
-  // Standard oneko 8x4 sprite grid (32x32 native cells, rendered crisp at 48x48 = 1.5x)
-  var CELL = 48;
+  // Exact 8x4 sprite grid matching 0xdhrv/oneko defaultSpriteSets (32x32 native cells, scaled 1.25x -> 40x40px)
+  var CELL = 40;
   var SPRITES = {
-    idle: [[7, 0]],
+    idle: [[3, 3]],
     alert: [[7, 3]],
-    scratchSelf: [[5, 0], [6, 0]],
+    scratchSelf: [[5, 0], [6, 0], [7, 0]],
     tired: [[3, 2]],
     sleep: [[2, 0], [2, 1]],
+    N: [[1, 2], [1, 3]],
+    NE: [[0, 2], [0, 3]],
     E: [[3, 0], [3, 1]],
-    W: [[4, 2], [4, 3]]
+    SE: [[5, 1], [5, 2]],
+    S: [[6, 3], [7, 2]],
+    SW: [[5, 3], [6, 1]],
+    W: [[4, 2], [4, 3]],
+    NW: [[1, 0], [1, 1]]
   };
 
-  var stage = document.createElement('div');
-  stage.id = 'cat-widget';
-  stage.className = 'cat-stage';
-  stage.setAttribute('aria-hidden', 'true');
+  var neko = document.createElement('div');
+  neko.id = 'oneko-cat';
+  neko.className = 'oneko-cat';
+  neko.setAttribute('aria-hidden', 'true');
+  neko.style.backgroundImage = 'url("' + spriteUrl + '")';
+  document.body.appendChild(neko);
 
-  var pet = document.createElement('button');
-  pet.type = 'button';
-  pet.className = 'cat-pet';
-  pet.setAttribute('aria-label', 'My tabby cat');
-  pet.title = 'Meow';
-  pet.style.backgroundImage = 'url("' + spriteUrl + '")';
+  var enabled = localStorage.getItem('cursorCat') !== 'off';
+  var posX = Math.max(40, window.innerWidth - 52);
+  var posY = Math.max(80, window.innerHeight - 44);
+  var mouseX = posX;
+  var mouseY = posY;
+  var hasMouseMoved = false;
 
-  stage.appendChild(pet);
-  document.body.appendChild(stage);
+  var frameCount = 0;
+  var idleTime = 0;
+  var idleAnim = null;
+  var idleAnimFrame = 0;
+  var lastFrameTime = 0;
+  var SPEED = 11;
 
-  var TRACK_WIDTH = 192;
-  var posX = 128;
-  var targetX = posX;
-  var dir = -1;
-  var state = 'idle'; // 'walk' | 'idle' | 'scratchSelf' | 'tired' | 'sleep' | 'alert'
-  var frame = 0;
-  var stateUntil = 0;
-  var lastTick = 0;
-  var animTimer = 0;
-
-  function setSprite(name, idx) {
+  function setSprite(name, frame) {
     var list = SPRITES[name] || SPRITES.idle;
-    var pair = list[idx % list.length];
-    pet.style.backgroundPosition = (-pair[0] * CELL) + 'px ' + (-pair[1] * CELL) + 'px';
+    var pair = list[frame % list.length];
+    neko.style.backgroundPosition = (-pair[0] * CELL) + 'px ' + (-pair[1] * CELL) + 'px';
   }
 
   function renderPos() {
-    pet.style.transform = 'translate3d(' + posX.toFixed(1) + 'px, 0, 0)';
+    neko.style.transform = 'translate3d(' + Math.round(posX - CELL / 2) + 'px, ' + Math.round(posY - CELL / 2) + 'px, 0)';
   }
 
-  function startWalk() {
-    var candidate = Math.random() * TRACK_WIDTH;
-    if (Math.abs(candidate - posX) < 48) {
-      candidate = posX > TRACK_WIDTH / 2 ? 12 + Math.random() * 48 : TRACK_WIDTH - 12 - Math.random() * 48;
-    }
-    targetX = Math.max(0, Math.min(TRACK_WIDTH, candidate));
-    dir = targetX >= posX ? 1 : -1;
-    state = 'walk';
-    frame = 0;
-    animTimer = 0;
-    setSprite(dir > 0 ? 'E' : 'W', 0);
-  }
-
-  function pickNextState(now) {
-    var r = Math.random();
-    if (state === 'walk') {
-      if (r < 0.45) {
-        state = 'idle';
-        stateUntil = now + 2200 + Math.random() * 2200;
-        setSprite('idle', 0);
-      } else if (r < 0.72) {
-        state = 'scratchSelf';
-        stateUntil = now + 1800 + Math.random() * 1200;
-        frame = 0;
-        setSprite('scratchSelf', 0);
-      } else {
-        state = 'tired';
-        stateUntil = now + 900;
-        setSprite('tired', 0);
-      }
-    } else if (state === 'tired') {
-      state = 'sleep';
-      stateUntil = now + 4800 + Math.random() * 4000;
-      frame = 0;
-      setSprite('sleep', 0);
-    } else if (state === 'sleep' || state === 'scratchSelf') {
-      state = 'idle';
-      stateUntil = now + 1400 + Math.random() * 1400;
-      setSprite('idle', 0);
-    } else if (state === 'alert') {
-      startWalk();
-    } else {
-      // From idle
-      if (r < 0.72) {
-        startWalk();
-      } else if (r < 0.88) {
-        state = 'scratchSelf';
-        stateUntil = now + 1800;
-        frame = 0;
-        setSprite('scratchSelf', 0);
-      } else {
-        state = 'tired';
-        stateUntil = now + 900;
-        setSprite('tired', 0);
-      }
+  function syncToggleUI() {
+    neko.style.display = enabled ? 'block' : 'none';
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      toggleBtn.classList.toggle('is-cat-off', !enabled);
     }
   }
 
-  pet.addEventListener('click', function () {
-    if (reducedMotion) return;
-    state = 'alert';
-    stateUntil = performance.now() + 450;
-    setSprite('alert', 0);
-  });
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      enabled = !enabled;
+      localStorage.setItem('cursorCat', enabled ? 'on' : 'off');
+      syncToggleUI();
+    });
+  }
+
+  document.addEventListener('mousemove', function (e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    hasMouseMoved = true;
+  }, { passive: true });
+
+  document.addEventListener('mousedown', function () {
+    if (!enabled) return;
+    if (idleAnim === 'sleep' || idleAnim === 'scratchSelf') {
+      idleAnim = null;
+      idleAnimFrame = 0;
+      idleTime = 0;
+      setSprite('alert', 0);
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', function () {
+    posX = Math.min(posX, window.innerWidth - 24);
+    posY = Math.min(posY, window.innerHeight - 24);
+    renderPos();
+  }, { passive: true });
+
+  function handleIdle() {
+    idleTime += 1;
+
+    if (idleTime > 12 && Math.floor(Math.random() * 120) === 0 && idleAnim === null) {
+      idleAnim = Math.random() < 0.55 ? 'sleep' : 'scratchSelf';
+      idleAnimFrame = 0;
+    }
+
+    if (idleAnim === 'sleep') {
+      if (idleAnimFrame < 6) {
+        setSprite('tired', 0);
+      } else {
+        setSprite('sleep', Math.floor(idleAnimFrame / 4));
+      }
+      idleAnimFrame += 1;
+      if (idleAnimFrame > 160) {
+        idleAnim = null;
+        idleAnimFrame = 0;
+      }
+      return;
+    }
+
+    if (idleAnim === 'scratchSelf') {
+      setSprite('scratchSelf', idleAnimFrame);
+      idleAnimFrame += 1;
+      if (idleAnimFrame > 9) {
+        idleAnim = null;
+        idleAnimFrame = 0;
+      }
+      return;
+    }
+
+    setSprite('idle', 0);
+  }
+
+  function step() {
+    frameCount += 1;
+
+    // Rest slightly offset beside cursor so it never sits directly under the click tip
+    var targetX = hasMouseMoved ? mouseX + 22 : posX;
+    var targetY = hasMouseMoved ? mouseY + 22 : posY;
+    var diffX = posX - targetX;
+    var diffY = posY - targetY;
+    var dist = Math.sqrt(diffX * diffX + diffY * diffY);
+
+    if (dist < SPEED || dist < 34) {
+      handleIdle();
+      return;
+    }
+
+    idleAnim = null;
+    idleAnimFrame = 0;
+
+    if (idleTime > 1) {
+      setSprite('alert', 0);
+      idleTime = Math.min(idleTime, 6);
+      idleTime -= 1;
+      return;
+    }
+
+    var dir = '';
+    dir += diffY / dist > 0.5 ? 'N' : '';
+    dir += diffY / dist < -0.5 ? 'S' : '';
+    dir += diffX / dist > 0.5 ? 'W' : '';
+    dir += diffX / dist < -0.5 ? 'E' : '';
+    setSprite(dir || 'E', frameCount);
+
+    posX -= (diffX / dist) * SPEED;
+    posY -= (diffY / dist) * SPEED;
+    posX = Math.min(Math.max(20, posX), window.innerWidth - 20);
+    posY = Math.min(Math.max(20, posY), window.innerHeight - 20);
+    renderPos();
+  }
 
   setSprite('idle', 0);
   renderPos();
+  syncToggleUI();
 
-  if (reducedMotion) return;
-
-  stateUntil = performance.now() + 1400;
-
-  function tick(now) {
-    if (!document.hidden) {
-      if (!lastTick) lastTick = now;
-      var dt = Math.min((now - lastTick) / 1000, 0.1);
-      lastTick = now;
-      animTimer += dt * 1000;
-
-      if (state === 'walk') {
-        var speed = 40;
-        var step = speed * dt;
-        var diff = targetX - posX;
-        if (Math.abs(diff) <= step) {
-          posX = targetX;
-          renderPos();
-          pickNextState(now);
-        } else {
-          posX += Math.sign(diff) * step;
-          renderPos();
-          if (animTimer >= 165) {
-            animTimer = 0;
-            frame += 1;
-            setSprite(dir > 0 ? 'E' : 'W', frame);
-          }
-        }
-      } else {
-        var frameInterval = state === 'sleep' ? 520 : 220;
-        if ((state === 'sleep' || state === 'scratchSelf') && animTimer >= frameInterval) {
-          animTimer = 0;
-          frame += 1;
-          setSprite(state, frame);
-        }
-        if (now >= stateUntil) {
-          pickNextState(now);
-        }
+  function loop(now) {
+    if (enabled && !document.hidden) {
+      if (!lastFrameTime || now - lastFrameTime >= 100) {
+        lastFrameTime = now;
+        step();
       }
-    } else {
-      lastTick = 0;
     }
-    window.requestAnimationFrame(tick);
+    window.requestAnimationFrame(loop);
   }
 
-  window.requestAnimationFrame(tick);
+  window.requestAnimationFrame(loop);
 })();

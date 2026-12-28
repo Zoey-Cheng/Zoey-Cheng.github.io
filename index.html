@@ -86,6 +86,14 @@
           <a class="lang-pill__item is-active" href="./" hreflang="en" aria-current="page">EN</a>
           <a class="lang-pill__item" href="zh/" hreflang="zh-Hans">中文</a>
         </div>
+        <button class="icon-btn" id="cat-toggle" type="button" aria-label="Toggle cursor cat" title="Toggle cursor cat" aria-pressed="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 9V4.5L7.8 7a6 6 0 0 1 4.4 0l3.3-2.5V9a5.5 5.5 0 0 1-11 0Z"/>
+            <circle cx="8" cy="10.2" r="0.8" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="10.2" r="0.8" fill="currentColor" stroke="none"/>
+            <path d="M9.3 12.2c.4.4 1 .4 1.4 0" stroke-linecap="round"/>
+          </svg>
+        </button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
             <circle cx="10" cy="10" r="3.6"/>
@@ -204,7 +212,7 @@
                 <li><strong><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a></strong> &mdash; Blackwell Triton front-end compiler &amp; <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> backend conversion passes (CUDA 13.1).</li>
               </ul>
             </li>
-            <li><strong>Earlier background:</strong> started in AI for Science (AI drug discovery) at <strong>ByteDance AML</strong> (later split into Seed AI for Science and <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>), building QSAR SOTA and single-cell benchmarks with FSDP distributed training; later joined <strong>NYU Systems Lab</strong> on distributed 3DGS (<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>), bridging into the NVIDIA internships.</li>
+            <li><strong>Earlier background:</strong> started in AI for Science (AI drug discovery) at <strong>ByteDance AML</strong> (later split into Seed AI4S and <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>), building QSAR SOTA and single-cell benchmarks with FSDP distributed training; later joined <strong>NYU Systems Lab</strong> on distributed 3DGS (<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>), bridging into the NVIDIA internships.</li>
             <li><strong>Notes:</strong> from my internships through full-time work, I have been keeping study notes and runnable notebooks at <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">MLSys Self-Study Notes</a> (<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">中文版</a>) &mdash; currently 17 notes and 14 notebooks.</li>
           </ul>
         </div>
@@ -331,8 +339,8 @@
                   </div>
                 </div>
                 <ul class="card-bullets">
-                  <li><strong>Context:</strong> <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">TileIR</a> is NVIDIA's compiler stack starting from Blackwell, natively fronted by <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile</a> (a tensor-first Python DSL).</li>
-                  <li>Built the mapping from NV Triton to TileIR (<a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a>), implementing TTIR-to-TileIR conversion passes (released with CUDA 13.1).</li>
+                  <li><strong>Context:</strong> <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">TileIR</a> is NVIDIA's compiler stack starting from Blackwell, natively fronted by <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile</a>, a tensor-first Python DSL (released with CUDA 13.1).</li>
+                  <li>Built the mapping from NV Triton to TileIR (<a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a>), implementing TTIR-to-TileIR conversion passes.</li>
                   <li>Completed NVIDIA's half-year company-wide hardware architecture onboarding series ("Life of a Byte"), building my foundation in GPU architecture.</li>
                 </ul>
               </div>
@@ -359,7 +367,7 @@
                   </div>
                 </div>
                 <ul class="card-bullets">
-                  <li><strong>Context:</strong> AI drug discovery (AI for Science) team, which later split into ByteDance Seed AI for Science and the spin-out <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>.</li>
+                  <li><strong>Context:</strong> AI drug discovery (AI for Science) team, which later split into Seed AI4S and the spin-out <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>.</li>
                   <li>Surveyed literature to build a SOTA QSAR benchmark suite, alongside single-cell modeling benchmarks.</li>
                   <li>Used FSDP distributed training pipelines for large-scale datasets &mdash; my first entry into ML Systems.</li>
                 </ul>
@@ -384,7 +392,7 @@
             </div>
             <p class="proj-sub">Open-Source Contributor</p>
             <p class="proj-desc">
-              Google's compiler stack (GPU backend maintained by NVIDIA). Contributed graph-to-ISA optimization for single-kernel NVSHMEM compute&ndash;communication fusion (AllReduce + Softmax) in Triton/MLIR codegen.
+              Single-kernel NVSHMEM compute&ndash;communication fusion (AllReduce + Softmax) in Triton/MLIR codegen.
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -401,7 +409,7 @@
             </div>
             <p class="proj-sub">Open-Source Contributor &middot; CUDA Tile</p>
             <p class="proj-desc">
-              Part of NVIDIA's Blackwell TileIR stack (natively fronted by the tensor-first cuTile Python DSL). Mapped NV Triton onto TileIR via TTIR-to-TileIR conversion passes and programmable warp specialization (CUDA 13.1).
+              TTIR-to-TileIR conversion passes and programmable warp specialization mapping NV Triton onto Blackwell TileIR.
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -418,7 +426,7 @@
             </div>
             <p class="proj-sub">Open-Source Contributor &middot; NYU Systems Lab</p>
             <p class="proj-desc">
-              Multi-GPU distributed 3D Gaussian Splatting (DP/MP + All-to-All load balancing); wrote a fused CUDA SSIM + L1 operator cutting loss runtime to 54.2%.
+              Multi-GPU distributed 3DGS; contributed a fused CUDA SSIM + L1 operator cutting loss runtime to 54.2%.
             </p>
             <div class="card-footer">
               <div class="artifact-links">
@@ -434,7 +442,7 @@
             </div>
             <p class="proj-sub">Personal Project &middot; LLM Inference</p>
             <p class="proj-desc">
-              Combined 2:4 structured sparsity with adaptive self-speculative decoding and redesigned KV cache reuse for sparse draft inference.
+              2:4 structured sparsity with adaptive self-speculative decoding and KV cache reuse for sparse drafts.
             </p>
             <div class="card-footer">
               <div class="artifact-links">
