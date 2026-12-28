@@ -1,5 +1,5 @@
 /*
- * Right-margin roaming tabby cat companion (Taozi).
+ * Right-margin roaming tabby cat companion (Peach / 桃子).
  * Strolls calmly within the open right margin beside the main content on wide desktop viewports,
  * with smooth spring-physics stride, animated turns, lively idle stretches/glances,
  * cozy breathing naps, and playful hover/click reactions.
@@ -37,8 +37,8 @@
   var pet = document.createElement('button');
   pet.type = 'button';
   pet.className = 'cat-pet';
-  pet.setAttribute('aria-label', isZh ? '桃子' : 'Taozi');
-  pet.title = isZh ? '桃子' : 'Taozi';
+  pet.setAttribute('aria-label', isZh ? '桃子' : 'Peach');
+  pet.title = isZh ? '桃子' : 'Peach';
 
   var sprite = document.createElement('div');
   sprite.className = 'cat-pet__sprite';
