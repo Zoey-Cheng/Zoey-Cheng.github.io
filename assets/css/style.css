@@ -388,7 +388,7 @@ strong {
   height: 160px;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center;
+  object-position: 48% 22%;
   border: 1px solid var(--border);
   display: block;
   margin-bottom: 16px;
