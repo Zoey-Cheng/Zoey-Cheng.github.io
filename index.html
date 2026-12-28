@@ -204,7 +204,7 @@
                 <li><strong><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a></strong> &mdash; Blackwell Triton front-end compiler &amp; <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> backend conversion passes (CUDA 13.1).</li>
               </ul>
             </li>
-            <li><strong>Earlier background:</strong> started in AI for Science (AI drug discovery) at <strong>ByteDance AML</strong> (now <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>), building QSAR / single-cell benchmarks with FSDP distributed training; later joined <strong>NYU Systems Lab</strong> on distributed 3DGS (<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>), bridging into the NVIDIA internships.</li>
+            <li><strong>Earlier background:</strong> started in AI for Science (AI drug discovery) at <strong>ByteDance AML</strong> (later split into Seed AI for Science and <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>), building QSAR SOTA and single-cell benchmarks with FSDP distributed training; later joined <strong>NYU Systems Lab</strong> on distributed 3DGS (<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>), bridging into the NVIDIA internships.</li>
             <li><strong>Notes:</strong> from my internships through full-time work, I have been keeping study notes and runnable notebooks at <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">MLSys Self-Study Notes</a> (<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">中文版</a>) &mdash; currently 17 notes and 14 notebooks.</li>
           </ul>
         </div>
@@ -270,9 +270,10 @@
                     <span class="meta-date">Feb 2026 &ndash; Present</span>
                   </div>
                 </div>
-                <p class="exp-summary">
-                  Training, RL post-training, and inference optimization for Qwen-based multimodal models, alongside performance modeling and engineering automation tooling.
-                </p>
+                <ul class="card-bullets">
+                  <li>Working on training, RL post-training, and inference performance optimization for Qwen-based multimodal models.</li>
+                  <li>Building pre-submission performance modeling and automated tuning tooling.</li>
+                </ul>
               </div>
             </article>
           </div>
@@ -302,9 +303,10 @@
                     <span class="meta-date">Jun 2025 &ndash; Dec 2025 <span class="meta-dur">(7 mos)</span></span>
                   </div>
                 </div>
-                <p class="exp-summary">
-                  XLA is Google's compiler stack (front-ending frameworks like JAX), where NVIDIA maintains the GPU backend. I worked across graph-to-ISA optimization, implementing NVSHMEM-based compute&ndash;communication operator fusion inside Triton.
-                </p>
+                <ul class="card-bullets">
+                  <li><strong>Context:</strong> <a href="https://github.com/openxla/xla" target="_blank" rel="noopener">XLA</a> is Google's compiler stack (front-ending frameworks like JAX), where NVIDIA maintains the GPU backend.</li>
+                  <li>Worked across graph-to-ISA optimization, implementing NVSHMEM-based compute&ndash;communication operator fusion inside Triton (<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028</a>).</li>
+                </ul>
               </div>
             </article>
 
@@ -328,9 +330,11 @@
                     <span class="meta-date">Jul 2024 &ndash; Jan 2025 <span class="meta-dur">(7 mos)</span></span>
                   </div>
                 </div>
-                <p class="exp-summary">
-                  TileIR is NVIDIA's compiler stack starting from Blackwell (natively fronted by cuTile, a tensor-first Python DSL). Our team built the mapping from NV Triton to TileIR, where I implemented TTIR-to-TileIR conversion passes; I also completed NVIDIA's half-year company-wide hardware architecture onboarding series ("Life of a Byte"), building my foundation in NVIDIA GPU architecture.
-                </p>
+                <ul class="card-bullets">
+                  <li><strong>Context:</strong> <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">TileIR</a> is NVIDIA's compiler stack starting from Blackwell, natively fronted by <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile</a> (a tensor-first Python DSL).</li>
+                  <li>Built the mapping from NV Triton to TileIR (<a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a>), implementing TTIR-to-TileIR conversion passes (released with CUDA 13.1).</li>
+                  <li>Completed NVIDIA's half-year company-wide hardware architecture onboarding series ("Life of a Byte"), building my foundation in GPU architecture.</li>
+                </ul>
               </div>
             </article>
 
@@ -343,7 +347,7 @@
                     <span class="org-logo"><img src="assets/img/logos/bytedance.svg" alt="ByteDance" width="24" height="24"></span>
                     <div>
                       <div class="exp-company-row">
-                        <h3 class="exp-company">ByteDance <span class="org-note">(now <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>)</span></h3>
+                        <h3 class="exp-company">ByteDance <span class="org-note">(now Seed AI4S / <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>)</span></h3>
                         <span class="role-badge badge-intern">Internship</span>
                         <span class="loc-pill">CN</span>
                       </div>
@@ -354,9 +358,11 @@
                     <span class="meta-date">Feb 2023 &ndash; Jul 2023 <span class="meta-dur">(6 mos)</span></span>
                   </div>
                 </div>
-                <p class="exp-summary">
-                  Worked on AI for Science (AI drug discovery), building benchmarks for QSAR and single-cell modeling; used FSDP distributed training pipelines to handle large-scale datasets &mdash; my first entry into ML Systems.
-                </p>
+                <ul class="card-bullets">
+                  <li><strong>Context:</strong> AI drug discovery (AI for Science) team, which later split into ByteDance Seed AI for Science and the spin-out <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>.</li>
+                  <li>Surveyed literature to build a SOTA QSAR benchmark suite, alongside single-cell modeling benchmarks.</li>
+                  <li>Used FSDP distributed training pipelines for large-scale datasets &mdash; my first entry into ML Systems.</li>
+                </ul>
               </div>
             </article>
           </div>

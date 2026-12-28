@@ -204,7 +204,7 @@
                 <li><a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile / TileIR</a> — 偏底层 Blackwell 架构：Triton 前端编译器与 <a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">TileIR</a> 后端转换 Pass（随 CUDA 13.1 公开）。</li>
               </ul>
             </li>
-            <li><strong>更早经历</strong>：在 ByteDance AML（现 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）的 AI 制药团队从 AI for Science 起步，做 QSAR 与单细胞 benchmark 并接触到 FSDP 分布式训练；后在 NYU Systems Lab 参与分布式 3DGS 项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
+            <li><strong>更早经历</strong>：在 ByteDance AML（后拆分为 Seed AI for Science 与独立团队 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）的 AI 制药团队从 AI for Science 起步，搭建 QSAR SOTA 与单细胞 benchmark 并接触到 FSDP 分布式训练；后在 NYU Systems Lab 参与分布式 3DGS 项目（<a href="https://github.com/nyu-systems/Grendel-GS" target="_blank" rel="noopener">Grendel-GS</a>），由此转向系统方向并衔接上 NVIDIA 实习。</li>
             <li><strong>学习笔记</strong>：从实习到正式工作一直在更新开源的 <a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/" target="_blank" rel="noopener">MLSys 自学笔记</a>（<a href="https://zoey-cheng.github.io/MLSys-Learning-Notes/en/" target="_blank" rel="noopener">English</a>），目前整理了 17 篇笔记与 14 个可运行 Notebook。</li>
           </ul>
         </div>
@@ -270,9 +270,10 @@
                     <span class="meta-date">2026.02 &ndash; 至今</span>
                   </div>
                 </div>
-                <p class="exp-summary">
-                  负责 Qwen 多模态模型的训练、RL 后训练与推理性能优化，以及配套性能建模与自动化工具。
-                </p>
+                <ul class="card-bullets">
+                  <li>负责 Qwen 多模态模型的训练、RL 后训练与推理性能优化。</li>
+                  <li>搭建任务提交前性能建模与自动化调优工具链。</li>
+                </ul>
               </div>
             </article>
           </div>
@@ -302,9 +303,10 @@
                     <span class="meta-date">2025.06 &ndash; 2025.12 <span class="meta-dur">（7 个月）</span></span>
                   </div>
                 </div>
-                <p class="exp-summary">
-                  XLA 是 Google 主导的编译器（前端接 JAX 等框架），NVIDIA 团队负责其 GPU 后端优化。我在其中做从图层到指令集层的优化，在 Triton 中实现了基于 NVSHMEM 的计算&ndash;通信融合算子。
-                </p>
+                <ul class="card-bullets">
+                  <li><strong>背景</strong>：<a href="https://github.com/openxla/xla" target="_blank" rel="noopener">XLA</a> 是 Google 主导的编译器（前端接 JAX 等框架），NVIDIA 团队负责其 GPU 后端优化。</li>
+                  <li>参与从图层到指令集层的优化，在 Triton 中实现了基于 NVSHMEM 的计算&ndash;通信融合算子（<a href="https://github.com/openxla/xla/pull/30028" target="_blank" rel="noopener">PR #30028</a>）。</li>
+                </ul>
               </div>
             </article>
 
@@ -328,9 +330,11 @@
                     <span class="meta-date">2024.07 &ndash; 2025.01 <span class="meta-dur">（7 个月）</span></span>
                   </div>
                 </div>
-                <p class="exp-summary">
-                  TileIR 是 NVIDIA 自 Blackwell 起推出的新编译器优化层（原生上层为以 Tensor 为第一公民的 Python DSL cuTile）。我们团队负责 NV Triton 到 TileIR 的映射，我主要完成了 Triton TTIR 到 TileIR 下层的转换 Pass 接入；期间还参加了公司面向新人、为期半年的硬件架构培训「Life of a Byte」，为理解 NVIDIA GPU 架构打下了基础。
-                </p>
+                <ul class="card-bullets">
+                  <li><strong>背景</strong>：<a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">TileIR</a> 是 NVIDIA 自 Blackwell 起推出的新编译器优化层，原生上层为以 Tensor 为第一公民的 Python DSL <a href="https://developer.nvidia.com/cuda/tile" target="_blank" rel="noopener">cuTile</a>。</li>
+                  <li>负责 NV Triton 到 TileIR 的映射（<a href="https://github.com/triton-lang/Triton-to-tile-IR" target="_blank" rel="noopener">Triton-to-Tile-IR</a>），完成了 Triton TTIR 到 TileIR 下层的转换 Pass 接入（随 CUDA 13.1 公开）。</li>
+                  <li>参加公司面向新人、为期半年的硬件架构培训「Life of a Byte」，奠定了对 NVIDIA GPU 架构的基础理解。</li>
+                </ul>
               </div>
             </article>
 
@@ -343,7 +347,7 @@
                     <span class="org-logo"><img src="../assets/img/logos/bytedance.svg" alt="ByteDance" width="24" height="24"></span>
                     <div>
                       <div class="exp-company-row">
-                        <h3 class="exp-company">ByteDance <span class="org-note">（现已独立为 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）</span></h3>
+                        <h3 class="exp-company">ByteDance <span class="org-note">（后拆分为 Seed AI4S / <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>）</span></h3>
                         <span class="role-badge badge-intern">实习</span>
                         <span class="loc-pill">CN</span>
                       </div>
@@ -354,9 +358,11 @@
                     <span class="meta-date">2023.02 &ndash; 2023.07 <span class="meta-dur">（6 个月）</span></span>
                   </div>
                 </div>
-                <p class="exp-summary">
-                  所在团队聚焦 AI 制药（AI for Science），主要负责 QSAR 与单细胞方向的 benchmark 搭建；因数据规模较大，使用 FSDP 等分布式训练流水线，也是我最初接触 ML Systems 的起点。
-                </p>
+                <ul class="card-bullets">
+                  <li><strong>背景</strong>：所在组聚焦 AI 制药（AI for Science），后拆分为 Seed AI for Science 以及独立出去的 <a href="https://anewbt.com/" target="_blank" rel="noopener">Anew Lab</a>。</li>
+                  <li>阅读大量论文并搭建了 QSAR 的 SOTA benchmark 体系，同时参与单细胞方向的 benchmark 构建。</li>
+                  <li>因数据规模较大，使用 FSDP 等分布式训练流水线，这也是最初接触 ML Systems 的起点。</li>
+                </ul>
               </div>
             </article>
           </div>
