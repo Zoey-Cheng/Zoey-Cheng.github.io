@@ -170,18 +170,20 @@
       lastTime = now;
 
       var bobY = 0;
+      var tilt = 0;
       var scaleY = 1;
 
       if (mode === 'hop') {
         if (now < hopUntil) {
           var p = 1 - (hopUntil - now) / 280;
-          bobY = -Math.sin(p * Math.PI) * 10;
+          bobY = -Math.sin(p * Math.PI) * 11;
           scaleY = 1 + Math.sin(p * Math.PI) * 0.06;
+          tilt = Math.sin(p * Math.PI * 2) * 5;
         } else {
           startStroll();
         }
       } else if (mode === 'walk') {
-        var speed = 38; // calm, unhurried stroll (px/s)
+        var speed = 40; // calm, unhurried waddle stroll (px/s)
         var step = speed * dt;
         var diff = targetX - posX;
         if (Math.abs(diff) <= step) {
@@ -190,15 +192,12 @@
         } else {
           posX += Math.sign(diff) * step;
           strideDist += step;
-          if (strideDist >= 16) {
-            strideDist = 0;
-            walkPhase = 1 - walkPhase;
-            setPose(walkPhase === 0 ? 'walk1' : 'walk2');
-          }
-          bobY = -Math.abs(Math.sin((strideDist / 16) * Math.PI)) * 2.5;
+          var cycle = (strideDist / 22) * Math.PI;
+          bobY = -Math.abs(Math.sin(cycle)) * 4.2;
+          tilt = Math.sin(cycle) * 4.8;
         }
       } else if (mode === 'sleep') {
-        scaleY = 1 + Math.sin(now / 700) * 0.024;
+        scaleY = 1 + Math.sin(now / 700) * 0.028;
         if (now >= stateUntil) {
           pickNextState(now);
         }
@@ -207,7 +206,7 @@
       }
 
       pet.style.transform = 'translate3d(' + posX.toFixed(1) + 'px, 0, 0)';
-      sprite.style.transform = 'translateY(' + bobY.toFixed(1) + 'px) scaleX(' + facing + ') scaleY(' + scaleY.toFixed(3) + ')';
+      sprite.style.transform = 'translateY(' + bobY.toFixed(1) + 'px) scaleX(' + facing + ') scaleY(' + scaleY.toFixed(3) + ') rotate(' + tilt.toFixed(1) + 'deg)';
     } else {
       lastTime = 0;
     }
